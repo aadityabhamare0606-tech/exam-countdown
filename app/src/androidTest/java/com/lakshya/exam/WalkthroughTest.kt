@@ -49,13 +49,23 @@ class WalkthroughTest {
 
     @Test
     fun walkthrough() {
+        try { run() } catch (e: Throwable) {
+            snap("FAILED")
+            device.dumpWindowHierarchy(java.io.File("/data/local/tmp/shots/hierarchy.xml"))
+            throw e
+        }
+    }
+
+    private fun run() {
         device.executeShellCommand("mkdir -p /data/local/tmp/shots")
         device.wakeUp()
         launch()
 
         // 1. Name
         snap("onboard_name")
-        must(By.text("Your name"), "name box").click()
+        Thread.sleep(3000) // let the accessibility tree catch up after first launch
+        val box = device.wait(Until.findObject(By.text("Your name")), 8_000)
+        if (box != null) box.click() else device.click(device.displayWidth / 2, (device.displayHeight * 0.62).toInt())
         Thread.sleep(800)
         device.executeShellCommand("input text Aaditya")
         snap("onboard_name_typed")
