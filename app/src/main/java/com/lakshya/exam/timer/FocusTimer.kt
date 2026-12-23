@@ -2,6 +2,7 @@ package com.lakshya.exam.timer
 
 import android.Manifest
 import android.app.AlarmManager
+import com.lakshya.exam.reminder.wakeAt
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -108,7 +109,7 @@ object FocusTimer {
     }
 
     private fun arm(ctx: Context, at: Long) {
-        ctx.getSystemService(AlarmManager::class.java)?.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, donePi(ctx))
+        ctx.getSystemService(AlarmManager::class.java)?.wakeAt(at, donePi(ctx))
     }
 
     private fun disarm(ctx: Context) = ctx.getSystemService(AlarmManager::class.java)?.cancel(donePi(ctx))

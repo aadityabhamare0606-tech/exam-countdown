@@ -21,6 +21,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -56,6 +66,29 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
         Spacer(Modifier.height(18.dp))
         Text(name.ifBlank { stringResource(R.string.tab_me) }, color = C.Text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(16.dp))
+
+        // Reminders can't reach a student who turned notifications off: show one tap to fix it.
+        var notifOn by remember { mutableStateOf(NotificationManagerCompat.from(ctx).areNotificationsEnabled()) }
+        val owner = LocalLifecycleOwner.current
+        DisposableEffect(owner) {
+            val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) notifOn = NotificationManagerCompat.from(ctx).areNotificationsEnabled() }
+            owner.lifecycle.addObserver(obs)
+            onDispose { owner.lifecycle.removeObserver(obs) }
+        }
+        if (!notifOn) {
+            Row(
+                Modifier.fillMaxWidth().padding(bottom = 12.dp).glass(RoundedCornerShape(18.dp)).press {
+                    runCatching {
+                        ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                }.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("🔕", fontSize = 20.sp)
+                Text(stringResource(R.string.notif_off), color = C.Text, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                Text(stringResource(R.string.turn_on), color = accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
 
         // This week
         val week = Logic.weekMinutes(sessions, today)
@@ -93,6 +126,23 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
                             Box(Modifier.fillMaxWidth(m.toFloat() / top).height(8.dp).background(C.accent(s.color), RoundedCornerShape(4.dp)))
                         }
                         Text(Logic.hm(m), color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
+                    }
+                }
+            }
+        }
+
+        // Today's sessions — remove one counted by mistake
+        val todays = sessions.filter { it.day == today }
+        if (todays.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Card(label = stringResource(R.string.today_sessions)) {
+                todays.reversed().forEach { s ->
+                    val subj = store.subject(s.subjectId)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.padding(end = 12.dp).width(8.dp).height(8.dp).background(C.accent(subj?.color ?: 0), RoundedCornerShape(4.dp)))
+                        Text(subj?.name ?: "—", color = C.Text, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                        Text(Logic.hm(s.minutes), color = C.Dim, fontSize = 14.sp)
+                        IconButton(Icon.CLOSE, stringResource(R.string.delete)) { store.removeSession(s) }
                     }
                 }
             }

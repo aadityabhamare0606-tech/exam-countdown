@@ -117,4 +117,8 @@
         <item>शांत मन, साफ जवाब।</item>
         <item>यहां तक आ गए हो। अब मत रुको।</item>
     </string-array>
+    <string name="need_subject">पहले प्लान टैब में एक विषय जोड़ें।</string>
+    <string name="notif_off">रिमाइंडर बंद हैं</string>
+    <string name="turn_on">चालू करें</string>
+    <string name="today_sessions">आज के सेशन</string>
 </resources>

@@ -1,0 +1,121 @@
+package com.lakshya.exam
+
+import android.content.Intent
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Uses the app like a new student would and screenshots every screen to /data/local/tmp/shots. */
+@RunWith(AndroidJUnit4::class)
+class WalkthroughTest {
+    private val inst = InstrumentationRegistry.getInstrumentation()
+    private val device = UiDevice.getInstance(inst)
+    private val pkg = inst.targetContext.packageName
+    private var n = 0
+
+    private fun snap(name: String) {
+        Thread.sleep(1000)
+        n++
+        device.executeShellCommand("screencap -p /data/local/tmp/shots/%02d_%s.png".format(n, name))
+    }
+
+    private fun must(sel: BySelector, what: String): UiObject2 =
+        device.wait(Until.findObject(sel), 8_000).also { assertNotNull("Not found: $what", it) }!!
+
+    /** Bottom-most match: the tab bar label, not the page title. */
+    private fun tab(label: String) {
+        device.wait(Until.hasObject(By.text(label)), 8_000)
+        device.findObjects(By.text(label)).maxBy { it.visibleCenter.y }.click()
+    }
+
+    private fun scrollDown() {
+        val w = device.displayWidth; val h = device.displayHeight
+        device.swipe(w / 2, (h * 0.75).toInt(), w / 2, (h * 0.25).toInt(), 30)
+        Thread.sleep(500)
+    }
+
+    private fun launch() {
+        val i = inst.targetContext.packageManager.getLaunchIntentForPackage(pkg)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+        inst.targetContext.startActivity(i)
+        device.wait(Until.hasObject(By.pkg(pkg).depth(0)), 10_000)
+    }
+
+    @Test
+    fun walkthrough() {
+        device.executeShellCommand("mkdir -p /data/local/tmp/shots")
+        device.wakeUp()
+        launch()
+
+        // 1. Name
+        snap("onboard_name")
+        must(By.clazz("android.widget.EditText"), "name box").text = "Aaditya"
+        device.pressBack() // hide keyboard
+        must(By.text("Next"), "next").click()
+
+        // 2. Exam
+        must(By.textContains("Class 10"), "Class 10 preset").click()
+        snap("onboard_exam")
+        must(By.text("Next"), "next on exam").click()
+
+        // 3. Goal + reminder, then the one permission prompt
+        snap("onboard_goal")
+        must(By.text("4h"), "goal chip").click()
+        must(By.text("Let's go"), "lets go").click()
+        device.wait(Until.findObject(By.textContains("Allow")), 5_000)?.let { snap("permission"); it.click() }
+
+        // Home
+        must(By.textContains("Aaditya"), "greeting")
+        snap("home_top")
+        scrollDown()
+        snap("home_bottom")
+
+        // Focus: start, pause, stop
+        tab("Focus")
+        snap("focus_idle")
+        must(By.textContains("Start"), "start").click()
+        Thread.sleep(2500)
+        snap("focus_running")
+        device.openNotification()
+        snap("focus_notification")
+        device.pressBack()
+        must(By.text("Pause"), "pause").click()
+        snap("focus_paused")
+        must(By.text("Stop"), "stop").click()
+
+        // Plan: add a study block
+        tab("Plan")
+        snap("plan_empty")
+        must(By.textContains("Add study block"), "add block").click()
+        snap("plan_dialog")
+        must(By.text("Save"), "save block").click()
+        snap("plan_with_block")
+        scrollDown()
+        snap("plan_subjects")
+        must(By.textContains("Maths"), "subject chip").click()
+        snap("subject_dialog")
+        device.pressBack()
+
+        // Me
+        tab("Me")
+        snap("me_top")
+        scrollDown()
+        snap("me_bottom")
+        scrollDown()
+        snap("me_settings")
+
+        // Home again (plan block should show) + big font check
+        tab("Home")
+        snap("home_with_plan")
+        device.executeShellCommand("settings put system font_scale 1.3")
+        launch()
+        snap("home_big_font")
+        device.executeShellCommand("settings put system font_scale 1.0")
+    }
+}

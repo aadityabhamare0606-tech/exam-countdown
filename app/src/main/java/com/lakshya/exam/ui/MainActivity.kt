@@ -45,12 +45,13 @@ class MainActivity : ComponentActivity() {
 
     /** A deep link from a notification: which tab, and maybe a subject + length for the timer. */
     private val link = MutableStateFlow<Intent?>(null)
+    private val day = MutableStateFlow(java.time.LocalDate.now().toEpochDay())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         link.value = intent
-        setContent { LakshyaTheme { Root(link, onAskNotifications = ::askForNotifications) } }
+        setContent { LakshyaTheme { val d by day.collectAsState(); androidx.compose.runtime.key(d) { Root(link, onAskNotifications = ::askForNotifications) } } }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         CountdownWidget.updateAll(this) // the day may have changed
+        day.value = java.time.LocalDate.now().toEpochDay()
         FocusTimer.complete(this) // finish a timer that ran out while the app was away
     }
 

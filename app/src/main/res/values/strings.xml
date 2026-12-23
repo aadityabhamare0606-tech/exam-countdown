@@ -118,4 +118,8 @@
         <item>Calm mind, clear answers.</item>
         <item>You\'ve come this far. Don\'t stop now.</item>
     </string-array>
+    <string name="need_subject">Add a subject in the Plan tab first.</string>
+    <string name="notif_off">Reminders are off</string>
+    <string name="turn_on">Turn on</string>
+    <string name="today_sessions">Today\'s sessions</string>
 </resources>

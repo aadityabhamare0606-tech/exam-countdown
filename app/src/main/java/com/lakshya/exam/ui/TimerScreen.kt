@@ -63,6 +63,8 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
         }
     }
 
+    // Fall back to the first subject if the picked one was deleted.
+    if (subjects.none { it.id == subjectId }) subjects.firstOrNull()?.let { subjectId = it.id }
     val t = timer
     val running = t != null && !t.paused
     val activeSubject = store.subject(t?.subjectId ?: subjectId)
@@ -96,6 +98,10 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
             }
         }
 
+        if (subjects.isEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.need_subject), color = C.Dim, fontSize = 14.sp, modifier = Modifier.fillMaxWidth())
+        }
         Spacer(Modifier.weight(1f))
         Box(Modifier.size(260.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {

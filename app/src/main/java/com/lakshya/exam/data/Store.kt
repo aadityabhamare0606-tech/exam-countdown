@@ -90,6 +90,16 @@ class Store(context: Context) {
         if (Logic.minutesOn(_sessions.value, s.day) >= 10) setStudied(s.day, true) else onChange()
     }
 
+    /** Remove a session counted by mistake. */
+    @Synchronized
+    fun removeSession(s: Session) {
+        val i = _sessions.value.indexOf(s)
+        if (i < 0) return
+        _sessions.value = _sessions.value.toMutableList().also { it.removeAt(i) }
+        prefs.edit().putString("sessions", toJsonList(_sessions.value) { it.json() }).apply()
+        onChange()
+    }
+
     @Synchronized
     fun setStudied(day: Long, on: Boolean) {
         val next = if (on) _studied.value + day else _studied.value - day

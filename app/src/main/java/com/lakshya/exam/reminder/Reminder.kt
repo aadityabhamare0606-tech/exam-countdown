@@ -58,15 +58,15 @@ object Reminder {
         val min = App.store.reminder.value
         val remind = pi(ctx, ACTION_REMIND, 1)
         if (min >= 0 && App.store.current() != null) {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextAt(min), remind)
+            am.wakeAt(nextAt(min), remind)
         } else {
             am.cancel(remind)
         }
-        am.setAndAllowWhileIdle(AlarmManager.RTC, nextAt(1), pi(ctx, ACTION_MIDNIGHT, 2))
+        am.wakeAt(nextAt(1), pi(ctx, ACTION_MIDNIGHT, 2), wake = false)
         val slotPi = pi(ctx, ACTION_SLOT, 5)
         val next = Logic.nextSlot(App.store.slots.value, LocalDateTime.now())
         if (next != null) {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.second.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), slotPi)
+            am.wakeAt(next.second.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), slotPi)
         } else {
             am.cancel(slotPi)
         }
