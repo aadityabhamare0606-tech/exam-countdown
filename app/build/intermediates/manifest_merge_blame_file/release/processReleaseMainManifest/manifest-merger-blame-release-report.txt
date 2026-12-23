@@ -1,0 +1,206 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.lakshya.exam"
+4    android:versionCode="8"
+5    android:versionName="3.2" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+11-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:3:5-77
+11-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:3:22-74
+12    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+12-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:4:5-81
+12-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:4:22-78
+13
+14    <permission
+14-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:22:5-24:47
+15        android:name="com.lakshya.exam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+15-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:23:9-81
+16        android:protectionLevel="signature" />
+16-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:24:9-44
+17
+18    <uses-permission android:name="com.lakshya.exam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+18-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:26:22-94
+19
+20    <application
+20-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:6:5-44:19
+21        android:name="com.lakshya.exam.App"
+21-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:7:9-28
+22        android:allowBackup="true"
+22-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:8:9-35
+23        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+23-->[androidx.core:core:1.16.0] /home/runner/.gradle/caches/8.14.3/transforms/67f1a9449e6ca25392153d925766021e/transformed/core-1.16.0/AndroidManifest.xml:28:18-86
+24        android:extractNativeLibs="false"
+25        android:icon="@mipmap/ic_launcher"
+25-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:9:9-43
+26        android:label="@string/app_name"
+26-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:10:9-41
+27        android:supportsRtl="true"
+27-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:11:9-35
+28        android:theme="@style/Theme.Lakshya" >
+28-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:12:9-45
+29        <activity
+29-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:14:9-19:20
+30            android:name="com.lakshya.exam.ui.MainActivity"
+30-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:14:19-50
+31            android:exported="true"
+31-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:14:51-74
+32            android:launchMode="singleTop"
+32-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:14:75-105
+33            android:windowSoftInputMode="adjustResize" >
+33-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:14:106-148
+34            <intent-filter>
+34-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:15:13-18:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:16:17-69
+35-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:16:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:17:17-77
+37-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:17:27-74
+38            </intent-filter>
+39        </activity>
+40
+41        <receiver
+41-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:21:9-88
+42            android:name="com.lakshya.exam.reminder.ReminderReceiver"
+42-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:21:19-60
+43            android:exported="false" />
+43-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:21:61-85
+44        <receiver
+44-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:22:9-82
+45            android:name="com.lakshya.exam.timer.FocusReceiver"
+45-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:22:19-54
+46            android:exported="false" />
+46-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:22:55-79
+47        <receiver
+47-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:23:9-30:20
+48            android:name="com.lakshya.exam.reminder.BootReceiver"
+48-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:23:19-56
+49            android:exported="true" >
+49-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:23:57-80
+50            <intent-filter>
+50-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:24:13-29:29
+51                <action android:name="android.intent.action.BOOT_COMPLETED" />
+51-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:25:17-79
+51-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:25:25-76
+52                <action android:name="android.intent.action.TIME_SET" />
+52-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:26:17-73
+52-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:26:25-70
+53                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+53-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:27:17-81
+53-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:27:25-78
+54                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+54-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:28:17-84
+54-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:28:25-81
+55            </intent-filter>
+56        </receiver>
+57        <receiver
+57-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:32:9-35:20
+58            android:name="com.lakshya.exam.widget.CountdownWidget"
+58-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:32:19-57
+59            android:exported="true" >
+59-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:32:58-81
+60            <intent-filter>
+60-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:33:13-111
+61                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+61-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:33:28-95
+61-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:33:36-92
+62            </intent-filter>
+63
+64            <meta-data
+64-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:34:13-104
+65                android:name="android.appwidget.provider"
+65-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:34:24-65
+66                android:resource="@xml/widget_info" />
+66-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:34:66-101
+67        </receiver>
+68
+69        <provider
+70            android:name="androidx.core.content.FileProvider"
+70-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:38:13-62
+71            android:authorities="com.lakshya.exam.files"
+71-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:39:13-57
+72            android:exported="false"
+72-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:40:13-37
+73            android:grantUriPermissions="true" >
+73-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:41:13-47
+74            <meta-data
+74-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:42:13-112
+75                android:name="android.support.FILE_PROVIDER_PATHS"
+75-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:42:24-74
+76                android:resource="@xml/file_paths" />
+76-->/home/runner/work/exam-countdown/exam-countdown/app/src/main/AndroidManifest.xml:42:75-109
+77        </provider>
+78        <provider
+78-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+79            android:name="androidx.startup.InitializationProvider"
+79-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+80            android:authorities="com.lakshya.exam.androidx-startup"
+80-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+81            android:exported="false" >
+81-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+82            <meta-data
+82-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+83-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+84                android:value="androidx.startup" />
+84-->[androidx.emoji2:emoji2:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/0986e13f6175c29585dc111b303fc050/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/8.14.3/transforms/28dcf334ec392288c507c10ed26d28b9/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+86-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/8.14.3/transforms/28dcf334ec392288c507c10ed26d28b9/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+87                android:value="androidx.startup" />
+87-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/8.14.3/transforms/28dcf334ec392288c507c10ed26d28b9/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+89-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+90                android:value="androidx.startup" />
+90-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+91        </provider>
+92
+93        <receiver
+93-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+94            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+94-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+95            android:directBootAware="false"
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+96            android:enabled="true"
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+97            android:exported="true"
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+98            android:permission="android.permission.DUMP" >
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+100                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+101            </intent-filter>
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+103                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+106                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+109                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/8.14.3/transforms/66e7d610dd7b82dd312be9f8b35ee6c3/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+110            </intent-filter>
+111        </receiver>
+112    </application>
+113
+114</manifest>

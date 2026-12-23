@@ -1,0 +1,1190 @@
+Marking string:no_plan:2131427504 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:moved_label:2131427495 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:skipped_label:2131427533 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:done_label:2131427388 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:missed_label:2131427494 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:now_label:2131427509 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:carried:2131427363 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:missed_hint:2131427493 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_window_insets_animation_callback:2131165264 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_compat_insets_dispatch:2131165254 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_on_apply_window_listener:2131165255 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notif_title:2131427508 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:milestone_text:2131427492 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:eve_title:2131427393 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:eve_text:2131427392 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notif_text:2131427507 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_theory:2131427429 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_revision:2131427427 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_questions:2131427425 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:slot_text:2131427534 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:consume_window_insets_tag:2131165227 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_next_month:2131427454 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_previous_month:2131427455 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_calendar_mode:2131427451 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_input_mode:2131427453 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_0:2131165185 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_1:2131165186 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_2:2131165197 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_3:2131165208 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_4:2131165211 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_5:2131165212 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_6:2131165213 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_7:2131165214 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_8:2131165215 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_9:2131165216 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_10:2131165187 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_11:2131165188 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_12:2131165189 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_13:2131165190 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_14:2131165191 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_15:2131165192 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_16:2131165193 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_17:2131165194 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_18:2131165195 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_19:2131165196 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_20:2131165198 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_21:2131165199 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_22:2131165200 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_23:2131165201 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_24:2131165202 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_25:2131165203 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_26:2131165204 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_27:2131165205 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_28:2131165206 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_29:2131165207 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_30:2131165209 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_custom_action_31:2131165210 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:inspection_slot_table_set:2131165237 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:what_kind:2131427579 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:repeat_on:2131427522 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:delete:2131427386 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tab:2131427553 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:switch_role:2131427552 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:make_plan:2131427489 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:save:2131427527 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:days_to:2131427383 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:share_text:2131427531 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_input_invalid_for_pattern:2131427439 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_input_invalid_year_range:2131427441 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_input_invalid_not_allowed:2131427440 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_input_label:2131427442 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_unhandled_key_event_manager:2131165262 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_unhandled_key_listeners:2131165263 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:default_popup_window_title:2131427385 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_view_model_store_owner:2131165273 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_saved_state_registry_owner:2131165272 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:compose_view_saveable_id_tag:2131165226 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:androidx_startup:2131427337 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking font:plus_jakarta:2131099648 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:default_error_message:2131427384 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:add_block:2131427332 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:edit_block:2131427391 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:androidx_compose_ui_view_composition_context:2131165222 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:act_done:2131427328 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:act_later:2131427329 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:act_tomorrow:2131427331 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:act_skip:2131427330 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:th_light:2131427564 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:th_dark:2131427560 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_dialog:2131427468 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_lifecycle_owner:2131165270 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:subject:2131427548 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:auto_title:2131427346 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:today:2131427572 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:done_today:2131427389 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:mark_studied:2131427490 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:wrapped_composition_tag:2131165278 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_period_toggle_description:2131427485 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_hour_selection:2131427478 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_minute_selection:2131427482 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_minute_suffix:2131427483 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_hour_24h_suffix:2131427477 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_hour_suffix:2131427479 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_on_back_pressed_dispatcher_owner:2131165271 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_disjoint_parent:2131165269 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:channel_daily:2131427366 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ch_focus:2131427364 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ch_focus_done:2131427365 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking array:break_tips:2130771968 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:break_title:2131427354 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focus:2131427398 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:goal_done_title:2131427407 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:goal_done_text:2131427406 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:next_title:2131427501 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:next_text:2131427500 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:again_title:2131427336 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:again_text:2131427335 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_stat:2131034120 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:break_label:2131427352 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:paused_left:2131427517 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:resting:2131427523 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focusing:2131427404 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:autofill:2131427347 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:chk_admit:2131427368 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:chk_id:2131427370 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:chk_pens:2131427371 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:chk_water:2131427372 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:chk_early:2131427369 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:checklist:2131427367 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:day_to:2131427381 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:exam_today:2131427397 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:exam_done:2131427395 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:may_change:2131427491 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:share:2131427530 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:back:2131427348 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:which_exam:2131427580 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:exam_name:2131427396 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:exam_date:2131427394 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:pick_date:2131427518 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:date_not_announced:2131427377 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:date_tentative:2131427379 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:date_official:2131427378 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:next:2131427499 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ask_goal:2131427339 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ask_reminder:2131427341 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ask_theme:2131427342 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:lets_go:2131427431 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking array:daily_lines:2130771969 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:good_morning:2131427410 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:good_afternoon:2131427408 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:good_evening:2131427409 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:add_exam:2131427334 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:start_focus:2131427538 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_title:2131427424 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_sub:2131427423 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_1:2131427414 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_1s:2131427415 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_2:2131427416 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_2s:2131427417 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_3:2131427418 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_3s:2131427419 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_4:2131427420 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_4s:2131427421 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:get_started:2131427405 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:intro_free:2131427422 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tab_me:2131427556 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:turn_on:2131427578 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notif_off:2131427506 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:brand_fix:2131427351 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:day_letters:2131427380 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:this_week:2131427570 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:by_subject:2131427355 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:today_sessions:2131427573 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:total_time:2131427577 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:days_studied:2131427382 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:best_streak:2131427349 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:my_exams:2131427496 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:theme:2131427568 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:rhythm:2131427525 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focus_len:2131427400 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:break_len:2131427353 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:rhythm_hint:2131427526 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:daily_goal:2131427375 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:daily_reminder:2131427376 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:no_ads:2131427502 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tagline:2131427558 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:ask_name:2131427340 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:your_name:2131427582 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tab_home:2131427555 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tab_focus:2131427554 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:tab_plan:2131427557 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:need_subject:2131427498 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:paused:2131427516 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:then_break:2131427569 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:start_timer:2131427539 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:skip_break:2131427532 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:resume:2131427524 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:pause:2131427515 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:stop:2131427544 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:todays_plan:2131427574 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:done_count:2131427387 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_pm:2131427486 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_time_picker_am:2131427475 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:hide_in_inspector_tag:2131165233 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:subject_name:2131427550 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:paper_date:2131427514 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_day_selection:2131427452 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_switch_to_year_selection:2131427456 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:studied_short:2131427545 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:report_drawn:2131165247 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:off:2131427510 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:is_pooling_container_tag:2131165238 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_theory_hint:2131427430 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_questions_hint:2131427426 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:kind_revision_hint:2131427428 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:timetable:2131427571 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:auto_sub:2131427345 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:own_title:2131427513 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:own_sub:2131427512 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:remake:2131427521 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:add_block_short:2131427333 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:no_blocks:2131427503 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:subjects:2131427551 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:subject_hint:2131427549 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:study_days:2131427547 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:start_at:2131427537 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:hours_day:2131427411 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focus_theory:2131427403 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focus_mix:2131427401 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:focus_revision:2131427402 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:auto_preview:2131427343 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:auto_replace_note:2131427344 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:pooling_container_listener_holder_tag:2131165246 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_navigate_to_year_description:2131427447 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking style:DialogWindowTheme:2131492864 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking style:FloatingDialogWindowTheme:2131492868 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:hide_graphics_layer_in_inspector_tag:2131165231 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_scroll_to_earlier_years:2131427449 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_scroll_to_later_years:2131427450 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:indeterminate:2131427413 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:state_off:2131427541 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:state_on:2131427542 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:selected:2131427528 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:not_selected:2131427505 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:template_percent:2131427559 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:in_progress:2131427412 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:state_empty:2131427540 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking layout:widget_countdown:2131296265 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:w_streak:2131165277 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:w_label:2131165275 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:w_days:2131165274 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:w_root:2131165276 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_today_description:2131427458 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:m3c_date_picker_year_picker_pane_title:2131427459 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_screen_reader_focusable:2131165258 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_accessibility_heading:2131165252 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_accessibility_pane_title:2131165253 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_state_description:2131165259 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_accessibility_actions:2131165250 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:accessibility_action_clickable_span:2131165184 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:tag_accessibility_clickable_spans:2131165251 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:other:2131427511 reachable: referenced from in_memory_r8_base_classes0.dex
+@com.lakshya.exam:array/break_tips : reachable=true
+@com.lakshya.exam:array/daily_lines : reachable=true
+@com.lakshya.exam:attr/alpha : reachable=false
+@com.lakshya.exam:attr/font : reachable=false
+@com.lakshya.exam:attr/fontProviderAuthority : reachable=false
+@com.lakshya.exam:attr/fontProviderCerts : reachable=false
+@com.lakshya.exam:attr/fontProviderFallbackQuery : reachable=false
+@com.lakshya.exam:attr/fontProviderFetchStrategy : reachable=false
+@com.lakshya.exam:attr/fontProviderFetchTimeout : reachable=false
+@com.lakshya.exam:attr/fontProviderPackage : reachable=false
+@com.lakshya.exam:attr/fontProviderQuery : reachable=false
+@com.lakshya.exam:attr/fontProviderSystemFontFamily : reachable=false
+@com.lakshya.exam:attr/fontStyle : reachable=false
+@com.lakshya.exam:attr/fontVariationSettings : reachable=false
+@com.lakshya.exam:attr/fontWeight : reachable=false
+@com.lakshya.exam:attr/lStar : reachable=false
+@com.lakshya.exam:attr/nestedScrollViewStyle : reachable=false
+@com.lakshya.exam:attr/queryPatterns : reachable=false
+@com.lakshya.exam:attr/shortcutMatchRequired : reachable=false
+@com.lakshya.exam:attr/ttcIndex : reachable=false
+@com.lakshya.exam:color/androidx_core_ripple_material_light : reachable=false
+@com.lakshya.exam:color/androidx_core_secondary_text_default_material_light : reachable=false
+@com.lakshya.exam:color/call_notification_answer_color : reachable=false
+@com.lakshya.exam:color/call_notification_decline_color : reachable=false
+@com.lakshya.exam:color/notification_action_color_filter : reachable=false
+    @com.lakshya.exam:color/androidx_core_secondary_text_default_material_light
+@com.lakshya.exam:color/notification_icon_bg_color : reachable=false
+@com.lakshya.exam:color/vector_tint_color : reachable=false
+@com.lakshya.exam:color/vector_tint_theme_color : reachable=false
+@com.lakshya.exam:dimen/compat_button_inset_horizontal_material : reachable=false
+@com.lakshya.exam:dimen/compat_button_inset_vertical_material : reachable=false
+@com.lakshya.exam:dimen/compat_button_padding_horizontal_material : reachable=false
+@com.lakshya.exam:dimen/compat_button_padding_vertical_material : reachable=false
+@com.lakshya.exam:dimen/compat_control_corner_material : reachable=false
+@com.lakshya.exam:dimen/compat_notification_large_icon_max_height : reachable=false
+@com.lakshya.exam:dimen/compat_notification_large_icon_max_width : reachable=false
+@com.lakshya.exam:dimen/notification_action_icon_size : reachable=false
+@com.lakshya.exam:dimen/notification_action_text_size : reachable=false
+@com.lakshya.exam:dimen/notification_big_circle_margin : reachable=false
+@com.lakshya.exam:dimen/notification_content_margin_start : reachable=false
+@com.lakshya.exam:dimen/notification_large_icon_height : reachable=false
+@com.lakshya.exam:dimen/notification_large_icon_width : reachable=false
+@com.lakshya.exam:dimen/notification_main_column_padding_top : reachable=false
+@com.lakshya.exam:dimen/notification_media_narrow_margin : reachable=false
+@com.lakshya.exam:dimen/notification_right_icon_size : reachable=false
+@com.lakshya.exam:dimen/notification_right_side_padding_top : reachable=false
+@com.lakshya.exam:dimen/notification_small_icon_background_padding : reachable=false
+@com.lakshya.exam:dimen/notification_small_icon_size_as_large : reachable=false
+@com.lakshya.exam:dimen/notification_subtext_size : reachable=false
+@com.lakshya.exam:dimen/notification_top_pad : reachable=false
+@com.lakshya.exam:dimen/notification_top_pad_large_text : reachable=false
+@com.lakshya.exam:drawable/ic_call_answer : reachable=false
+@com.lakshya.exam:drawable/ic_call_answer_low : reachable=false
+@com.lakshya.exam:drawable/ic_call_answer_video : reachable=false
+@com.lakshya.exam:drawable/ic_call_answer_video_low : reachable=false
+@com.lakshya.exam:drawable/ic_call_decline : reachable=false
+@com.lakshya.exam:drawable/ic_call_decline_low : reachable=false
+@com.lakshya.exam:drawable/ic_launcher_background : reachable=false
+@com.lakshya.exam:drawable/ic_launcher_foreground : reachable=false
+@com.lakshya.exam:drawable/ic_stat : reachable=true
+@com.lakshya.exam:drawable/notification_action_background : reachable=false
+    @com.lakshya.exam:color/androidx_core_ripple_material_light
+    @com.lakshya.exam:dimen/compat_button_inset_horizontal_material
+    @com.lakshya.exam:dimen/compat_button_inset_vertical_material
+    @com.lakshya.exam:dimen/compat_control_corner_material
+    @com.lakshya.exam:dimen/compat_button_padding_vertical_material
+    @com.lakshya.exam:dimen/compat_button_padding_horizontal_material
+@com.lakshya.exam:drawable/notification_bg : reachable=false
+    @com.lakshya.exam:drawable/notification_bg_normal_pressed
+    @com.lakshya.exam:drawable/notification_bg_normal
+@com.lakshya.exam:drawable/notification_bg_low : reachable=false
+    @com.lakshya.exam:drawable/notification_bg_low_pressed
+    @com.lakshya.exam:drawable/notification_bg_low_normal
+@com.lakshya.exam:drawable/notification_bg_low_normal : reachable=false
+@com.lakshya.exam:drawable/notification_bg_low_pressed : reachable=false
+@com.lakshya.exam:drawable/notification_bg_normal : reachable=false
+@com.lakshya.exam:drawable/notification_bg_normal_pressed : reachable=false
+@com.lakshya.exam:drawable/notification_icon_background : reachable=false
+    @com.lakshya.exam:color/notification_icon_bg_color
+@com.lakshya.exam:drawable/notification_oversize_large_icon_bg : reachable=false
+@com.lakshya.exam:drawable/notification_template_icon_bg : reachable=false
+@com.lakshya.exam:drawable/notification_template_icon_low_bg : reachable=false
+@com.lakshya.exam:drawable/notification_tile_bg : reachable=false
+    @com.lakshya.exam:drawable/notify_panel_notification_icon_bg
+@com.lakshya.exam:drawable/notify_panel_notification_icon_bg : reachable=false
+@com.lakshya.exam:drawable/widget_bg : reachable=false
+@com.lakshya.exam:font/plus_jakarta : reachable=true
+@com.lakshya.exam:id/accessibility_action_clickable_span : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_0 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_1 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_10 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_11 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_12 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_13 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_14 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_15 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_16 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_17 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_18 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_19 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_2 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_20 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_21 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_22 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_23 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_24 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_25 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_26 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_27 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_28 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_29 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_3 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_30 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_31 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_4 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_5 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_6 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_7 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_8 : reachable=true
+@com.lakshya.exam:id/accessibility_custom_action_9 : reachable=true
+@com.lakshya.exam:id/action_container : reachable=false
+@com.lakshya.exam:id/action_divider : reachable=false
+@com.lakshya.exam:id/action_image : reachable=false
+@com.lakshya.exam:id/action_text : reachable=false
+@com.lakshya.exam:id/actions : reachable=false
+@com.lakshya.exam:id/androidx_compose_ui_view_composition_context : reachable=true
+@com.lakshya.exam:id/async : reachable=false
+@com.lakshya.exam:id/blocking : reachable=false
+@com.lakshya.exam:id/chronometer : reachable=false
+@com.lakshya.exam:id/compose_view_saveable_id_tag : reachable=true
+@com.lakshya.exam:id/consume_window_insets_tag : reachable=true
+@com.lakshya.exam:id/dialog_button : reachable=false
+@com.lakshya.exam:id/edit_text_id : reachable=false
+@com.lakshya.exam:id/forever : reachable=false
+@com.lakshya.exam:id/hide_graphics_layer_in_inspector_tag : reachable=true
+@com.lakshya.exam:id/hide_ime_id : reachable=false
+@com.lakshya.exam:id/hide_in_inspector_tag : reachable=true
+@com.lakshya.exam:id/icon : reachable=false
+@com.lakshya.exam:id/icon_group : reachable=false
+@com.lakshya.exam:id/info : reachable=false
+@com.lakshya.exam:id/inspection_slot_table_set : reachable=true
+@com.lakshya.exam:id/is_pooling_container_tag : reachable=true
+@com.lakshya.exam:id/italic : reachable=false
+@com.lakshya.exam:id/line1 : reachable=false
+@com.lakshya.exam:id/line3 : reachable=false
+@com.lakshya.exam:id/normal : reachable=false
+@com.lakshya.exam:id/notification_background : reachable=false
+@com.lakshya.exam:id/notification_main_column : reachable=false
+@com.lakshya.exam:id/notification_main_column_container : reachable=false
+@com.lakshya.exam:id/pooling_container_listener_holder_tag : reachable=true
+@com.lakshya.exam:id/report_drawn : reachable=true
+@com.lakshya.exam:id/right_icon : reachable=false
+@com.lakshya.exam:id/right_side : reachable=false
+@com.lakshya.exam:id/tag_accessibility_actions : reachable=true
+@com.lakshya.exam:id/tag_accessibility_clickable_spans : reachable=true
+@com.lakshya.exam:id/tag_accessibility_heading : reachable=true
+@com.lakshya.exam:id/tag_accessibility_pane_title : reachable=true
+@com.lakshya.exam:id/tag_compat_insets_dispatch : reachable=true
+@com.lakshya.exam:id/tag_on_apply_window_listener : reachable=true
+@com.lakshya.exam:id/tag_on_receive_content_listener : reachable=false
+@com.lakshya.exam:id/tag_on_receive_content_mime_types : reachable=false
+@com.lakshya.exam:id/tag_screen_reader_focusable : reachable=true
+@com.lakshya.exam:id/tag_state_description : reachable=true
+@com.lakshya.exam:id/tag_system_bar_state_monitor : reachable=false
+@com.lakshya.exam:id/tag_transition_group : reachable=false
+@com.lakshya.exam:id/tag_unhandled_key_event_manager : reachable=true
+@com.lakshya.exam:id/tag_unhandled_key_listeners : reachable=true
+@com.lakshya.exam:id/tag_window_insets_animation_callback : reachable=true
+@com.lakshya.exam:id/text : reachable=false
+@com.lakshya.exam:id/text2 : reachable=false
+@com.lakshya.exam:id/time : reachable=false
+@com.lakshya.exam:id/title : reachable=false
+@com.lakshya.exam:id/view_tree_disjoint_parent : reachable=true
+@com.lakshya.exam:id/view_tree_lifecycle_owner : reachable=true
+@com.lakshya.exam:id/view_tree_on_back_pressed_dispatcher_owner : reachable=true
+@com.lakshya.exam:id/view_tree_saved_state_registry_owner : reachable=true
+@com.lakshya.exam:id/view_tree_view_model_store_owner : reachable=true
+@com.lakshya.exam:id/w_days : reachable=true
+@com.lakshya.exam:id/w_label : reachable=true
+@com.lakshya.exam:id/w_root : reachable=true
+@com.lakshya.exam:id/w_streak : reachable=true
+@com.lakshya.exam:id/wrapped_composition_tag : reachable=true
+@com.lakshya.exam:integer/m3c_window_layout_in_display_cutout_mode : reachable=false
+@com.lakshya.exam:integer/status_bar_notification_info_maxnum : reachable=false
+@com.lakshya.exam:layout/custom_dialog : reachable=false
+@com.lakshya.exam:layout/ime_base_split_test_activity : reachable=false
+@com.lakshya.exam:layout/ime_secondary_split_test_activity : reachable=false
+@com.lakshya.exam:layout/notification_action : reachable=false
+    @com.lakshya.exam:style/Widget_Compat_NotificationActionContainer
+    @com.lakshya.exam:dimen/notification_action_icon_size
+    @com.lakshya.exam:style/Widget_Compat_NotificationActionText
+@com.lakshya.exam:layout/notification_action_tombstone : reachable=false
+    @com.lakshya.exam:style/Widget_Compat_NotificationActionContainer
+    @com.lakshya.exam:dimen/notification_action_icon_size
+    @com.lakshya.exam:style/Widget_Compat_NotificationActionText
+@com.lakshya.exam:layout/notification_template_custom_big : reachable=false
+    @com.lakshya.exam:layout/notification_template_icon_group
+    @com.lakshya.exam:dimen/notification_large_icon_width
+    @com.lakshya.exam:dimen/notification_large_icon_height
+    @com.lakshya.exam:dimen/notification_right_side_padding_top
+    @com.lakshya.exam:layout/notification_template_part_time
+    @com.lakshya.exam:layout/notification_template_part_chronometer
+    @com.lakshya.exam:style/TextAppearance_Compat_Notification_Info
+@com.lakshya.exam:layout/notification_template_icon_group : reachable=false
+    @com.lakshya.exam:dimen/notification_large_icon_width
+    @com.lakshya.exam:dimen/notification_large_icon_height
+    @com.lakshya.exam:dimen/notification_big_circle_margin
+    @com.lakshya.exam:dimen/notification_right_icon_size
+@com.lakshya.exam:layout/notification_template_part_chronometer : reachable=false
+    @com.lakshya.exam:style/TextAppearance_Compat_Notification_Time
+@com.lakshya.exam:layout/notification_template_part_time : reachable=false
+    @com.lakshya.exam:style/TextAppearance_Compat_Notification_Time
+@com.lakshya.exam:layout/widget_countdown : reachable=true
+    @com.lakshya.exam:drawable/widget_bg
+@com.lakshya.exam:mipmap/ic_launcher : reachable=true
+    @com.lakshya.exam:drawable/ic_launcher_background
+    @com.lakshya.exam:drawable/ic_launcher_foreground
+@com.lakshya.exam:string/act_done : reachable=true
+@com.lakshya.exam:string/act_later : reachable=true
+@com.lakshya.exam:string/act_skip : reachable=true
+@com.lakshya.exam:string/act_tomorrow : reachable=true
+@com.lakshya.exam:string/add_block : reachable=true
+@com.lakshya.exam:string/add_block_short : reachable=true
+@com.lakshya.exam:string/add_exam : reachable=true
+@com.lakshya.exam:string/again_text : reachable=true
+@com.lakshya.exam:string/again_title : reachable=true
+@com.lakshya.exam:string/androidx_startup : reachable=true
+@com.lakshya.exam:string/app_name : reachable=true
+@com.lakshya.exam:string/ask_goal : reachable=true
+@com.lakshya.exam:string/ask_name : reachable=true
+@com.lakshya.exam:string/ask_reminder : reachable=true
+@com.lakshya.exam:string/ask_theme : reachable=true
+@com.lakshya.exam:string/auto_preview : reachable=true
+@com.lakshya.exam:string/auto_replace_note : reachable=true
+@com.lakshya.exam:string/auto_sub : reachable=true
+@com.lakshya.exam:string/auto_title : reachable=true
+@com.lakshya.exam:string/autofill : reachable=true
+@com.lakshya.exam:string/back : reachable=true
+@com.lakshya.exam:string/best_streak : reachable=true
+@com.lakshya.exam:string/block_len : reachable=false
+@com.lakshya.exam:string/brand_fix : reachable=true
+@com.lakshya.exam:string/break_label : reachable=true
+@com.lakshya.exam:string/break_len : reachable=true
+@com.lakshya.exam:string/break_title : reachable=true
+@com.lakshya.exam:string/by_subject : reachable=true
+@com.lakshya.exam:string/call_notification_answer_action : reachable=false
+@com.lakshya.exam:string/call_notification_answer_video_action : reachable=false
+@com.lakshya.exam:string/call_notification_decline_action : reachable=false
+@com.lakshya.exam:string/call_notification_hang_up_action : reachable=false
+@com.lakshya.exam:string/call_notification_incoming_text : reachable=false
+@com.lakshya.exam:string/call_notification_ongoing_text : reachable=false
+@com.lakshya.exam:string/call_notification_screening_text : reachable=false
+@com.lakshya.exam:string/carried : reachable=true
+@com.lakshya.exam:string/ch_focus : reachable=true
+@com.lakshya.exam:string/ch_focus_done : reachable=true
+@com.lakshya.exam:string/channel_daily : reachable=true
+@com.lakshya.exam:string/checklist : reachable=true
+@com.lakshya.exam:string/chk_admit : reachable=true
+@com.lakshya.exam:string/chk_early : reachable=true
+@com.lakshya.exam:string/chk_id : reachable=true
+@com.lakshya.exam:string/chk_pens : reachable=true
+@com.lakshya.exam:string/chk_water : reachable=true
+@com.lakshya.exam:string/close_drawer : reachable=false
+@com.lakshya.exam:string/close_sheet : reachable=false
+@com.lakshya.exam:string/daily_goal : reachable=true
+@com.lakshya.exam:string/daily_reminder : reachable=true
+@com.lakshya.exam:string/date_not_announced : reachable=true
+@com.lakshya.exam:string/date_official : reachable=true
+@com.lakshya.exam:string/date_tentative : reachable=true
+@com.lakshya.exam:string/day_letters : reachable=true
+@com.lakshya.exam:string/day_to : reachable=true
+@com.lakshya.exam:string/days_studied : reachable=true
+@com.lakshya.exam:string/days_to : reachable=true
+@com.lakshya.exam:string/default_error_message : reachable=true
+@com.lakshya.exam:string/default_popup_window_title : reachable=true
+@com.lakshya.exam:string/delete : reachable=true
+@com.lakshya.exam:string/done_count : reachable=true
+@com.lakshya.exam:string/done_label : reachable=true
+@com.lakshya.exam:string/done_today : reachable=true
+@com.lakshya.exam:string/dropdown_menu : reachable=false
+@com.lakshya.exam:string/edit_block : reachable=true
+@com.lakshya.exam:string/eve_text : reachable=true
+@com.lakshya.exam:string/eve_title : reachable=true
+@com.lakshya.exam:string/exam_date : reachable=true
+@com.lakshya.exam:string/exam_done : reachable=true
+@com.lakshya.exam:string/exam_name : reachable=true
+@com.lakshya.exam:string/exam_today : reachable=true
+@com.lakshya.exam:string/focus : reachable=true
+@com.lakshya.exam:string/focus_done_title : reachable=false
+@com.lakshya.exam:string/focus_len : reachable=true
+@com.lakshya.exam:string/focus_mix : reachable=true
+@com.lakshya.exam:string/focus_revision : reachable=true
+@com.lakshya.exam:string/focus_theory : reachable=true
+@com.lakshya.exam:string/focusing : reachable=true
+@com.lakshya.exam:string/get_started : reachable=true
+@com.lakshya.exam:string/goal_done_text : reachable=true
+@com.lakshya.exam:string/goal_done_title : reachable=true
+@com.lakshya.exam:string/good_afternoon : reachable=true
+@com.lakshya.exam:string/good_evening : reachable=true
+@com.lakshya.exam:string/good_morning : reachable=true
+@com.lakshya.exam:string/hours_day : reachable=true
+@com.lakshya.exam:string/in_progress : reachable=true
+@com.lakshya.exam:string/indeterminate : reachable=true
+@com.lakshya.exam:string/intro_1 : reachable=true
+@com.lakshya.exam:string/intro_1s : reachable=true
+@com.lakshya.exam:string/intro_2 : reachable=true
+@com.lakshya.exam:string/intro_2s : reachable=true
+@com.lakshya.exam:string/intro_3 : reachable=true
+@com.lakshya.exam:string/intro_3s : reachable=true
+@com.lakshya.exam:string/intro_4 : reachable=true
+@com.lakshya.exam:string/intro_4s : reachable=true
+@com.lakshya.exam:string/intro_free : reachable=true
+@com.lakshya.exam:string/intro_sub : reachable=true
+@com.lakshya.exam:string/intro_title : reachable=true
+@com.lakshya.exam:string/kind_questions : reachable=true
+@com.lakshya.exam:string/kind_questions_hint : reachable=true
+@com.lakshya.exam:string/kind_revision : reachable=true
+@com.lakshya.exam:string/kind_revision_hint : reachable=true
+@com.lakshya.exam:string/kind_theory : reachable=true
+@com.lakshya.exam:string/kind_theory_hint : reachable=true
+@com.lakshya.exam:string/lets_go : reachable=true
+@com.lakshya.exam:string/m3c_bottom_sheet_collapse_description : reachable=false
+@com.lakshya.exam:string/m3c_bottom_sheet_dismiss_description : reachable=false
+@com.lakshya.exam:string/m3c_bottom_sheet_drag_handle_description : reachable=false
+@com.lakshya.exam:string/m3c_bottom_sheet_expand_description : reachable=false
+@com.lakshya.exam:string/m3c_bottom_sheet_pane_title : reachable=false
+@com.lakshya.exam:string/m3c_date_input_headline : reachable=false
+@com.lakshya.exam:string/m3c_date_input_headline_description : reachable=false
+@com.lakshya.exam:string/m3c_date_input_invalid_for_pattern : reachable=true
+@com.lakshya.exam:string/m3c_date_input_invalid_not_allowed : reachable=true
+@com.lakshya.exam:string/m3c_date_input_invalid_year_range : reachable=true
+@com.lakshya.exam:string/m3c_date_input_label : reachable=true
+@com.lakshya.exam:string/m3c_date_input_no_input_description : reachable=false
+@com.lakshya.exam:string/m3c_date_input_title : reachable=false
+@com.lakshya.exam:string/m3c_date_picker_headline : reachable=false
+@com.lakshya.exam:string/m3c_date_picker_headline_description : reachable=false
+@com.lakshya.exam:string/m3c_date_picker_navigate_to_year_description : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_no_selection_description : reachable=false
+@com.lakshya.exam:string/m3c_date_picker_scroll_to_earlier_years : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_scroll_to_later_years : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_calendar_mode : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_day_selection : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_input_mode : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_next_month : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_previous_month : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_switch_to_year_selection : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_title : reachable=false
+@com.lakshya.exam:string/m3c_date_picker_today_description : reachable=true
+@com.lakshya.exam:string/m3c_date_picker_year_picker_pane_title : reachable=true
+@com.lakshya.exam:string/m3c_date_range_input_invalid_range_input : reachable=false
+@com.lakshya.exam:string/m3c_date_range_input_title : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_day_in_range : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_end_headline : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_scroll_to_next_month : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_scroll_to_previous_month : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_start_headline : reachable=false
+@com.lakshya.exam:string/m3c_date_range_picker_title : reachable=false
+@com.lakshya.exam:string/m3c_dialog : reachable=true
+@com.lakshya.exam:string/m3c_dropdown_menu_collapsed : reachable=false
+@com.lakshya.exam:string/m3c_dropdown_menu_expanded : reachable=false
+@com.lakshya.exam:string/m3c_dropdown_menu_toggle : reachable=false
+@com.lakshya.exam:string/m3c_search_bar_search : reachable=false
+@com.lakshya.exam:string/m3c_snackbar_dismiss : reachable=false
+@com.lakshya.exam:string/m3c_suggestions_available : reachable=false
+@com.lakshya.exam:string/m3c_time_picker_am : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_hour : reachable=false
+@com.lakshya.exam:string/m3c_time_picker_hour_24h_suffix : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_hour_selection : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_hour_suffix : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_hour_text_field : reachable=false
+@com.lakshya.exam:string/m3c_time_picker_minute : reachable=false
+@com.lakshya.exam:string/m3c_time_picker_minute_selection : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_minute_suffix : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_minute_text_field : reachable=false
+@com.lakshya.exam:string/m3c_time_picker_period_toggle_description : reachable=true
+@com.lakshya.exam:string/m3c_time_picker_pm : reachable=true
+@com.lakshya.exam:string/m3c_tooltip_long_press_label : reachable=false
+@com.lakshya.exam:string/m3c_tooltip_pane_description : reachable=false
+@com.lakshya.exam:string/make_plan : reachable=true
+@com.lakshya.exam:string/mark_studied : reachable=true
+@com.lakshya.exam:string/may_change : reachable=true
+@com.lakshya.exam:string/milestone_text : reachable=true
+@com.lakshya.exam:string/missed_hint : reachable=true
+@com.lakshya.exam:string/missed_label : reachable=true
+@com.lakshya.exam:string/moved_label : reachable=true
+@com.lakshya.exam:string/my_exams : reachable=true
+@com.lakshya.exam:string/navigation_menu : reachable=false
+@com.lakshya.exam:string/need_subject : reachable=true
+@com.lakshya.exam:string/next : reachable=true
+@com.lakshya.exam:string/next_text : reachable=true
+@com.lakshya.exam:string/next_title : reachable=true
+@com.lakshya.exam:string/no_ads : reachable=true
+@com.lakshya.exam:string/no_blocks : reachable=true
+@com.lakshya.exam:string/no_plan : reachable=true
+@com.lakshya.exam:string/not_selected : reachable=true
+@com.lakshya.exam:string/notif_off : reachable=true
+@com.lakshya.exam:string/notif_text : reachable=true
+@com.lakshya.exam:string/notif_title : reachable=true
+@com.lakshya.exam:string/now_label : reachable=true
+@com.lakshya.exam:string/off : reachable=true
+@com.lakshya.exam:string/other : reachable=true
+@com.lakshya.exam:string/own_sub : reachable=true
+@com.lakshya.exam:string/own_title : reachable=true
+@com.lakshya.exam:string/paper_date : reachable=true
+@com.lakshya.exam:string/pause : reachable=true
+@com.lakshya.exam:string/paused : reachable=true
+@com.lakshya.exam:string/paused_left : reachable=true
+@com.lakshya.exam:string/pick_date : reachable=true
+@com.lakshya.exam:string/range_end : reachable=false
+@com.lakshya.exam:string/range_start : reachable=false
+@com.lakshya.exam:string/remake : reachable=true
+@com.lakshya.exam:string/repeat_on : reachable=true
+@com.lakshya.exam:string/resting : reachable=true
+@com.lakshya.exam:string/resume : reachable=true
+@com.lakshya.exam:string/rhythm : reachable=true
+@com.lakshya.exam:string/rhythm_hint : reachable=true
+@com.lakshya.exam:string/save : reachable=true
+@com.lakshya.exam:string/selected : reachable=true
+@com.lakshya.exam:string/settings : reachable=false
+@com.lakshya.exam:string/share : reachable=true
+@com.lakshya.exam:string/share_text : reachable=true
+@com.lakshya.exam:string/skip_break : reachable=true
+@com.lakshya.exam:string/skipped_label : reachable=true
+@com.lakshya.exam:string/slot_text : reachable=true
+@com.lakshya.exam:string/snackbar_pane_title : reachable=false
+@com.lakshya.exam:string/start : reachable=false
+@com.lakshya.exam:string/start_at : reachable=true
+@com.lakshya.exam:string/start_focus : reachable=true
+@com.lakshya.exam:string/start_timer : reachable=true
+@com.lakshya.exam:string/state_empty : reachable=true
+@com.lakshya.exam:string/state_off : reachable=true
+@com.lakshya.exam:string/state_on : reachable=true
+@com.lakshya.exam:string/status_bar_notification_info_overflow : reachable=false
+@com.lakshya.exam:string/stop : reachable=true
+@com.lakshya.exam:string/studied_short : reachable=true
+@com.lakshya.exam:string/studied_today : reachable=false
+@com.lakshya.exam:string/study_days : reachable=true
+@com.lakshya.exam:string/subject : reachable=true
+@com.lakshya.exam:string/subject_hint : reachable=true
+@com.lakshya.exam:string/subject_name : reachable=true
+@com.lakshya.exam:string/subjects : reachable=true
+@com.lakshya.exam:string/switch_role : reachable=true
+@com.lakshya.exam:string/tab : reachable=true
+@com.lakshya.exam:string/tab_focus : reachable=true
+@com.lakshya.exam:string/tab_home : reachable=true
+@com.lakshya.exam:string/tab_me : reachable=true
+@com.lakshya.exam:string/tab_plan : reachable=true
+@com.lakshya.exam:string/tagline : reachable=true
+@com.lakshya.exam:string/template_percent : reachable=true
+@com.lakshya.exam:string/th_dark : reachable=true
+@com.lakshya.exam:string/th_day : reachable=false
+@com.lakshya.exam:string/th_forest : reachable=false
+@com.lakshya.exam:string/th_lavender : reachable=false
+@com.lakshya.exam:string/th_light : reachable=true
+@com.lakshya.exam:string/th_night : reachable=false
+@com.lakshya.exam:string/th_ocean : reachable=false
+@com.lakshya.exam:string/th_sunset : reachable=false
+@com.lakshya.exam:string/theme : reachable=true
+@com.lakshya.exam:string/then_break : reachable=true
+@com.lakshya.exam:string/this_week : reachable=true
+@com.lakshya.exam:string/timetable : reachable=true
+@com.lakshya.exam:string/today : reachable=true
+@com.lakshya.exam:string/today_sessions : reachable=true
+@com.lakshya.exam:string/todays_plan : reachable=true
+@com.lakshya.exam:string/tooltip_description : reachable=false
+@com.lakshya.exam:string/tooltip_label : reachable=false
+@com.lakshya.exam:string/total_time : reachable=true
+@com.lakshya.exam:string/turn_on : reachable=true
+@com.lakshya.exam:string/what_kind : reachable=true
+@com.lakshya.exam:string/which_exam : reachable=true
+@com.lakshya.exam:string/widget_desc : reachable=false
+@com.lakshya.exam:string/your_name : reachable=true
+@com.lakshya.exam:style/DialogWindowTheme : reachable=true
+@com.lakshya.exam:style/EdgeToEdgeFloatingDialogTheme : reachable=false
+    @com.lakshya.exam:integer/m3c_window_layout_in_display_cutout_mode
+@com.lakshya.exam:style/EdgeToEdgeFloatingDialogWindowTheme : reachable=false
+    @com.lakshya.exam:style/EdgeToEdgeFloatingDialogTheme
+@com.lakshya.exam:style/FloatingDialogTheme : reachable=false
+@com.lakshya.exam:style/FloatingDialogWindowTheme : reachable=true
+    @com.lakshya.exam:style/FloatingDialogTheme
+@com.lakshya.exam:style/TextAppearance_Compat_Notification : reachable=false
+@com.lakshya.exam:style/TextAppearance_Compat_Notification_Info : reachable=false
+@com.lakshya.exam:style/TextAppearance_Compat_Notification_Line2 : reachable=false
+    @com.lakshya.exam:style/TextAppearance_Compat_Notification_Info
+@com.lakshya.exam:style/TextAppearance_Compat_Notification_Time : reachable=false
+@com.lakshya.exam:style/TextAppearance_Compat_Notification_Title : reachable=false
+@com.lakshya.exam:style/Theme_Lakshya : reachable=true
+@com.lakshya.exam:style/Widget_Compat_NotificationActionContainer : reachable=false
+    @com.lakshya.exam:drawable/notification_action_background
+@com.lakshya.exam:style/Widget_Compat_NotificationActionText : reachable=false
+    @com.lakshya.exam:color/androidx_core_secondary_text_default_material_light
+    @com.lakshya.exam:dimen/notification_action_text_size
+@com.lakshya.exam:xml/file_paths : reachable=true
+@com.lakshya.exam:xml/widget_info : reachable=true
+    @com.lakshya.exam:layout/widget_countdown
+    @com.lakshya.exam:string/widget_desc
+
+The root reachable resources are:
+ array:break_tips:2130771968
+ array:daily_lines:2130771969
+ drawable:ic_stat:2131034120
+ font:plus_jakarta:2131099648
+ id:accessibility_action_clickable_span:2131165184
+ id:accessibility_custom_action_0:2131165185
+ id:accessibility_custom_action_1:2131165186
+ id:accessibility_custom_action_10:2131165187
+ id:accessibility_custom_action_11:2131165188
+ id:accessibility_custom_action_12:2131165189
+ id:accessibility_custom_action_13:2131165190
+ id:accessibility_custom_action_14:2131165191
+ id:accessibility_custom_action_15:2131165192
+ id:accessibility_custom_action_16:2131165193
+ id:accessibility_custom_action_17:2131165194
+ id:accessibility_custom_action_18:2131165195
+ id:accessibility_custom_action_19:2131165196
+ id:accessibility_custom_action_2:2131165197
+ id:accessibility_custom_action_20:2131165198
+ id:accessibility_custom_action_21:2131165199
+ id:accessibility_custom_action_22:2131165200
+ id:accessibility_custom_action_23:2131165201
+ id:accessibility_custom_action_24:2131165202
+ id:accessibility_custom_action_25:2131165203
+ id:accessibility_custom_action_26:2131165204
+ id:accessibility_custom_action_27:2131165205
+ id:accessibility_custom_action_28:2131165206
+ id:accessibility_custom_action_29:2131165207
+ id:accessibility_custom_action_3:2131165208
+ id:accessibility_custom_action_30:2131165209
+ id:accessibility_custom_action_31:2131165210
+ id:accessibility_custom_action_4:2131165211
+ id:accessibility_custom_action_5:2131165212
+ id:accessibility_custom_action_6:2131165213
+ id:accessibility_custom_action_7:2131165214
+ id:accessibility_custom_action_8:2131165215
+ id:accessibility_custom_action_9:2131165216
+ id:androidx_compose_ui_view_composition_context:2131165222
+ id:compose_view_saveable_id_tag:2131165226
+ id:consume_window_insets_tag:2131165227
+ id:hide_graphics_layer_in_inspector_tag:2131165231
+ id:hide_in_inspector_tag:2131165233
+ id:inspection_slot_table_set:2131165237
+ id:is_pooling_container_tag:2131165238
+ id:pooling_container_listener_holder_tag:2131165246
+ id:report_drawn:2131165247
+ id:tag_accessibility_actions:2131165250
+ id:tag_accessibility_clickable_spans:2131165251
+ id:tag_accessibility_heading:2131165252
+ id:tag_accessibility_pane_title:2131165253
+ id:tag_compat_insets_dispatch:2131165254
+ id:tag_on_apply_window_listener:2131165255
+ id:tag_screen_reader_focusable:2131165258
+ id:tag_state_description:2131165259
+ id:tag_unhandled_key_event_manager:2131165262
+ id:tag_unhandled_key_listeners:2131165263
+ id:tag_window_insets_animation_callback:2131165264
+ id:view_tree_disjoint_parent:2131165269
+ id:view_tree_lifecycle_owner:2131165270
+ id:view_tree_on_back_pressed_dispatcher_owner:2131165271
+ id:view_tree_saved_state_registry_owner:2131165272
+ id:view_tree_view_model_store_owner:2131165273
+ id:w_days:2131165274
+ id:w_label:2131165275
+ id:w_root:2131165276
+ id:w_streak:2131165277
+ id:wrapped_composition_tag:2131165278
+ layout:widget_countdown:2131296265
+ mipmap:ic_launcher:2131361792
+ string:act_done:2131427328
+ string:act_later:2131427329
+ string:act_skip:2131427330
+ string:act_tomorrow:2131427331
+ string:add_block:2131427332
+ string:add_block_short:2131427333
+ string:add_exam:2131427334
+ string:again_text:2131427335
+ string:again_title:2131427336
+ string:androidx_startup:2131427337
+ string:app_name:2131427338
+ string:ask_goal:2131427339
+ string:ask_name:2131427340
+ string:ask_reminder:2131427341
+ string:ask_theme:2131427342
+ string:auto_preview:2131427343
+ string:auto_replace_note:2131427344
+ string:auto_sub:2131427345
+ string:auto_title:2131427346
+ string:autofill:2131427347
+ string:back:2131427348
+ string:best_streak:2131427349
+ string:brand_fix:2131427351
+ string:break_label:2131427352
+ string:break_len:2131427353
+ string:break_title:2131427354
+ string:by_subject:2131427355
+ string:carried:2131427363
+ string:ch_focus:2131427364
+ string:ch_focus_done:2131427365
+ string:channel_daily:2131427366
+ string:checklist:2131427367
+ string:chk_admit:2131427368
+ string:chk_early:2131427369
+ string:chk_id:2131427370
+ string:chk_pens:2131427371
+ string:chk_water:2131427372
+ string:daily_goal:2131427375
+ string:daily_reminder:2131427376
+ string:date_not_announced:2131427377
+ string:date_official:2131427378
+ string:date_tentative:2131427379
+ string:day_letters:2131427380
+ string:day_to:2131427381
+ string:days_studied:2131427382
+ string:days_to:2131427383
+ string:default_error_message:2131427384
+ string:default_popup_window_title:2131427385
+ string:delete:2131427386
+ string:done_count:2131427387
+ string:done_label:2131427388
+ string:done_today:2131427389
+ string:edit_block:2131427391
+ string:eve_text:2131427392
+ string:eve_title:2131427393
+ string:exam_date:2131427394
+ string:exam_done:2131427395
+ string:exam_name:2131427396
+ string:exam_today:2131427397
+ string:focus:2131427398
+ string:focus_len:2131427400
+ string:focus_mix:2131427401
+ string:focus_revision:2131427402
+ string:focus_theory:2131427403
+ string:focusing:2131427404
+ string:get_started:2131427405
+ string:goal_done_text:2131427406
+ string:goal_done_title:2131427407
+ string:good_afternoon:2131427408
+ string:good_evening:2131427409
+ string:good_morning:2131427410
+ string:hours_day:2131427411
+ string:in_progress:2131427412
+ string:indeterminate:2131427413
+ string:intro_1:2131427414
+ string:intro_1s:2131427415
+ string:intro_2:2131427416
+ string:intro_2s:2131427417
+ string:intro_3:2131427418
+ string:intro_3s:2131427419
+ string:intro_4:2131427420
+ string:intro_4s:2131427421
+ string:intro_free:2131427422
+ string:intro_sub:2131427423
+ string:intro_title:2131427424
+ string:kind_questions:2131427425
+ string:kind_questions_hint:2131427426
+ string:kind_revision:2131427427
+ string:kind_revision_hint:2131427428
+ string:kind_theory:2131427429
+ string:kind_theory_hint:2131427430
+ string:lets_go:2131427431
+ string:m3c_date_input_invalid_for_pattern:2131427439
+ string:m3c_date_input_invalid_not_allowed:2131427440
+ string:m3c_date_input_invalid_year_range:2131427441
+ string:m3c_date_input_label:2131427442
+ string:m3c_date_picker_navigate_to_year_description:2131427447
+ string:m3c_date_picker_scroll_to_earlier_years:2131427449
+ string:m3c_date_picker_scroll_to_later_years:2131427450
+ string:m3c_date_picker_switch_to_calendar_mode:2131427451
+ string:m3c_date_picker_switch_to_day_selection:2131427452
+ string:m3c_date_picker_switch_to_input_mode:2131427453
+ string:m3c_date_picker_switch_to_next_month:2131427454
+ string:m3c_date_picker_switch_to_previous_month:2131427455
+ string:m3c_date_picker_switch_to_year_selection:2131427456
+ string:m3c_date_picker_today_description:2131427458
+ string:m3c_date_picker_year_picker_pane_title:2131427459
+ string:m3c_dialog:2131427468
+ string:m3c_time_picker_am:2131427475
+ string:m3c_time_picker_hour_24h_suffix:2131427477
+ string:m3c_time_picker_hour_selection:2131427478
+ string:m3c_time_picker_hour_suffix:2131427479
+ string:m3c_time_picker_minute_selection:2131427482
+ string:m3c_time_picker_minute_suffix:2131427483
+ string:m3c_time_picker_period_toggle_description:2131427485
+ string:m3c_time_picker_pm:2131427486
+ string:make_plan:2131427489
+ string:mark_studied:2131427490
+ string:may_change:2131427491
+ string:milestone_text:2131427492
+ string:missed_hint:2131427493
+ string:missed_label:2131427494
+ string:moved_label:2131427495
+ string:my_exams:2131427496
+ string:need_subject:2131427498
+ string:next:2131427499
+ string:next_text:2131427500
+ string:next_title:2131427501
+ string:no_ads:2131427502
+ string:no_blocks:2131427503
+ string:no_plan:2131427504
+ string:not_selected:2131427505
+ string:notif_off:2131427506
+ string:notif_text:2131427507
+ string:notif_title:2131427508
+ string:now_label:2131427509
+ string:off:2131427510
+ string:other:2131427511
+ string:own_sub:2131427512
+ string:own_title:2131427513
+ string:paper_date:2131427514
+ string:pause:2131427515
+ string:paused:2131427516
+ string:paused_left:2131427517
+ string:pick_date:2131427518
+ string:remake:2131427521
+ string:repeat_on:2131427522
+ string:resting:2131427523
+ string:resume:2131427524
+ string:rhythm:2131427525
+ string:rhythm_hint:2131427526
+ string:save:2131427527
+ string:selected:2131427528
+ string:share:2131427530
+ string:share_text:2131427531
+ string:skip_break:2131427532
+ string:skipped_label:2131427533
+ string:slot_text:2131427534
+ string:start_at:2131427537
+ string:start_focus:2131427538
+ string:start_timer:2131427539
+ string:state_empty:2131427540
+ string:state_off:2131427541
+ string:state_on:2131427542
+ string:stop:2131427544
+ string:studied_short:2131427545
+ string:study_days:2131427547
+ string:subject:2131427548
+ string:subject_hint:2131427549
+ string:subject_name:2131427550
+ string:subjects:2131427551
+ string:switch_role:2131427552
+ string:tab:2131427553
+ string:tab_focus:2131427554
+ string:tab_home:2131427555
+ string:tab_me:2131427556
+ string:tab_plan:2131427557
+ string:tagline:2131427558
+ string:template_percent:2131427559
+ string:th_dark:2131427560
+ string:th_light:2131427564
+ string:theme:2131427568
+ string:then_break:2131427569
+ string:this_week:2131427570
+ string:timetable:2131427571
+ string:today:2131427572
+ string:today_sessions:2131427573
+ string:todays_plan:2131427574
+ string:total_time:2131427577
+ string:turn_on:2131427578
+ string:what_kind:2131427579
+ string:which_exam:2131427580
+ string:your_name:2131427582
+ style:DialogWindowTheme:2131492864
+ style:FloatingDialogWindowTheme:2131492868
+ style:Theme_Lakshya:2131492874
+ xml:file_paths:2131623936
+ xml:widget_info:2131623937
+Unused resources are: 
+ color:androidx_core_ripple_material_light:2130903040
+ color:androidx_core_secondary_text_default_material_light:2130903041
+ color:call_notification_answer_color:2130903042
+ color:call_notification_decline_color:2130903043
+ color:notification_action_color_filter:2130903044
+ color:notification_icon_bg_color:2130903045
+ color:vector_tint_color:2130903046
+ color:vector_tint_theme_color:2130903047
+ dimen:compat_button_inset_horizontal_material:2130968576
+ dimen:compat_button_inset_vertical_material:2130968577
+ dimen:compat_button_padding_horizontal_material:2130968578
+ dimen:compat_button_padding_vertical_material:2130968579
+ dimen:compat_control_corner_material:2130968580
+ dimen:compat_notification_large_icon_max_height:2130968581
+ dimen:compat_notification_large_icon_max_width:2130968582
+ dimen:notification_action_icon_size:2130968583
+ dimen:notification_action_text_size:2130968584
+ dimen:notification_big_circle_margin:2130968585
+ dimen:notification_content_margin_start:2130968586
+ dimen:notification_large_icon_height:2130968587
+ dimen:notification_large_icon_width:2130968588
+ dimen:notification_main_column_padding_top:2130968589
+ dimen:notification_media_narrow_margin:2130968590
+ dimen:notification_right_icon_size:2130968591
+ dimen:notification_right_side_padding_top:2130968592
+ dimen:notification_small_icon_background_padding:2130968593
+ dimen:notification_small_icon_size_as_large:2130968594
+ dimen:notification_subtext_size:2130968595
+ dimen:notification_top_pad:2130968596
+ dimen:notification_top_pad_large_text:2130968597
+ drawable:ic_call_answer:2131034112
+ drawable:ic_call_answer_low:2131034113
+ drawable:ic_call_answer_video:2131034114
+ drawable:ic_call_answer_video_low:2131034115
+ drawable:ic_call_decline:2131034116
+ drawable:ic_call_decline_low:2131034117
+ drawable:notification_action_background:2131034121
+ drawable:notification_bg:2131034122
+ drawable:notification_bg_low:2131034123
+ drawable:notification_bg_low_normal:2131034124
+ drawable:notification_bg_low_pressed:2131034125
+ drawable:notification_bg_normal:2131034126
+ drawable:notification_bg_normal_pressed:2131034127
+ drawable:notification_icon_background:2131034128
+ drawable:notification_oversize_large_icon_bg:2131034129
+ drawable:notification_template_icon_bg:2131034130
+ drawable:notification_template_icon_low_bg:2131034131
+ drawable:notification_tile_bg:2131034132
+ drawable:notify_panel_notification_icon_bg:2131034133
+ id:action_container:2131165217
+ id:action_divider:2131165218
+ id:action_image:2131165219
+ id:action_text:2131165220
+ id:actions:2131165221
+ id:async:2131165223
+ id:blocking:2131165224
+ id:chronometer:2131165225
+ id:dialog_button:2131165228
+ id:edit_text_id:2131165229
+ id:forever:2131165230
+ id:hide_ime_id:2131165232
+ id:icon:2131165234
+ id:icon_group:2131165235
+ id:info:2131165236
+ id:italic:2131165239
+ id:line1:2131165240
+ id:line3:2131165241
+ id:normal:2131165242
+ id:notification_background:2131165243
+ id:notification_main_column:2131165244
+ id:notification_main_column_container:2131165245
+ id:right_icon:2131165248
+ id:right_side:2131165249
+ id:tag_on_receive_content_listener:2131165256
+ id:tag_on_receive_content_mime_types:2131165257
+ id:tag_system_bar_state_monitor:2131165260
+ id:tag_transition_group:2131165261
+ id:text:2131165265
+ id:text2:2131165266
+ id:time:2131165267
+ id:title:2131165268
+ integer:m3c_window_layout_in_display_cutout_mode:2131230720
+ integer:status_bar_notification_info_maxnum:2131230721
+ layout:custom_dialog:2131296256
+ layout:ime_base_split_test_activity:2131296257
+ layout:ime_secondary_split_test_activity:2131296258
+ layout:notification_action:2131296259
+ layout:notification_action_tombstone:2131296260
+ layout:notification_template_custom_big:2131296261
+ layout:notification_template_icon_group:2131296262
+ layout:notification_template_part_chronometer:2131296263
+ layout:notification_template_part_time:2131296264
+ string:block_len:2131427350
+ string:call_notification_answer_action:2131427356
+ string:call_notification_answer_video_action:2131427357
+ string:call_notification_decline_action:2131427358
+ string:call_notification_hang_up_action:2131427359
+ string:call_notification_incoming_text:2131427360
+ string:call_notification_ongoing_text:2131427361
+ string:call_notification_screening_text:2131427362
+ string:close_drawer:2131427373
+ string:close_sheet:2131427374
+ string:dropdown_menu:2131427390
+ string:focus_done_title:2131427399
+ string:m3c_bottom_sheet_collapse_description:2131427432
+ string:m3c_bottom_sheet_dismiss_description:2131427433
+ string:m3c_bottom_sheet_drag_handle_description:2131427434
+ string:m3c_bottom_sheet_expand_description:2131427435
+ string:m3c_bottom_sheet_pane_title:2131427436
+ string:m3c_date_input_headline:2131427437
+ string:m3c_date_input_headline_description:2131427438
+ string:m3c_date_input_no_input_description:2131427443
+ string:m3c_date_input_title:2131427444
+ string:m3c_date_picker_headline:2131427445
+ string:m3c_date_picker_headline_description:2131427446
+ string:m3c_date_picker_no_selection_description:2131427448
+ string:m3c_date_picker_title:2131427457
+ string:m3c_date_range_input_invalid_range_input:2131427460
+ string:m3c_date_range_input_title:2131427461
+ string:m3c_date_range_picker_day_in_range:2131427462
+ string:m3c_date_range_picker_end_headline:2131427463
+ string:m3c_date_range_picker_scroll_to_next_month:2131427464
+ string:m3c_date_range_picker_scroll_to_previous_month:2131427465
+ string:m3c_date_range_picker_start_headline:2131427466
+ string:m3c_date_range_picker_title:2131427467
+ string:m3c_dropdown_menu_collapsed:2131427469
+ string:m3c_dropdown_menu_expanded:2131427470
+ string:m3c_dropdown_menu_toggle:2131427471
+ string:m3c_search_bar_search:2131427472
+ string:m3c_snackbar_dismiss:2131427473
+ string:m3c_suggestions_available:2131427474
+ string:m3c_time_picker_hour:2131427476
+ string:m3c_time_picker_hour_text_field:2131427480
+ string:m3c_time_picker_minute:2131427481
+ string:m3c_time_picker_minute_text_field:2131427484
+ string:m3c_tooltip_long_press_label:2131427487
+ string:m3c_tooltip_pane_description:2131427488
+ string:navigation_menu:2131427497
+ string:range_end:2131427519
+ string:range_start:2131427520
+ string:settings:2131427529
+ string:snackbar_pane_title:2131427535
+ string:start:2131427536
+ string:status_bar_notification_info_overflow:2131427543
+ string:studied_today:2131427546
+ string:th_day:2131427561
+ string:th_forest:2131427562
+ string:th_lavender:2131427563
+ string:th_night:2131427565
+ string:th_ocean:2131427566
+ string:th_sunset:2131427567
+ string:tooltip_description:2131427575
+ string:tooltip_label:2131427576
+ style:EdgeToEdgeFloatingDialogTheme:2131492865
+ style:EdgeToEdgeFloatingDialogWindowTheme:2131492866
+ style:TextAppearance_Compat_Notification:2131492869
+ style:TextAppearance_Compat_Notification_Info:2131492870
+ style:TextAppearance_Compat_Notification_Line2:2131492871
+ style:TextAppearance_Compat_Notification_Time:2131492872
+ style:TextAppearance_Compat_Notification_Title:2131492873
+ style:Widget_Compat_NotificationActionContainer:2131492875
+ style:Widget_Compat_NotificationActionText:2131492876

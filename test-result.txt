@@ -1,0 +1,31 @@
+
+com.lakshya.exam.WalkthroughTest:
+Error in walkthrough(com.lakshya.exam.WalkthroughTest):
+java.lang.AssertionError: Not found: next
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.lakshya.exam.WalkthroughTest.must(WalkthroughTest.kt:35)
+	at com.lakshya.exam.WalkthroughTest.tap(WalkthroughTest.kt:42)
+	at com.lakshya.exam.WalkthroughTest.run(WalkthroughTest.kt:93)
+	at com.lakshya.exam.WalkthroughTest.walkthrough(WalkthroughTest.kt:69)
+
+
+Time: 39.697
+There was 1 failure:
+1) walkthrough(com.lakshya.exam.WalkthroughTest)
+java.lang.AssertionError: Not found: next
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.lakshya.exam.WalkthroughTest.must(WalkthroughTest.kt:35)
+	at com.lakshya.exam.WalkthroughTest.tap(WalkthroughTest.kt:42)
+	at com.lakshya.exam.WalkthroughTest.run(WalkthroughTest.kt:93)
+	at com.lakshya.exam.WalkthroughTest.walkthrough(WalkthroughTest.kt:69)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+5003
+RELEASE_RUNNING

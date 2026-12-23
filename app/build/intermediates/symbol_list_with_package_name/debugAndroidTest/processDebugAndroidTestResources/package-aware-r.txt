@@ -1,0 +1,3 @@
+com.lakshya.exam.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

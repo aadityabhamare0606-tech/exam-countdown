@@ -1,0 +1,76 @@
+12-23 13:56:59.765  2165  4442 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://s5JY4pqDV7LUKnqfjoJRyd1aZ9U5N7WwLuscyn4XEjEgHtOCwVJ5KfowRr-KY_dMbQgMlOud1F2lnf9T3duEdQ==@com.lakshya.exam/ was not found. Marking affiliation data as stale...
+12-23 13:57:00.502  1962  1962 D ImsResolver: maybeAddedImsService, packageName: com.lakshya.exam.test
+12-23 13:57:00.525  1778  4359 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:00.525  1778  4359 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:00.531  2165  4370 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 13:57:00.532  2165  3968 I FontLog : Package com.lakshya.exam.test has no metadata [CONTEXT service_id=132 ]
+12-23 13:57:00.627  2165  4370 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://s5JY4pqDV7LUKnqfjoJRyd1aZ9U5N7WwLuscyn4XEjEgHtOCwVJ5KfowRr-KY_dMbQgMlOud1F2lnf9T3duEdQ==@com.lakshya.exam.test/ was not found. Marking affiliation data as stale...
+12-23 13:57:06.648  4606  4606 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:57:06.688  4606  4606 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-23 13:57:06.690  1670  2010 I ActivityManager: Force stopping com.lakshya.exam appid=10077 user=0: start instr
+12-23 13:57:06.703  1670  2010 I ActivityManager: Start proc 4616:com.lakshya.exam/u0a77 for added application com.lakshya.exam
+12-23 13:57:06.724  4616  4616 I AndroidJUnitRunner: newApplication com.lakshya.exam.App
+12-23 13:57:06.840  4616  4633 I TestRunner: started: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:57:06.867  1670  2010 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=com.lakshya.exam cmp=com.lakshya.exam/.ui.MainActivity} from uid 10077
+12-23 13:57:06.876  4616  4633 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.lakshya.exam\E']].
+12-23 13:57:06.876  4616  4633 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:57:06.895  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: PRE_ON_CREATE
+12-23 13:57:06.942  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: CREATED
+12-23 13:57:06.942  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: STARTED
+12-23 13:57:06.944  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: RESUMED
+12-23 13:57:08.119  1670  1692 I ActivityManager: Displayed com.lakshya.exam/.ui.MainActivity: +1s239ms
+12-23 13:57:10.282  4616  4633 I GestureController: 	at com.lakshya.exam.WalkthroughTest.must(WalkthroughTest.kt:34)
+12-23 13:57:10.282  4616  4633 I GestureController: 	at com.lakshya.exam.WalkthroughTest.tap(WalkthroughTest.kt:42)
+12-23 13:57:10.282  4616  4633 I GestureController: 	at com.lakshya.exam.WalkthroughTest.run(WalkthroughTest.kt:82)
+12-23 13:57:10.282  4616  4633 I GestureController: 	at com.lakshya.exam.WalkthroughTest.walkthrough(WalkthroughTest.kt:69)
+12-23 13:57:10.285  4616  4633 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@8082; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(404, 1558 - 676, 1621); packageName: com.lakshya.exam; className: android.widget.TextView; text: Get started; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-23 13:57:12.569  4616  4664 D ProfileInstaller: Installing profile for com.lakshya.exam
+12-23 13:57:24.207  4706  4706 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:57:24.247  4706  4706 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 13:57:25.099  4616  4621 I zygote64: Compiler allocated 5MB to compile void com.lakshya.exam.ui.OnboardingKt.NameStep(kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-23 13:57:26.508  4706  4706 D AndroidRuntime: Shutting down VM
+12-23 13:57:45.704  4616  4633 E TestRunner: failed: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:57:45.704  4616  4633 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.must(WalkthroughTest.kt:35)
+12-23 13:57:45.704  4616  4633 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.tap(WalkthroughTest.kt:42)
+12-23 13:57:45.704  4616  4633 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.run(WalkthroughTest.kt:93)
+12-23 13:57:45.704  4616  4633 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.walkthrough(WalkthroughTest.kt:69)
+12-23 13:57:45.705  4616  4633 I TestRunner: finished: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:57:45.708  4616  4616 I MonitoringInstr: Finishing activity: com.lakshya.exam.ui.MainActivity@2a28d59
+12-23 13:57:45.711  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: PAUSED
+12-23 13:57:46.510  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: STOPPED
+12-23 13:57:46.526  4616  4616 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@2a28d59 in: DESTROYED
+12-23 13:57:46.620  1670  4345 I ActivityManager: Force stopping com.lakshya.exam appid=10077 user=0: finished inst
+12-23 13:57:46.620  1670  4345 I ActivityManager: Killing 4616:com.lakshya.exam/u0a77 (adj 0): stop com.lakshya.exam
+12-23 13:57:46.626  4606  4606 D AndroidRuntime: Shutting down VM
+12-23 13:57:46.895  1670  1685 I ActivityManager: Force stopping com.lakshya.exam appid=10077 user=-1: deletePackageX
+12-23 13:57:46.897  1670  1697 I PackageManager: Removing old permission: com.lakshya.exam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package com.lakshya.exam
+12-23 13:57:46.949  1670  1697 I ActivityManager: Force stopping com.lakshya.exam appid=10077 user=0: pkg removed
+12-23 13:57:46.961  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:57:46.961  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:57:46.961  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:57:47.007  1778  1778 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.lakshya.exam]
+12-23 13:57:47.316  1670  1697 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl1677336777.tmp/base.apk pkg=com.lakshya.exam isa=x86_64 dexoptFlags=boot_complete,public target-filter=quicken oatDir=/data/app/vmdl1677336777.tmp/oat sharedLibraries=null
+12-23 13:57:47.651  2165  2876 I Icing   : doRemovePackageData com.lakshya.exam
+12-23 13:57:49.311  1670  1697 V BackupManagerService: restoreAtInstall pkg=com.lakshya.exam token=3 restoreSet=0
+12-23 13:57:49.333  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:57:49.333  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 13:57:49.333  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:57:49.333  1670  1685 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:57:49.346  1778  4990 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:49.347  1778  4869 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:49.360  2165  4838 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 13:57:49.371  2165  4880 I FontLog : Package com.lakshya.exam has no metadata [CONTEXT service_id=132 ]
+12-23 13:57:49.402  1962  1962 D ImsResolver: maybeAddedImsService, packageName: com.lakshya.exam
+12-23 13:57:49.478  2165  4838 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://QfK5aQu5JUJwIR50Tci48CM4oSlT0Av9kzoT8kjMtG5upaJzrWUtf3ErQh4Fox45k-w-4RtLZXeom8NLQzX0dA==@com.lakshya.exam/ was not found. Marking affiliation data as stale...
+12-23 13:57:49.549  4991  4991 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:57:49.610  4991  4991 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 13:57:49.618  4991  4991 W Monkey  : args: [-p, com.lakshya.exam, -c, android.intent.category.LAUNCHER, 1]
+12-23 13:57:49.619  4991  4991 W Monkey  :  arg: "com.lakshya.exam"
+12-23 13:57:49.620  4991  4991 W Monkey  : data="com.lakshya.exam"
+12-23 13:57:49.651  1670  3510 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.lakshya.exam/.ui.MainActivity} from uid 2000
+12-23 13:57:49.669  1670  2345 I ActivityManager: Start proc 5003:com.lakshya.exam/u0a79 for activity com.lakshya.exam/.ui.MainActivity
+12-23 13:57:49.677  4991  4991 I AndroidRuntime: VM exiting with result code 0.
+12-23 13:57:49.963  5003  5003 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.text.Layout$TextInclusionStrategy" on path: DexPathList[[zip file "/data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/base.apk"],nativeLibraryDirectories=[/data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/lib/x86_64, /data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-23 13:57:49.973  5003  5003 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.text.Layout$TextInclusionStrategy" on path: DexPathList[[zip file "/data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/base.apk"],nativeLibraryDirectories=[/data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/lib/x86_64, /data/app/com.lakshya.exam-h8ULR5OjTim5vi-pHH1p1w==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-23 13:57:50.887  1670  1692 I ActivityManager: Displayed com.lakshya.exam/.ui.MainActivity: +1s226ms
+12-23 13:57:55.466  5003  5037 D ProfileInstaller: Installing profile for com.lakshya.exam
