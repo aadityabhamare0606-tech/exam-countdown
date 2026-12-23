@@ -32,6 +32,7 @@ object Reminder {
     const val ACTION_REMIND = "com.lakshya.exam.REMIND"
     const val ACTION_MIDNIGHT = "com.lakshya.exam.MIDNIGHT"
     const val ACTION_STUDIED = "com.lakshya.exam.STUDIED"
+    const val ACTION_SLOT = "com.lakshya.exam.SLOT"
     private const val NOTIF = 7
 
     fun createChannel(ctx: Context) {
@@ -62,6 +63,32 @@ object Reminder {
             am.cancel(remind)
         }
         am.setAndAllowWhileIdle(AlarmManager.RTC, nextAt(1), pi(ctx, ACTION_MIDNIGHT, 2))
+        val slotPi = pi(ctx, ACTION_SLOT, 5)
+        val next = Logic.nextSlot(App.store.slots.value, LocalDateTime.now())
+        if (next != null) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.second.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), slotPi)
+        } else {
+            am.cancel(slotPi)
+        }
+    }
+
+    /** "Physics · 18:00–19:00" with a Start button, when a timetable block begins. */
+    fun showSlot(ctx: Context) {
+        val now = LocalDateTime.now()
+        val dow = now.dayOfWeek.value
+        val minute = now.hour * 60 + now.minute
+        val slot = Logic.slotsOn(App.store.slots.value, dow).firstOrNull { minute in (it.start - 2)..(it.start + 10) } ?: return
+        val subject = App.store.subject(slot.subjectId)?.name ?: return
+        val open = PendingIntent.getActivity(
+            ctx, 40,
+            Intent(ctx, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_TAB, 1)
+                .putExtra(MainActivity.EXTRA_SUBJECT, slot.subjectId)
+                .putExtra(MainActivity.EXTRA_MINUTES, slot.minutes)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        notify(ctx, "$subject · ${Logic.clock(slot.start)}–${Logic.clock(slot.end)}", ctx.getString(R.string.slot_text), withStudied = false, id = 50, tap = open)
     }
 
     fun show(ctx: Context) {
@@ -85,7 +112,7 @@ object Reminder {
 
     private val MILESTONES = setOf(100L, 50L, 30L, 15L, 7L, 3L)
 
-    private fun notify(ctx: Context, title: String, text: String, withStudied: Boolean, id: Int = NOTIF) {
+    private fun notify(ctx: Context, title: String, text: String, withStudied: Boolean, id: Int = NOTIF, tap: PendingIntent? = null) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -98,7 +125,7 @@ object Reminder {
             .setColor(0xFFFF8A3D.toInt())
             .setContentTitle(title)
             .setContentText(text)
-            .setContentIntent(open)
+            .setContentIntent(tap ?: open)
             .setAutoCancel(true)
         if (withStudied) b.addAction(0, ctx.getString(R.string.studied_short), pi(ctx, ACTION_STUDIED, 4))
         NotificationManagerCompat.from(ctx).notify(id, b.build())
@@ -111,6 +138,7 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         when (intent.action) {
             Reminder.ACTION_REMIND -> Reminder.show(ctx)
+            Reminder.ACTION_SLOT -> Reminder.showSlot(ctx)
             Reminder.ACTION_STUDIED -> {
                 App.store.setStudied(LocalDate.now().toEpochDay(), true)
                 Reminder.cancelNotification(ctx)

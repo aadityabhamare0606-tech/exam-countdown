@@ -15,6 +15,7 @@ class App : Application() {
         super.onCreate()
         store = Store(this)
         Reminder.createChannel(this)
+        com.lakshya.exam.timer.FocusTimer.createChannels(this)
         // Any change: refresh the widget and the daily reminder.
         store.onChange = {
             CountdownWidget.updateAll(this)

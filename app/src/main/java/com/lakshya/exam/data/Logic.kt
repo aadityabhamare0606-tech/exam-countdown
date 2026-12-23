@@ -1,6 +1,8 @@
 package com.lakshya.exam.data
 
-/** Pure date logic, kept free of Android so it can be unit tested. */
+import java.time.LocalDateTime
+
+/** Pure logic, free of Android so it can be unit tested. */
 object Logic {
     fun daysLeft(examDay: Long, today: Long): Long = examDay - today
 
@@ -26,4 +28,39 @@ object Logic {
 
     /** Last 7 days, oldest first: true if studied. */
     fun week(days: Set<Long>, today: Long): List<Boolean> = (6 downTo 0).map { (today - it) in days }
+
+    fun minutesOn(sessions: List<Session>, day: Long): Int = sessions.filter { it.day == day }.sumOf { it.minutes }
+
+    /** Minutes per day for the last 7 days, oldest first. */
+    fun weekMinutes(sessions: List<Session>, today: Long): List<Int> = (6 downTo 0).map { minutesOn(sessions, today - it) }
+
+    fun perSubject(sessions: List<Session>): Map<Int, Int> = sessions.groupBy { it.subjectId }.mapValues { (_, v) -> v.sumOf { it.minutes } }
+
+    fun slotsOn(slots: List<Slot>, dow: Int): List<Slot> = slots.filter { it.dow == dow }.sortedBy { it.start }
+
+    /** The next timetable block that starts after [now], with its start time. */
+    fun nextSlot(slots: List<Slot>, now: LocalDateTime): Pair<Slot, LocalDateTime>? {
+        if (slots.isEmpty()) return null
+        for (add in 0..7) {
+            val date = now.toLocalDate().plusDays(add.toLong())
+            val dow = date.dayOfWeek.value
+            slotsOn(slots, dow).forEach { s ->
+                val at = date.atTime(s.start / 60, s.start % 60)
+                if (at.isAfter(now)) return s to at
+            }
+        }
+        return null
+    }
+
+    /** "1h 20m", "45m", "0m". */
+    fun hm(min: Int): String = when {
+        min >= 60 && min % 60 == 0 -> "${min / 60}h"
+        min >= 60 -> "${min / 60}h ${min % 60}m"
+        else -> "${min}m"
+    }
+
+    fun clock(min: Int): String = "%02d:%02d".format(min / 60 % 24, min % 60)
+
+    /** Same line for everyone on the same day; changes every day. */
+    fun lineOfDay(day: Long, count: Int): Int = Math.floorMod(day, count.toLong()).toInt()
 }

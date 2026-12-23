@@ -49,7 +49,7 @@ import java.time.format.FormatStyle
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: () -> Unit) {
+fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: () -> Unit, stepLabel: String? = null) {
     val store = App.store
     val colorIndex = initial?.color ?: store.exams.value.size
     val accent = C.accent(colorIndex)
@@ -74,11 +74,11 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
             .padding(horizontal = 20.dp),
     ) {
         Spacer(Modifier.height(12.dp))
-        if (!first) IconButton(Icon.BACK, stringResource(R.string.back), onClick = onBack) else Spacer(Modifier.height(46.dp))
+        IconButton(Icon.BACK, stringResource(R.string.back), onClick = onBack)
         Spacer(Modifier.height(24.dp))
-        if (first) {
-            Text("🎯", fontSize = 44.sp)
-            Spacer(Modifier.height(8.dp))
+        if (stepLabel != null) {
+            Text(stepLabel, color = C.Faint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
         }
         Text(stringResource(R.string.which_exam), color = C.Text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
 
@@ -153,7 +153,7 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
         }
 
         Spacer(Modifier.height(36.dp))
-        BigButton(stringResource(R.string.start), accent, Modifier.fillMaxWidth(), enabled = canSave) {
+        BigButton(stringResource(if (first) R.string.next else R.string.save), accent, Modifier.fillMaxWidth(), enabled = canSave) {
             store.save(Exam(initial?.id ?: store.newId(), name.trim(), emoji.ifBlank { "📘" }, date!!.toEpochDay(), colorIndex, tentative))
             onDone()
         }

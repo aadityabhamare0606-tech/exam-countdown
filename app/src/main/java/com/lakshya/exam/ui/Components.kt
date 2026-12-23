@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -82,7 +84,7 @@ fun Chip(text: String, selected: Boolean, accent: Color, modifier: Modifier = Mo
     }
 }
 
-enum class Icon { BACK, SETTINGS, SHARE, PLUS }
+enum class Icon { BACK, SETTINGS, SHARE, PLUS, HOME, TIMER, PLAN, ME, CLOSE }
 
 @Composable
 fun IconButton(icon: Icon, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -102,11 +104,78 @@ fun IconButton(icon: Icon, label: String, modifier: Modifier = Modifier, onClick
                 Icon.BACK -> { l(0.15f, 0.5f, 0.85f, 0.5f); l(0.15f, 0.5f, 0.45f, 0.2f); l(0.15f, 0.5f, 0.45f, 0.8f) }
                 Icon.PLUS -> { l(0.5f, 0.12f, 0.5f, 0.88f); l(0.12f, 0.5f, 0.88f, 0.5f) }
                 Icon.SHARE -> { l(0.5f, 0.1f, 0.5f, 0.62f); l(0.5f, 0.1f, 0.3f, 0.3f); l(0.5f, 0.1f, 0.7f, 0.3f); l(0.16f, 0.5f, 0.16f, 0.9f); l(0.16f, 0.9f, 0.84f, 0.9f); l(0.84f, 0.9f, 0.84f, 0.5f) }
+                Icon.CLOSE -> { l(0.2f, 0.2f, 0.8f, 0.8f); l(0.8f, 0.2f, 0.2f, 0.8f) }
                 Icon.SETTINGS -> listOf(0.22f to 0.65f, 0.5f to 0.3f, 0.78f to 0.55f).forEach { (y, k) ->
                     l(0.08f, y, 0.92f, y)
                     drawCircle(C.Text, 3.dp.toPx(), Offset(k * s, y * s))
                 }
+                else -> drawTab(icon, C.Text, w)
             }
         }
+    }
+}
+
+
+/** Line icons for the bottom tabs. */
+fun androidx.compose.ui.graphics.drawscope.DrawScope.drawTab(icon: Icon, color: Color, w: Float) {
+    val s = size.width
+    val stroke = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = StrokeCap.Round)
+    fun l(a: Float, b: Float, c: Float, d: Float) = drawLine(color, Offset(a * s, b * s), Offset(c * s, d * s), w, StrokeCap.Round)
+    when (icon) {
+        Icon.HOME -> { l(0.12f, 0.48f, 0.5f, 0.14f); l(0.5f, 0.14f, 0.88f, 0.48f); l(0.22f, 0.4f, 0.22f, 0.88f); l(0.78f, 0.4f, 0.78f, 0.88f); l(0.22f, 0.88f, 0.78f, 0.88f) }
+        Icon.TIMER -> { drawCircle(color, s * 0.36f, Offset(s * 0.5f, s * 0.56f), style = stroke); l(0.5f, 0.56f, 0.5f, 0.36f); l(0.38f, 0.08f, 0.62f, 0.08f) }
+        Icon.PLAN -> {
+            drawRoundRect(color, Offset(s * 0.12f, s * 0.2f), androidx.compose.ui.geometry.Size(s * 0.76f, s * 0.68f), androidx.compose.ui.geometry.CornerRadius(s * 0.1f), style = stroke)
+            l(0.12f, 0.42f, 0.88f, 0.42f); l(0.32f, 0.1f, 0.32f, 0.28f); l(0.68f, 0.1f, 0.68f, 0.28f)
+        }
+        Icon.ME -> { drawCircle(color, s * 0.18f, Offset(s * 0.5f, s * 0.32f), style = stroke); drawArc(color, 180f, 180f, false, Offset(s * 0.16f, s * 0.6f), androidx.compose.ui.geometry.Size(s * 0.68f, s * 0.6f), style = stroke) }
+        else -> Unit
+    }
+}
+
+@Composable
+fun BottomBar(tab: Int, labels: List<String>, onTab: (Int) -> Unit) {
+    val icons = listOf(Icon.HOME, Icon.TIMER, Icon.PLAN, Icon.ME)
+    androidx.compose.foundation.layout.Row(
+        androidx.compose.ui.Modifier
+            .fillMaxWidth()
+            .background(C.Ink2.copy(alpha = 0.96f))
+            .navigationBarsPadding()
+            .padding(vertical = 8.dp),
+    ) {
+        icons.forEachIndexed { i, ic ->
+            val selected = i == tab
+            androidx.compose.foundation.layout.Column(
+                androidx.compose.ui.Modifier
+                    .weight(1f)
+                    .press { onTab(i) }
+                    .semantics { contentDescription = labels[i]; role = Role.Tab }
+                    .padding(vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    androidx.compose.ui.Modifier
+                        .size(width = 56.dp, height = 30.dp)
+                        .background(if (selected) Color.White.copy(alpha = 0.12f) else Color.Transparent, RoundedCornerShape(15.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Canvas(androidx.compose.ui.Modifier.size(22.dp)) { drawTab(ic, if (selected) C.Text else C.Faint, 2.dp.toPx()) }
+                }
+                Text(labels[i], color = if (selected) C.Text else C.Faint, fontSize = 12.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+            }
+        }
+    }
+}
+
+
+/** A soft card with a small label on top. */
+@Composable
+fun Card(label: String? = null, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    androidx.compose.foundation.layout.Column(modifier.fillMaxWidth().glass().padding(18.dp)) {
+        if (label != null) {
+            Text(label, color = C.Faint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
+        }
+        content()
     }
 }

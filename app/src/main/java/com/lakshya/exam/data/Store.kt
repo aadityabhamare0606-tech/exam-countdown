@@ -3,32 +3,40 @@ package com.lakshya.exam.data
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.json.JSONObject
 
-/** Everything the app saves: exams, the selected one, study days and the reminder time. */
+/** Everything the app saves, in one place. Each list is a StateFlow so screens update by themselves. */
 class Store(context: Context) {
     private val prefs = context.getSharedPreferences("lakshya", Context.MODE_PRIVATE)
+    var onChange: () -> Unit = {}
 
+    // Profile
+    private val _name = MutableStateFlow(prefs.getString("name", "") ?: "")
+    val name: StateFlow<String> = _name
+    private val _goal = MutableStateFlow(prefs.getInt("goal", 240)) // daily study goal, minutes
+    val goal: StateFlow<Int> = _goal
+    private val _onboarded = MutableStateFlow(prefs.getBoolean("onboarded", prefs.contains("exams")))
+    val onboarded: StateFlow<Boolean> = _onboarded
+
+    fun setName(v: String) { _name.value = v; prefs.edit().putString("name", v).apply() }
+    fun setGoal(v: Int) { _goal.value = v; prefs.edit().putInt("goal", v).apply() }
+    fun finishOnboarding() { _onboarded.value = true; prefs.edit().putBoolean("onboarded", true).apply(); onChange() }
+
+    // Exams
     private val _exams = MutableStateFlow(Exam.listFrom(prefs.getString("exams", null)))
     val exams: StateFlow<List<Exam>> = _exams
-
     private val _selected = MutableStateFlow(prefs.getInt("selected", -1))
     val selected: StateFlow<Int> = _selected
-
-    private val _studied = MutableStateFlow(prefs.getStringSet("studied", emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet())
-    val studied: StateFlow<Set<Long>> = _studied
-
-    /** Minutes after midnight for the daily reminder, -1 = off. */
-    private val _reminder = MutableStateFlow(prefs.getInt("reminder", 20 * 60))
-    val reminder: StateFlow<Int> = _reminder
-
-    var onChange: () -> Unit = {}
 
     fun current(): Exam? = _exams.value.firstOrNull { it.id == _selected.value } ?: _exams.value.firstOrNull()
 
     fun save(e: Exam) {
-        val list = _exams.value.filter { it.id != e.id } + e
-        _exams.value = list.sortedBy { it.date }
+        val first = _exams.value.isEmpty()
+        _exams.value = (_exams.value.filter { it.id != e.id } + e).sortedBy { it.date }
         prefs.edit().putString("exams", Exam.listTo(_exams.value)).apply()
+        if (first && _subjects.value.isEmpty()) {
+            defaultSubjects(e.name).forEachIndexed { i, (n, d) -> saveSubject(Subject(i + 1, n, i, d?.toEpochDay())) }
+        }
         select(e.id)
     }
 
@@ -38,13 +46,49 @@ class Store(context: Context) {
         if (_selected.value == id) select(_exams.value.firstOrNull()?.id ?: -1) else onChange()
     }
 
-    fun select(id: Int) {
-        _selected.value = id
-        prefs.edit().putInt("selected", id).apply()
+    fun select(id: Int) { _selected.value = id; prefs.edit().putInt("selected", id).apply(); onChange() }
+    fun newId(): Int = (_exams.value.maxOfOrNull { it.id } ?: 0) + 1
+
+    // Subjects
+    private val _subjects = MutableStateFlow(parseList(prefs.getString("subjects", null), Subject::of))
+    val subjects: StateFlow<List<Subject>> = _subjects
+    fun subject(id: Int): Subject? = _subjects.value.firstOrNull { it.id == id }
+    fun newSubjectId(): Int = (_subjects.value.maxOfOrNull { it.id } ?: 0) + 1
+    fun saveSubject(s: Subject) {
+        val list = _subjects.value.toMutableList()
+        val i = list.indexOfFirst { it.id == s.id }
+        if (i >= 0) list[i] = s else list += s
+        _subjects.value = list
+        prefs.edit().putString("subjects", toJsonList(list) { it.json() }).apply()
+    }
+    fun deleteSubject(id: Int) {
+        _subjects.value = _subjects.value.filter { it.id != id }
+        prefs.edit().putString("subjects", toJsonList(_subjects.value) { it.json() }).apply()
+        setSlots(_slots.value.filter { it.subjectId != id })
+    }
+
+    // Timetable
+    private val _slots = MutableStateFlow(parseList(prefs.getString("slots", null), Slot::of))
+    val slots: StateFlow<List<Slot>> = _slots
+    fun newSlotId(): Int = (_slots.value.maxOfOrNull { it.id } ?: 0) + 1
+    fun setSlots(l: List<Slot>) {
+        _slots.value = l.sortedWith(compareBy({ it.dow }, { it.start }))
+        prefs.edit().putString("slots", toJsonList(_slots.value) { it.json() }).apply()
         onChange()
     }
 
-    fun newId(): Int = (_exams.value.maxOfOrNull { it.id } ?: 0) + 1
+    // Study log
+    private val _sessions = MutableStateFlow(parseList(prefs.getString("sessions", null), Session::of))
+    val sessions: StateFlow<List<Session>> = _sessions
+    private val _studied = MutableStateFlow(prefs.getStringSet("studied", emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet())
+    val studied: StateFlow<Set<Long>> = _studied
+
+    @Synchronized
+    fun addSession(s: Session) {
+        _sessions.value = _sessions.value + s
+        prefs.edit().putString("sessions", toJsonList(_sessions.value) { it.json() }).apply()
+        if (Logic.minutesOn(_sessions.value, s.day) >= 10) setStudied(s.day, true) else onChange()
+    }
 
     @Synchronized
     fun setStudied(day: Long, on: Boolean) {
@@ -54,7 +98,21 @@ class Store(context: Context) {
         onChange()
     }
 
-    /** Exam-day checklist: ticked item indexes for one exam. */
+    // Focus timer
+    private val _timer = MutableStateFlow(prefs.getString("timer", null)?.let { runCatching { TimerState.of(JSONObject(it)) }.getOrNull() })
+    val timer: StateFlow<TimerState?> = _timer
+    @Synchronized
+    fun setTimer(t: TimerState?) {
+        _timer.value = t
+        prefs.edit().apply { if (t == null) remove("timer") else putString("timer", t.json().toString()) }.apply()
+    }
+
+    // Daily reminder, minutes after midnight (-1 = off)
+    private val _reminder = MutableStateFlow(prefs.getInt("reminder", 20 * 60))
+    val reminder: StateFlow<Int> = _reminder
+    fun setReminder(min: Int) { _reminder.value = min; prefs.edit().putInt("reminder", min).apply(); onChange() }
+
+    // Exam-day checklist
     private val _checks = MutableStateFlow(0)
     val checksVersion: StateFlow<Int> = _checks
     fun checks(examId: Int): Set<Int> = prefs.getStringSet("chk_$examId", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet()
@@ -63,11 +121,5 @@ class Store(context: Context) {
         val next = if (item in cur) cur - item else cur + item
         prefs.edit().putStringSet("chk_$examId", next.map { it.toString() }.toSet()).apply()
         _checks.value++
-    }
-
-    fun setReminder(min: Int) {
-        _reminder.value = min
-        prefs.edit().putInt("reminder", min).apply()
-        onChange()
     }
 }
