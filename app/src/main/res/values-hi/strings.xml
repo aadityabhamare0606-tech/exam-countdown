@@ -27,4 +27,17 @@
     <string name="notif_title">%2$s में %1$d दिन बाकी</string>
     <string name="notif_text">आज पढ़ाई की?</string>
     <string name="widget_desc">परीक्षा में बाकी दिन</string>
+    <string name="date_official">आधिकारिक तारीख</string>
+    <string name="date_tentative">आधिकारिक तारीख · बदल सकती है</string>
+    <string name="date_not_announced">अभी घोषित नहीं हुई। अनुमानित तारीख चुनें।</string>
+    <string name="may_change">बदल सकती है</string>
+    <string name="milestone_text">एक दिन में एक कदम। लगे रहो।</string>
+    <string name="eve_title">कल: %1$s</string>
+    <string name="eve_text">एडमिट कार्ड, आईडी और पेन तैयार? शुभकामनाएं!</string>
+    <string name="checklist">परीक्षा के दिन की लिस्ट</string>
+    <string name="chk_admit">एडमिट कार्ड</string>
+    <string name="chk_id">फोटो आईडी</string>
+    <string name="chk_pens">पेन और पेंसिल</string>
+    <string name="chk_water">पानी की बोतल</string>
+    <string name="chk_early">जल्दी निकलें</string>
 </resources>

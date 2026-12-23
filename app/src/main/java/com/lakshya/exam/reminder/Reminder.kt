@@ -67,9 +67,25 @@ object Reminder {
     fun show(ctx: Context) {
         val exam = App.store.current() ?: return
         val today = LocalDate.now().toEpochDay()
-        if (today in App.store.studied.value) return // already done today: don't nag
         val left = Logic.daysLeft(exam.date, today)
         if (left < 0) return
+        if (left == 1L) { notify(ctx, ctx.getString(R.string.eve_title, exam.name), ctx.getString(R.string.eve_text), withStudied = false); return }
+        if (today in App.store.studied.value) return // already done today: don't nag
+        notify(ctx, ctx.getString(R.string.notif_title, left, exam.name), ctx.getString(R.string.notif_text), withStudied = true)
+    }
+
+    /** 100, 50, 30... days left: a small celebration, once, at midnight. */
+    fun milestones(ctx: Context) {
+        val today = LocalDate.now().toEpochDay()
+        App.store.exams.value.forEach { e ->
+            val left = Logic.daysLeft(e.date, today)
+            if (left in MILESTONES) notify(ctx, ctx.getString(R.string.notif_title, left, e.name), ctx.getString(R.string.milestone_text), withStudied = false, id = 100 + e.id)
+        }
+    }
+
+    private val MILESTONES = setOf(100L, 50L, 30L, 15L, 7L, 3L)
+
+    private fun notify(ctx: Context, title: String, text: String, withStudied: Boolean, id: Int = NOTIF) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -77,16 +93,15 @@ object Reminder {
             ctx, 3, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val n = NotificationCompat.Builder(ctx, CHANNEL)
+        val b = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat)
             .setColor(0xFFFF8A3D.toInt())
-            .setContentTitle(ctx.getString(R.string.notif_title, left, exam.name))
-            .setContentText(ctx.getString(R.string.notif_text))
+            .setContentTitle(title)
+            .setContentText(text)
             .setContentIntent(open)
             .setAutoCancel(true)
-            .addAction(0, ctx.getString(R.string.studied_short), pi(ctx, ACTION_STUDIED, 4))
-            .build()
-        NotificationManagerCompat.from(ctx).notify(NOTIF, n)
+        if (withStudied) b.addAction(0, ctx.getString(R.string.studied_short), pi(ctx, ACTION_STUDIED, 4))
+        NotificationManagerCompat.from(ctx).notify(id, b.build())
     }
 
     fun cancelNotification(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(NOTIF)
@@ -100,7 +115,10 @@ class ReminderReceiver : BroadcastReceiver() {
                 App.store.setStudied(LocalDate.now().toEpochDay(), true)
                 Reminder.cancelNotification(ctx)
             }
-            Reminder.ACTION_MIDNIGHT -> CountdownWidget.updateAll(ctx)
+            Reminder.ACTION_MIDNIGHT -> {
+                CountdownWidget.updateAll(ctx)
+                Reminder.milestones(ctx)
+            }
         }
         Reminder.schedule(ctx) // book the next day
     }

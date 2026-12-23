@@ -53,12 +53,14 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
     val store = App.store
     val colorIndex = initial?.color ?: store.exams.value.size
     val accent = C.accent(colorIndex)
-    val isPreset = PRESETS.any { it.first == initial?.name }
+    val isPreset = PRESETS.any { it.name == initial?.name }
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var emoji by remember { mutableStateOf(initial?.emoji ?: "") }
     var custom by remember { mutableStateOf(initial != null && !isPreset) }
     var date by remember { mutableStateOf(initial?.date?.let { LocalDate.ofEpochDay(it) }) }
     var picking by remember { mutableStateOf(false) }
+    var tentative by remember { mutableStateOf(initial?.tentative ?: false) }
+    var hint by remember { mutableStateOf(0) } // 0 none, 1 official, 2 official but may change, 3 not announced
     val today = LocalDate.now()
     val canSave = name.isNotBlank() && date != null
 
@@ -82,12 +84,27 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
 
         Spacer(Modifier.height(20.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PRESETS.forEach { (n, e) ->
-                Chip("$e $n", !custom && name == n, accent) { custom = false; name = n; emoji = e }
+            PRESETS.forEach { p ->
+                Chip("${p.emoji} ${p.name}", !custom && name == p.name, accent) {
+                    custom = false
+                    name = p.name
+                    emoji = p.emoji
+                    val d = p.date?.takeIf { !it.isBefore(today) }
+                    if (d != null) {
+                        date = d
+                        tentative = p.tentative
+                        hint = if (p.tentative) 2 else 1
+                    } else {
+                        date = null
+                        tentative = false
+                        hint = 3
+                    }
+                }
             }
             Chip("✏️ " + stringResource(R.string.other), custom, accent) {
                 custom = true
-                if (PRESETS.any { it.first == name }) name = ""
+                if (PRESETS.any { it.name == name }) name = ""
+                hint = 0
                 emoji = "✏️"
             }
         }
@@ -120,10 +137,24 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
             filled = false,
             modifier = Modifier.fillMaxWidth(),
         ) { picking = true }
+        if (hint != 0) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(
+                    when (hint) {
+                        1 -> R.string.date_official
+                        2 -> R.string.date_tentative
+                        else -> R.string.date_not_announced
+                    },
+                ),
+                color = if (hint == 3) C.Dim else C.Mint,
+                fontSize = 13.sp,
+            )
+        }
 
         Spacer(Modifier.height(36.dp))
         BigButton(stringResource(R.string.start), accent, Modifier.fillMaxWidth(), enabled = canSave) {
-            store.save(Exam(initial?.id ?: store.newId(), name.trim(), emoji.ifBlank { "📘" }, date!!.toEpochDay(), colorIndex))
+            store.save(Exam(initial?.id ?: store.newId(), name.trim(), emoji.ifBlank { "📘" }, date!!.toEpochDay(), colorIndex, tentative))
             onDone()
         }
         if (initial != null && store.exams.value.size > 1) {
@@ -154,7 +185,10 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
             onDismissRequest = { picking = false },
             confirmButton = {
                 TextButton(onClick = {
-                    state.selectedDateMillis?.let { date = Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate() }
+                    state.selectedDateMillis?.let {
+                        val picked = Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()
+                        if (picked != date) { date = picked; tentative = false; hint = 0 }
+                    }
                     picking = false
                 }) { Text(stringResource(android.R.string.ok)) }
             },

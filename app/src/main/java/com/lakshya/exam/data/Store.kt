@@ -54,6 +54,17 @@ class Store(context: Context) {
         onChange()
     }
 
+    /** Exam-day checklist: ticked item indexes for one exam. */
+    private val _checks = MutableStateFlow(0)
+    val checksVersion: StateFlow<Int> = _checks
+    fun checks(examId: Int): Set<Int> = prefs.getStringSet("chk_$examId", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet()
+    fun toggleCheck(examId: Int, item: Int) {
+        val cur = checks(examId)
+        val next = if (item in cur) cur - item else cur + item
+        prefs.edit().putStringSet("chk_$examId", next.map { it.toString() }.toSet()).apply()
+        _checks.value++
+    }
+
     fun setReminder(min: Int) {
         _reminder.value = min
         prefs.edit().putInt("reminder", min).apply()

@@ -122,12 +122,30 @@ fun HomeScreen(onSettings: () -> Unit, onAdd: () -> Unit) {
                     Text(stringResource(R.string.exam_done, exam.name), color = C.Dim, fontSize = 20.sp, textAlign = TextAlign.Center)
                 }
             }
+            if (left > 0) {
+                // Live ticking time to exam day, like the big foreign countdown apps.
+                val now by rememberTick()
+                val examStart = LocalDate.ofEpochDay(exam.date).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val secs = ((examStart - now) / 1000).coerceAtLeast(0) % 86_400
+                Text(
+                    "%02d:%02d:%02d".format(secs / 3600, secs % 3600 / 60, secs % 60),
+                    color = accent,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
-                LocalDate.ofEpochDay(exam.date).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
+                LocalDate.ofEpochDay(exam.date).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) +
+                    if (exam.tentative) " · " + stringResource(R.string.may_change) else "",
                 color = C.Faint,
                 fontSize = 14.sp,
             )
+            if (left in 0..2) {
+                Spacer(Modifier.height(18.dp))
+                Checklist(exam.id, accent)
+            }
 
             Spacer(Modifier.weight(1f))
 
@@ -173,6 +191,53 @@ fun HomeScreen(onSettings: () -> Unit, onAdd: () -> Unit) {
                 Spacer(Modifier.height(24.dp))
             }
             Spacer(Modifier.height(8.dp))
+        }
+    }
+}
+
+
+@Composable
+private fun rememberTick(): androidx.compose.runtime.State<Long> {
+    val state = remember { androidx.compose.runtime.mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            state.longValue = System.currentTimeMillis()
+            kotlinx.coroutines.delay(1_000)
+        }
+    }
+    return state
+}
+
+/** Shown in the last 2 days: tick off what to carry. */
+@Composable
+private fun Checklist(examId: Int, accent: Color) {
+    val version by App.store.checksVersion.collectAsState()
+    val done = remember(version, examId) { App.store.checks(examId) }
+    val items = listOf(R.string.chk_admit, R.string.chk_id, R.string.chk_pens, R.string.chk_water, R.string.chk_early)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .glass()
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+    ) {
+        Text(stringResource(R.string.checklist), color = C.Dim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(vertical = 6.dp))
+        items.forEachIndexed { i, res ->
+            val on = i in done
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .press { App.store.toggleCheck(examId, i) }
+                    .padding(vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(22.dp)
+                        .background(if (on) accent else Color.White.copy(alpha = 0.1f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { if (on) Text("✓", color = Color(0xFF120A02), fontSize = 13.sp, fontWeight = FontWeight.Bold) }
+                Text(stringResource(res), color = if (on) C.Faint else C.Text, fontSize = 16.sp, modifier = Modifier.padding(start = 12.dp))
+            }
         }
     }
 }

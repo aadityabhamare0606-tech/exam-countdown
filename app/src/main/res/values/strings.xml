@@ -28,4 +28,17 @@
     <string name="notif_title">%1$d days to %2$s</string>
     <string name="notif_text">Studied today?</string>
     <string name="widget_desc">Days left to your exam</string>
+    <string name="date_official">Official date</string>
+    <string name="date_tentative">Official date · may change</string>
+    <string name="date_not_announced">Not announced yet. Pick the expected date.</string>
+    <string name="may_change">may change</string>
+    <string name="milestone_text">One day at a time. Keep going.</string>
+    <string name="eve_title">Tomorrow: %1$s</string>
+    <string name="eve_text">Admit card, ID and pens ready? All the best!</string>
+    <string name="checklist">Exam day checklist</string>
+    <string name="chk_admit">Admit card</string>
+    <string name="chk_id">Photo ID</string>
+    <string name="chk_pens">Pens and pencils</string>
+    <string name="chk_water">Water bottle</string>
+    <string name="chk_early">Leave early</string>
 </resources>
