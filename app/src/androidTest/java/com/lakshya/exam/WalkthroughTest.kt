@@ -147,20 +147,19 @@ class WalkthroughTest {
         scrollDown()
         snap("me_settings")
 
-        // Other looks
+        // Dark look
         scrollDown()
         tap(By.text("Dark"), "dark theme")
-        snap("me_sunset")
+        snap("me_dark")
         tab("Home")
-        snap("home_sunset")
-        tab("Me")
-        scrollDown(); scrollDown()
-        tap(By.text("Ocean"), "ocean theme")
+        snap("home_dark")
         tab("Plan")
-        snap("plan_ocean")
+        snap("plan_dark")
+        tab("Focus")
+        snap("focus_dark")
         tab("Me")
         scrollDown(); scrollDown()
-        tap(By.text("Day"), "day theme")
+        tap(By.text("Light"), "light theme")
 
         // Home again (plan block should show) + big font check
         tab("Home")
