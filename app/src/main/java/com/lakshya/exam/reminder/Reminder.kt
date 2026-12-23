@@ -1,0 +1,115 @@
+package com.lakshya.exam.reminder
+
+import android.Manifest
+import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import com.lakshya.exam.App
+import com.lakshya.exam.R
+import com.lakshya.exam.data.Logic
+import com.lakshya.exam.ui.MainActivity
+import com.lakshya.exam.widget.CountdownWidget
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+/**
+ * Two daily jobs: a reminder at the user's chosen time ("47 days left · Studied today?")
+ * and a refresh just after midnight so the widget's number goes down by one.
+ * Inexact alarms are enough here, so no special alarm permission is needed.
+ */
+object Reminder {
+    private const val CHANNEL = "daily"
+    const val ACTION_REMIND = "com.lakshya.exam.REMIND"
+    const val ACTION_MIDNIGHT = "com.lakshya.exam.MIDNIGHT"
+    const val ACTION_STUDIED = "com.lakshya.exam.STUDIED"
+    private const val NOTIF = 7
+
+    fun createChannel(ctx: Context) {
+        ctx.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+            NotificationChannel(CHANNEL, ctx.getString(R.string.channel_daily), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+    }
+
+    private fun pi(ctx: Context, action: String, code: Int) = PendingIntent.getBroadcast(
+        ctx, code, Intent(ctx, ReminderReceiver::class.java).setAction(action),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    private fun nextAt(minOfDay: Int): Long {
+        val now = LocalDateTime.now()
+        var t = now.toLocalDate().atTime(minOfDay / 60, minOfDay % 60)
+        if (!t.isAfter(now)) t = t.plusDays(1)
+        return t.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+    }
+
+    fun schedule(ctx: Context) {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        val min = App.store.reminder.value
+        val remind = pi(ctx, ACTION_REMIND, 1)
+        if (min >= 0 && App.store.current() != null) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextAt(min), remind)
+        } else {
+            am.cancel(remind)
+        }
+        am.setAndAllowWhileIdle(AlarmManager.RTC, nextAt(1), pi(ctx, ACTION_MIDNIGHT, 2))
+    }
+
+    fun show(ctx: Context) {
+        val exam = App.store.current() ?: return
+        val today = LocalDate.now().toEpochDay()
+        if (today in App.store.studied.value) return // already done today: don't nag
+        val left = Logic.daysLeft(exam.date, today)
+        if (left < 0) return
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        val open = PendingIntent.getActivity(
+            ctx, 3, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val n = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat)
+            .setColor(0xFFFF8A3D.toInt())
+            .setContentTitle(ctx.getString(R.string.notif_title, left, exam.name))
+            .setContentText(ctx.getString(R.string.notif_text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .addAction(0, ctx.getString(R.string.studied_short), pi(ctx, ACTION_STUDIED, 4))
+            .build()
+        NotificationManagerCompat.from(ctx).notify(NOTIF, n)
+    }
+
+    fun cancelNotification(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(NOTIF)
+}
+
+class ReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        when (intent.action) {
+            Reminder.ACTION_REMIND -> Reminder.show(ctx)
+            Reminder.ACTION_STUDIED -> {
+                App.store.setStudied(LocalDate.now().toEpochDay(), true)
+                Reminder.cancelNotification(ctx)
+            }
+            Reminder.ACTION_MIDNIGHT -> CountdownWidget.updateAll(ctx)
+        }
+        Reminder.schedule(ctx) // book the next day
+    }
+}
+
+/** Alarms are cleared on reboot and clock changes; put them back. */
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        Reminder.schedule(ctx)
+        CountdownWidget.updateAll(ctx)
+    }
+}

@@ -1,0 +1,30 @@
+<resources>
+    <string name="which_exam">कौन सी परीक्षा?</string>
+    <string name="other">अन्य</string>
+    <string name="exam_name">परीक्षा का नाम</string>
+    <string name="exam_date">परीक्षा की तारीख</string>
+    <string name="pick_date">तारीख चुनें</string>
+    <string name="start">काउंटडाउन शुरू करें</string>
+    <string name="delete">हटाएं</string>
+    <string name="back">वापस</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="add_exam">परीक्षा जोड़ें</string>
+    <string name="days_to">दिन बाकी · %1$s</string>
+    <string name="day_to">दिन बाकी · %1$s</string>
+    <string name="exam_today">आज परीक्षा है। शुभकामनाएं!</string>
+    <string name="exam_done">%1$s पूरी हुई</string>
+    <string name="studied_today">आज पढ़ाई की</string>
+    <string name="done_today">आज की पढ़ाई पूरी ✓</string>
+    <string name="studied_short">पढ़ाई की ✓</string>
+    <string name="share">शेयर करें</string>
+    <string name="share_text">%2$s में %1$d दिन बाकी। Lakshya के साथ।</string>
+    <string name="my_exams">मेरी परीक्षाएं</string>
+    <string name="daily_reminder">रोज़ का रिमाइंडर</string>
+    <string name="off">बंद</string>
+    <string name="days_studied">दिन पढ़ाई</string>
+    <string name="best_streak">सबसे लंबी स्ट्रीक</string>
+    <string name="channel_daily">रोज़ का रिमाइंडर</string>
+    <string name="notif_title">%2$s में %1$d दिन बाकी</string>
+    <string name="notif_text">आज पढ़ाई की?</string>
+    <string name="widget_desc">परीक्षा में बाकी दिन</string>
+</resources>

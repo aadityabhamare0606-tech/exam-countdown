@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Lakshya</string>
+    <string name="which_exam">Which exam?</string>
+    <string name="other">Other</string>
+    <string name="exam_name">Exam name</string>
+    <string name="exam_date">Exam date</string>
+    <string name="pick_date">Pick date</string>
+    <string name="start">Start countdown</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="add_exam">Add exam</string>
+    <string name="days_to">days to %1$s</string>
+    <string name="day_to">day to %1$s</string>
+    <string name="exam_today">Exam day. All the best!</string>
+    <string name="exam_done">%1$s done</string>
+    <string name="studied_today">Studied today</string>
+    <string name="done_today">Done for today ✓</string>
+    <string name="studied_short">Studied ✓</string>
+    <string name="share">Share</string>
+    <string name="share_text">%1$d days to %2$s. Counting down with Lakshya.</string>
+    <string name="my_exams">My exams</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="off">Off</string>
+    <string name="days_studied">days studied</string>
+    <string name="best_streak">best streak</string>
+    <string name="channel_daily">Daily reminder</string>
+    <string name="notif_title">%1$d days to %2$s</string>
+    <string name="notif_text">Studied today?</string>
+    <string name="widget_desc">Days left to your exam</string>
+</resources>
