@@ -51,7 +51,6 @@ class WalkthroughTest {
     fun walkthrough() {
         try { run() } catch (e: Throwable) {
             snap("FAILED")
-            device.dumpWindowHierarchy(java.io.File("/data/local/tmp/shots/hierarchy.xml"))
             throw e
         }
     }
@@ -80,7 +79,7 @@ class WalkthroughTest {
         snap("onboard_goal")
         must(By.text("4h"), "goal chip").click()
         must(By.text("Let's go"), "lets go").click()
-        device.wait(Until.findObject(By.textContains("Allow")), 5_000)?.let { snap("permission"); it.click() }
+        device.wait(Until.findObject(By.text("Allow")), 5_000)?.let { snap("permission"); it.click() }
 
         // Home
         must(By.textContains("Aaditya"), "greeting")
