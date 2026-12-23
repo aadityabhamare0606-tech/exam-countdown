@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="daily_lines">
+        <item>Small steps every day beat big plans someday.</item>
+        <item>You don\'t need to feel ready. You need to start.</item>
+        <item>One chapter today is one less worry tomorrow.</item>
+        <item>Phone down. Book open. Ten minutes. Go.</item>
+        <item>The exam tests what you practise, not what you plan.</item>
+        <item>Tough topic? Do it first, while your mind is fresh.</item>
+        <item>Missed a day? Fine. Don\'t miss two.</item>
+        <item>Revise today what you learned yesterday.</item>
+        <item>Mistakes in practice are gifts. Collect them.</item>
+        <item>Sleep is part of studying. Don\'t skip it.</item>
+        <item>Compare yourself only with yesterday\'s you.</item>
+        <item>Focus for 25 minutes. Then rest. Repeat.</item>
+        <item>Clear one doubt today. Just one.</item>
+        <item>Hard days build the score. Keep going.</item>
+        <item>Solve one more question than yesterday.</item>
+        <item>Your future self is watching. Make them proud.</item>
+        <item>Write it, don\'t just read it.</item>
+        <item>Progress, not perfection.</item>
+        <item>Every topic you finish is yours forever.</item>
+        <item>Start with the easiest task to get moving.</item>
+        <item>A tired mind learns less. Take a short walk.</item>
+        <item>Mock tests show you the way. Take one this week.</item>
+        <item>Don\'t count the hours. Make the hours count.</item>
+        <item>Teach a topic to a friend. You will never forget it.</item>
+        <item>Discipline is doing it even when you don\'t feel like it.</item>
+        <item>Drink water. Sit straight. Begin.</item>
+        <item>Today\'s effort is tomorrow\'s confidence.</item>
+        <item>Weak topic? Spend 20 minutes on it today.</item>
+        <item>Calm mind, clear answers.</item>
+        <item>You\'ve come this far. Don\'t stop now.</item>
+    </string-array>
+    <string name="add_block">Add study block</string>
+    <string name="add_exam">Add exam</string>
+    <string name="app_name">Lakshya</string>
+    <string name="ask_goal">How long will you study each day?</string>
+    <string name="ask_name">What should we call you?</string>
+    <string name="ask_reminder">When should we remind you?</string>
+    <string name="ask_theme">Pick your look</string>
+    <string name="back">Back</string>
+    <string name="best_streak">best streak</string>
+    <string name="by_subject">By subject</string>
+    <string name="ch_focus">Focus timer</string>
+    <string name="ch_focus_done">Focus finished</string>
+    <string name="channel_daily">Daily reminder</string>
+    <string name="checklist">Exam day checklist</string>
+    <string name="chk_admit">Admit card</string>
+    <string name="chk_early">Leave early</string>
+    <string name="chk_id">Photo ID</string>
+    <string name="chk_pens">Pens and pencils</string>
+    <string name="chk_water">Water bottle</string>
+    <string name="daily_goal">Daily goal</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="date_not_announced">Not announced yet. Pick the expected date.</string>
+    <string name="date_official">Official date</string>
+    <string name="date_tentative">Official date · may change</string>
+    <string name="day_letters">M,T,W,T,F,S,S</string>
+    <string name="day_to">day to %1$s</string>
+    <string name="days_studied">days studied</string>
+    <string name="days_to">days to %1$s</string>
+    <string name="delete">Delete</string>
+    <string name="done_today">Done for today ✓</string>
+    <string name="eve_text">Admit card, ID and pens ready? All the best!</string>
+    <string name="eve_title">Tomorrow: %1$s</string>
+    <string name="exam_date">Exam date</string>
+    <string name="exam_done">%1$s done</string>
+    <string name="exam_name">Exam name</string>
+    <string name="exam_today">Exam day. All the best!</string>
+    <string name="focus">Focus</string>
+    <string name="focus_done_title">Focus done 🎉</string>
+    <string name="focusing">Focusing…</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="good_morning">Good morning</string>
+    <string name="lets_go">Let\'s go</string>
+    <string name="mark_studied">Mark today as studied</string>
+    <string name="may_change">may change</string>
+    <string name="milestone_text">One day at a time. Keep going.</string>
+    <string name="my_exams">My exams</string>
+    <string name="need_subject">Add a subject in the Plan tab first.</string>
+    <string name="next">Next</string>
+    <string name="no_ads">No ads</string>
+    <string name="no_blocks">Nothing planned for this day.</string>
+    <string name="no_plan">No plan for today. Tap to add one.</string>
+    <string name="notif_off">Reminders are off</string>
+    <string name="notif_text">Studied today?</string>
+    <string name="notif_title">%1$d days to %2$s</string>
+    <string name="off">Off</string>
+    <string name="other">Other</string>
+    <string name="paper_date">Paper date (optional)</string>
+    <string name="pause">Pause</string>
+    <string name="paused">Paused</string>
+    <string name="paused_left">Paused · %1$d min left</string>
+    <string name="pick_date">Pick date</string>
+    <string name="resume">Resume</string>
+    <string name="save">Save</string>
+    <string name="settings">Settings</string>
+    <string name="share">Share</string>
+    <string name="share_text">%1$d days to %2$s. Counting down with Lakshya.</string>
+    <string name="slot_text">Time to study. Tap to start.</string>
+    <string name="start">Start countdown</string>
+    <string name="start_focus">Start focus</string>
+    <string name="start_timer">Start</string>
+    <string name="stop">Stop</string>
+    <string name="studied_short">Studied ✓</string>
+    <string name="studied_today">Studied today</string>
+    <string name="subject">Subject</string>
+    <string name="subject_hint">Add a paper date to count down to each subject.</string>
+    <string name="subject_name">Subject name</string>
+    <string name="subjects">Subjects</string>
+    <string name="tab_focus">Focus</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_me">Me</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tagline">Your exam, one day at a time.</string>
+    <string name="th_day">Day</string>
+    <string name="th_forest">Forest</string>
+    <string name="th_lavender">Lavender</string>
+    <string name="th_night">Night</string>
+    <string name="th_ocean">Ocean</string>
+    <string name="th_sunset">Sunset</string>
+    <string name="theme">Theme</string>
+    <string name="this_week">This week</string>
+    <string name="timetable">Timetable</string>
+    <string name="today">Today</string>
+    <string name="today_sessions">Today\'s sessions</string>
+    <string name="todays_plan">Today\'s plan</string>
+    <string name="total_time">total</string>
+    <string name="turn_on">Turn on</string>
+    <string name="which_exam">Which exam?</string>
+    <string name="widget_desc">Days left to your exam</string>
+    <string name="your_name">Your name</string>
+    <style name="Theme.Lakshya" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0B0D1A</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
