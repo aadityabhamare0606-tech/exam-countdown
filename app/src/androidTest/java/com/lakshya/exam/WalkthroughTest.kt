@@ -26,8 +26,15 @@ class WalkthroughTest {
         device.executeShellCommand("screencap -p /data/local/tmp/shots/%02d_%s.png".format(n, name))
     }
 
-    private fun must(sel: BySelector, what: String): UiObject2 =
-        device.wait(Until.findObject(sel), 8_000).also { assertNotNull("Not found: $what", it) }!!
+    /** The emulator itself sometimes shows "X isn't responding" — tap Wait and carry on. */
+    private fun dismissAnr() { device.findObject(By.text("Wait"))?.click() }
+
+    private fun must(sel: BySelector, what: String): UiObject2 {
+        dismissAnr()
+        val o = device.wait(Until.findObject(sel), 8_000) ?: run { dismissAnr(); device.wait(Until.findObject(sel), 8_000) }
+        assertNotNull("Not found: $what", o)
+        return o!!
+    }
 
     /** Bottom-most match: the tab bar label, not the page title. */
     private fun tab(label: String) {
@@ -63,6 +70,7 @@ class WalkthroughTest {
         // 1. Name
         snap("onboard_name")
         Thread.sleep(3000) // let the accessibility tree catch up after first launch
+        dismissAnr()
         val box = device.wait(Until.findObject(By.text("Your name")), 8_000)
         if (box != null) box.click() else device.click(device.displayWidth / 2, (device.displayHeight * 0.62).toInt())
         Thread.sleep(800)
