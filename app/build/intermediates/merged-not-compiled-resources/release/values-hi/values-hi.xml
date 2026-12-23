@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="break_tips">
+        <item>उठें और पीठ स्ट्रेच करें।</item>
+        <item>एक गिलास पानी पिएं।</item>
+        <item>खिड़की से बाहर देखें, आंखों को आराम दें।</item>
+        <item>आंखें बंद करें और धीरे सांस लें।</item>
+        <item>कमरे में थोड़ा टहल लें।</item>
+        <item>फोन नीचे रखें। दिमाग को आराम दें।</item>
+    </string-array>
+    <string-array name="daily_lines">
+        <item>रोज़ के छोटे कदम, किसी दिन के बड़े प्लान से बेहतर हैं।</item>
+        <item>तैयार महसूस करने की ज़रूरत नहीं। बस शुरू करो।</item>
+        <item>आज एक चैप्टर, कल एक चिंता कम।</item>
+        <item>फोन नीचे। किताब खोलो। दस मिनट। शुरू।</item>
+        <item>परीक्षा वही जांचती है जो तुम अभ्यास करते हो।</item>
+        <item>मुश्किल टॉपिक? पहले वही करो, जब दिमाग ताज़ा हो।</item>
+        <item>एक दिन छूटा? ठीक है। दो मत छोड़ना।</item>
+        <item>कल जो सीखा, आज दोहराओ।</item>
+        <item>प्रैक्टिस की गलतियां तोहफा हैं। इन्हें इकट्ठा करो।</item>
+        <item>नींद भी पढ़ाई का हिस्सा है।</item>
+        <item>खुद की तुलना सिर्फ कल वाले खुद से करो।</item>
+        <item>25 मिनट फोकस। फिर आराम। फिर से।</item>
+        <item>आज एक डाउट क्लियर करो। बस एक।</item>
+        <item>मुश्किल दिन ही स्कोर बनाते हैं। लगे रहो।</item>
+        <item>कल से एक सवाल ज़्यादा हल करो।</item>
+        <item>तुम्हारा भविष्य तुम्हें देख रहा है।</item>
+        <item>सिर्फ पढ़ो मत, लिखो भी।</item>
+        <item>परफेक्शन नहीं, प्रोग्रेस।</item>
+        <item>जो टॉपिक पूरा किया, वो हमेशा तुम्हारा है।</item>
+        <item>शुरुआत सबसे आसान काम से करो।</item>
+        <item>थका दिमाग कम सीखता है। थोड़ा टहल लो।</item>
+        <item>मॉक टेस्ट रास्ता दिखाते हैं। इस हफ्ते एक दो।</item>
+        <item>घंटे मत गिनो, घंटों को गिनने लायक बनाओ।</item>
+        <item>किसी दोस्त को टॉपिक समझाओ। कभी नहीं भूलोगे।</item>
+        <item>मन न हो तब भी करना, यही अनुशासन है।</item>
+        <item>पानी पियो। सीधे बैठो। शुरू करो।</item>
+        <item>आज की मेहनत, कल का आत्मविश्वास।</item>
+        <item>कमज़ोर टॉपिक? आज उसे 20 मिनट दो।</item>
+        <item>शांत मन, साफ जवाब।</item>
+        <item>यहां तक आ गए हो। अब मत रुको।</item>
+    </string-array>
+    <string name="act_done">✓ मैंने कर लिया</string>
+    <string name="act_later">बाद में, %1$s</string>
+    <string name="act_skip">छोड़ें</string>
+    <string name="act_tomorrow">कल</string>
+    <string name="add_block">पढ़ाई का समय जोड़ें</string>
+    <string name="add_block_short">जोड़ें</string>
+    <string name="add_exam">परीक्षा जोड़ें</string>
+    <string name="again_text">%2$s के %1$d मिनट और? शुरू करने के लिए टैप करें।</string>
+    <string name="again_title">ब्रेक खत्म</string>
+    <string name="ask_goal">रोज़ कितनी देर पढ़ेंगे?</string>
+    <string name="ask_name">आपको क्या बुलाएं?</string>
+    <string name="ask_reminder">कब याद दिलाएं?</string>
+    <string name="ask_theme">अपना रंग चुनें</string>
+    <string name="auto_preview">इस हफ्ते %1$d ब्लॉक, %2$s। बाद में किसी भी ब्लॉक पर टैप करके बदलें।</string>
+    <string name="auto_replace_note">इससे आपका अभी का टाइमटेबल बदल जाएगा।</string>
+    <string name="auto_sub">आपके विषयों और परीक्षा की तारीख से हफ्ते का टाइमटेबल। बाद में कुछ भी बदलें।</string>
+    <string name="auto_title">मेरा प्लान बना दो</string>
+    <string msgid="389117264260014992" name="autofill">"ऑटोमैटिक तरीके से भरें"</string>
+    <string name="back">वापस</string>
+    <string name="best_streak">सबसे लंबी स्ट्रीक</string>
+    <string name="block_len">एक ब्लॉक कितना लंबा</string>
+    <string name="brand_fix">%1$s फोन पर ऑटो-स्टार्ट चालू करें ताकि रिमाइंडर समय पर आएं</string>
+    <string name="break_label">ब्रेक</string>
+    <string name="break_len">ब्रेक</string>
+    <string name="break_title">ब्लॉक पूरा 🎉 %1$d मिनट का ब्रेक लें</string>
+    <string name="by_subject">विषय के अनुसार</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"जवाब दें"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"वीडियो"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"अस्वीकार करें"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"कॉल काटें"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"आने वाला (इनकमिंग) कॉल"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"पहले से जारी कॉल"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"इनकमिंग कॉल को स्क्रीन किया जा रहा है"</string>
+    <string name="carried">आगे से</string>
+    <string name="ch_focus">फोकस टाइमर</string>
+    <string name="ch_focus_done">फोकस पूरा</string>
+    <string name="channel_daily">रोज़ का रिमाइंडर</string>
+    <string name="checklist">परीक्षा के दिन की लिस्ट</string>
+    <string name="chk_admit">एडमिट कार्ड</string>
+    <string name="chk_early">जल्दी निकलें</string>
+    <string name="chk_id">फोटो आईडी</string>
+    <string name="chk_pens">पेन और पेंसिल</string>
+    <string name="chk_water">पानी की बोतल</string>
+    <string msgid="406453423630273620" name="close_drawer">"नेविगेशन मेन्यू बंद करें"</string>
+    <string msgid="7573152094250666567" name="close_sheet">"शीट बंद करें"</string>
+    <string name="daily_goal">रोज़ का लक्ष्य</string>
+    <string name="daily_reminder">रोज़ का रिमाइंडर</string>
+    <string name="date_not_announced">अभी घोषित नहीं हुई। अनुमानित तारीख चुनें।</string>
+    <string name="date_official">आधिकारिक तारीख</string>
+    <string name="date_tentative">आधिकारिक तारीख · बदल सकती है</string>
+    <string name="day_letters">सो,मं,बु,गु,शु,श,र</string>
+    <string name="day_to">दिन बाकी · %1$s</string>
+    <string name="days_studied">दिन पढ़ाई</string>
+    <string name="days_to">दिन बाकी · %1$s</string>
+    <string msgid="8038256446254964252" name="default_error_message">"अमान्य इनपुट"</string>
+    <string msgid="6312721426453364202" name="default_popup_window_title">"पॉप-अप विंडो"</string>
+    <string name="delete">हटाएं</string>
+    <string name="done_count">%2$d में से %1$d पूरे</string>
+    <string name="done_label">पूरा</string>
+    <string name="done_today">आज की पढ़ाई पूरी ✓</string>
+    <string msgid="1890207353314751437" name="dropdown_menu">"ड्रॉपडाउन मेन्यू"</string>
+    <string name="edit_block">बदलें</string>
+    <string name="eve_text">एडमिट कार्ड, आईडी और पेन तैयार? शुभकामनाएं!</string>
+    <string name="eve_title">कल: %1$s</string>
+    <string name="exam_date">परीक्षा की तारीख</string>
+    <string name="exam_done">%1$s पूरी हुई</string>
+    <string name="exam_name">परीक्षा का नाम</string>
+    <string name="exam_today">आज परीक्षा है। शुभकामनाएं!</string>
+    <string name="focus">फोकस</string>
+    <string name="focus_done_title">फोकस पूरा 🎉</string>
+    <string name="focus_len">फोकस</string>
+    <string name="focus_mix">थ्योरी, प्रश्न और रिवीज़न</string>
+    <string name="focus_revision">ज़्यादातर प्रश्न और रिवीज़न</string>
+    <string name="focus_theory">ज़्यादातर नई थ्योरी</string>
+    <string name="focusing">फोकस चल रहा है…</string>
+    <string name="get_started">शुरू करें</string>
+    <string name="goal_done_text">बढ़िया दिन। अब आराम करें, या फ्रेश महसूस हो तभी एक ब्लॉक और।</string>
+    <string name="goal_done_title">आज का लक्ष्य पूरा 🎉</string>
+    <string name="good_afternoon">नमस्ते</string>
+    <string name="good_evening">शुभ संध्या</string>
+    <string name="good_morning">सुप्रभात</string>
+    <string name="hours_day">रोज़ कितने घंटे</string>
+    <string msgid="6827826412747255547" name="in_progress">"जारी है"</string>
+    <string msgid="7933458017204019916" name="indeterminate">"कुछ विकल्पों को चुना गया"</string>
+    <string name="intro_1">दिन गिनें</string>
+    <string name="intro_1s">हर परीक्षा और पेपर की लाइव उलटी गिनती</string>
+    <string name="intro_2">आपके लिए बना प्लान</string>
+    <string name="intro_2s">हर हफ्ते थ्योरी, प्रश्न और रिवीज़न</string>
+    <string name="intro_3">फोकस टाइमर</string>
+    <string name="intro_3s">ब्लॉक में पढ़ें, हर मिनट गिना जाए</string>
+    <string name="intro_4">अपनी प्रोग्रेस देखें</string>
+    <string name="intro_4s">स्ट्रीक, घंटे और हर विषय</string>
+    <string name="intro_free">फ्री · कोई विज्ञापन नहीं · ऑफलाइन चलता है</string>
+    <string name="intro_sub">प्लान, पढ़ाई और प्रोग्रेस, सब एक जगह, ताकि आप रिज़ल्ट पर ध्यान दें।</string>
+    <string name="intro_title">आपकी पूरी परीक्षा के लिए एक ऐप।</string>
+    <string name="kind_questions">प्रश्न</string>
+    <string name="kind_questions_hint">सवाल, पिछले पेपर हल करें</string>
+    <string name="kind_revision">रिवीज़न</string>
+    <string name="kind_revision_hint">पढ़ा हुआ दोहराएं</string>
+    <string name="kind_theory">थ्योरी</string>
+    <string name="kind_theory_hint">नए टॉपिक सीखें</string>
+    <string name="lets_go">शुरू करें</string>
+    <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"बॉटम शीट को छोटा करें"</string>
+    <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"बॉटम शीट को खारिज करें"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"खींचकर छोड़ने वाला हैंडल"</string>
+    <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"बॉटम शीट को बड़ा करें"</string>
+    <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"बॉटम शीट"</string>
+    <string msgid="8166741421776570875" name="m3c_date_input_headline">"डाली गई तारीख"</string>
+    <string msgid="229313757840775812" name="m3c_date_input_headline_description">"डाली गई तारीख: %1$s"</string>
+    <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"तारीख सही फ़ॉर्मैट में नहीं डाली गई है: %1$s"</string>
+    <string msgid="2521768508935305279" name="m3c_date_input_invalid_not_allowed">"यह तारीख सही नहीं है: %1$s"</string>
+    <string msgid="7052898923934555305" name="m3c_date_input_invalid_year_range">"तारीख को साल की सही रेंज में नहीं डाला गया है %1$s - %2$s"</string>
+    <string msgid="2895559812010326913" name="m3c_date_input_label">"तारीख"</string>
+    <string msgid="1237013946323089826" name="m3c_date_input_no_input_description">"कोई नहीं"</string>
+    <string msgid="7306227249789210568" name="m3c_date_input_title">"तारीख चुनें"</string>
+    <string msgid="7605002211875882969" name="m3c_date_picker_headline">"चुनी गई तारीख"</string>
+    <string msgid="3664277305226978227" name="m3c_date_picker_headline_description">"फ़िलहाल, यह तारीख चुनी गई है: %1$s"</string>
+    <string msgid="8436650776581492840" name="m3c_date_picker_navigate_to_year_description">"साल %1$s पर जाएं"</string>
+    <string msgid="5811000998184572395" name="m3c_date_picker_no_selection_description">"कोई नहीं"</string>
+    <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"पिछले सालों की तारीख देखने के लिए स्क्रोल करें"</string>
+    <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"बाद वाले सालों की तारीख देखने के लिए स्क्रोल करें"</string>
+    <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"कैलेंडर इनपुट मोड पर स्विच करें"</string>
+    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"किसी साल को चुनने के लिए स्वाइप करें या दिन को चुनने की सेटिंग पर वापस जाने के लिए टैप करें"</string>
+    <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"टेक्स्ट इनपुट मोड पर स्विच करें"</string>
+    <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"अगले महीने पर सेट करें"</string>
+    <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"पिछले महीने पर सेट करें"</string>
+    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"साल चुनने के लिए स्विच करें"</string>
+    <string msgid="7430790972741451689" name="m3c_date_picker_title">"तारीख चुनें"</string>
+    <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"आज"</string>
+    <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"साल चुनने का विकल्प दिख रहा है"</string>
+    <string msgid="3190049423327661366" name="m3c_date_range_input_invalid_range_input">"तारीख की दी गई सीमा गलत है"</string>
+    <string msgid="3148384720560189467" name="m3c_date_range_input_title">"तारीखें डालें"</string>
+    <string msgid="2138321128465719402" name="m3c_date_range_picker_day_in_range">"रेंज में"</string>
+    <string msgid="4947636797751277713" name="m3c_date_range_picker_end_headline">"खत्म होने की तारीख"</string>
+    <string msgid="602077859540990149" name="m3c_date_range_picker_scroll_to_next_month">"अगले महीने की तारीख देखने के लिए स्क्रोल करें"</string>
+    <string msgid="4592174524846109496" name="m3c_date_range_picker_scroll_to_previous_month">"पिछले महीने की तारीख देखने के लिए स्क्रोल करें"</string>
+    <string msgid="4665981448952749820" name="m3c_date_range_picker_start_headline">"शुरू होने की तारीख"</string>
+    <string msgid="3134165431120340385" name="m3c_date_range_picker_title">"तारीखें चुनें"</string>
+    <string msgid="7617233117134790350" name="m3c_dialog">"डायलॉग"</string>
+    <string msgid="3177828188723359358" name="m3c_dropdown_menu_collapsed">"छोटा किया गया"</string>
+    <string msgid="2360841780724299882" name="m3c_dropdown_menu_expanded">"बड़ा किया गया"</string>
+    <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"ड्रॉपडाउन मेन्यू टॉगल करें"</string>
+    <string msgid="6152806324422087846" name="m3c_search_bar_search">"खोजें"</string>
+    <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"खारिज करें"</string>
+    <string msgid="7655536806087401899" name="m3c_suggestions_available">"सुझाव यहां मौजूद हैं"</string>
+    <string msgid="2786685010796619560" name="m3c_time_picker_am">"AM"</string>
+    <string msgid="2349193472625211372" name="m3c_time_picker_hour">"घंटा"</string>
+    <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d घंटे"</string>
+    <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"घंटा चुनें"</string>
+    <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d बजे"</string>
+    <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"घंटे के लिए"</string>
+    <string msgid="4313071914266462005" name="m3c_time_picker_minute">"मिनट"</string>
+    <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"मिनट चुनें"</string>
+    <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d मिनट"</string>
+    <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"मिनट के लिए"</string>
+    <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"AM या PM चुनें"</string>
+    <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
+    <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"टूलटिप देखें"</string>
+    <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"टूलटिप"</string>
+    <string name="make_plan">प्लान बनाएं</string>
+    <string name="mark_studied">आज की पढ़ाई पूरी मार्क करें</string>
+    <string name="may_change">बदल सकती है</string>
+    <string name="milestone_text">एक दिन में एक कदम। लगे रहो।</string>
+    <string name="missed_hint">कोई ब्लॉक छूट गया? चिंता नहीं। टैप करके पूरा करें, आगे बढ़ाएं या छोड़ें।</string>
+    <string name="missed_label">छूट गया, विकल्प के लिए टैप करें</string>
+    <string name="moved_label">आगे बढ़ाया</string>
+    <string name="my_exams">मेरी परीक्षाएं</string>
+    <string msgid="542007171693138492" name="navigation_menu">"नेविगेशन मेन्यू"</string>
+    <string name="need_subject">पहले प्लान टैब में एक विषय जोड़ें।</string>
+    <string name="next">आगे</string>
+    <string name="next_text">%1$s · %2$d मिनट फोकस। शुरू करने के लिए टैप करें।</string>
+    <string name="next_title">ब्रेक खत्म · अगला: %1$s</string>
+    <string name="no_ads">कोई विज्ञापन नहीं</string>
+    <string name="no_blocks">इस दिन कुछ प्लान नहीं है।</string>
+    <string name="no_plan">आज का कोई प्लान नहीं। जोड़ने के लिए टैप करें।</string>
+    <string msgid="6610465462668679431" name="not_selected">"नहीं चुना गया"</string>
+    <string name="notif_off">रिमाइंडर बंद हैं</string>
+    <string name="notif_text">आज पढ़ाई की?</string>
+    <string name="notif_title">%2$s में %1$d दिन बाकी</string>
+    <string name="now_label">अभी</string>
+    <string name="off">बंद</string>
+    <string name="other">अन्य</string>
+    <string name="own_sub">एक-एक करके पढ़ाई का समय जोड़ें।</string>
+    <string name="own_title">मैं खुद बनाऊंगा</string>
+    <string name="paper_date">पेपर की तारीख (वैकल्पिक)</string>
+    <string name="pause">रोकें</string>
+    <string name="paused">रुका हुआ</string>
+    <string name="paused_left">रुका हुआ · %1$d मिनट बाकी</string>
+    <string name="pick_date">तारीख चुनें</string>
+    <string msgid="5941395253238309765" name="range_end">"रेंज की सीमा"</string>
+    <string msgid="7097486360902471446" name="range_start">"रेंज की शुरुआत"</string>
+    <string name="remake">फिर से बनाएं</string>
+    <string name="repeat_on">किन दिनों</string>
+    <string name="resting">आराम करें, इसके बाद अगला ब्लॉक</string>
+    <string name="resume">जारी रखें</string>
+    <string name="rhythm">पढ़ाई की लय</string>
+    <string name="rhythm_hint">हर तीसरा ब्रेक %1$d मिनट का, ताकि दिमाग ताज़ा रहे।</string>
+    <string name="save">सेव करें</string>
+    <string msgid="6043586758067023" name="selected">"चुना गया"</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="share">शेयर करें</string>
+    <string name="share_text">%2$s में %1$d दिन बाकी। Lakshya के साथ।</string>
+    <string name="skip_break">ब्रेक छोड़ें</string>
+    <string name="skipped_label">छोड़ा</string>
+    <string name="slot_text">पढ़ाई का समय। शुरू करने के लिए टैप करें।</string>
+    <string msgid="2792228137354697160" name="snackbar_pane_title">"चेतावनी"</string>
+    <string name="start">काउंटडाउन शुरू करें</string>
+    <string name="start_at">शुरू करें</string>
+    <string name="start_focus">फोकस शुरू करें</string>
+    <string name="start_timer">शुरू करें</string>
+    <string msgid="4139871816613051306" name="state_empty">"कोई भी तार नहीं लगा है"</string>
+    <string msgid="5834637030682409883" name="state_off">"बंद है"</string>
+    <string msgid="1490883874751719580" name="state_on">"चालू है"</string>
+    <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="stop">बंद करें</string>
+    <string name="studied_short">पढ़ाई की ✓</string>
+    <string name="studied_today">आज पढ़ाई की</string>
+    <string name="study_days">पढ़ाई के दिन</string>
+    <string name="subject">विषय</string>
+    <string name="subject_hint">हर विषय की उलटी गिनती के लिए पेपर की तारीख जोड़ें।</string>
+    <string name="subject_name">विषय का नाम</string>
+    <string name="subjects">विषय</string>
+    <string msgid="2561197295334830845" name="switch_role">"स्विच करें"</string>
+    <string msgid="1672349317127674378" name="tab">"टैब"</string>
+    <string name="tab_focus">फोकस</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_me">मैं</string>
+    <string name="tab_plan">प्लान</string>
+    <string name="tagline">आपकी परीक्षा, हर दिन एक कदम।</string>
+    <string msgid="5946805113151406391" name="template_percent">"<ns1:g id="PERCENTAGE">%1$d</ns1:g> प्रतिशत."</string>
+    <string name="th_dark">डार्क</string>
+    <string name="th_day">दिन</string>
+    <string name="th_forest">जंगल</string>
+    <string name="th_lavender">लैवेंडर</string>
+    <string name="th_light">लाइट</string>
+    <string name="th_night">रात</string>
+    <string name="th_ocean">समुद्र</string>
+    <string name="th_sunset">सूर्यास्त</string>
+    <string name="theme">थीम</string>
+    <string name="then_break">फिर %1$d मिनट का ब्रेक</string>
+    <string name="this_week">इस हफ्ते</string>
+    <string name="timetable">टाइमटेबल</string>
+    <string name="today">आज</string>
+    <string name="today_sessions">आज के सेशन</string>
+    <string name="todays_plan">आज का प्लान</string>
+    <string msgid="3765533235322692011" name="tooltip_description">"टूलटिप"</string>
+    <string msgid="3124740595719787496" name="tooltip_label">"टूलटिप दिखाएं"</string>
+    <string name="total_time">कुल</string>
+    <string name="turn_on">चालू करें</string>
+    <string name="what_kind">क्या करेंगे?</string>
+    <string name="which_exam">कौन सी परीक्षा?</string>
+    <string name="widget_desc">परीक्षा में बाकी दिन</string>
+    <string name="your_name">आपका नाम</string>
+</resources>

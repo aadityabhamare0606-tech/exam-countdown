@@ -1,0 +1,212 @@
+12-23 13:56:36.194   500   556 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.lakshya.exam token=1 restoreSet=0
+12-23 13:56:36.700  1669  1669 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.lakshya.exam. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 13:56:36.702   693   693 D AvrcpMediaPlayerList: Name of package changed: com.lakshya.exam
+12-23 13:56:37.675  1713  1713 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) }
+12-23 13:56:37.801   500   556 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.lakshya.exam.test token=2 restoreSet=0
+12-23 13:56:38.133  1669  1669 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.lakshya.exam.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 13:56:38.133  1713  1713 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) }
+12-23 13:56:38.137   693   693 D AvrcpMediaPlayerList: Name of package changed: com.lakshya.exam.test
+12-23 13:56:38.754  2855  2855 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:56:38.759  2855  2855 I AndroidRuntime: Using default boot image
+12-23 13:56:38.782  2855  2855 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:56:39.159  2855  2855 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-23 13:56:39.185   500  2454 I ActivityManager: Force stopping com.lakshya.exam appid=10167 user=0: start instr
+12-23 13:56:39.195   500   540 I ActivityManager: Start proc 2897:com.lakshya.exam/u0a167 for added application com.lakshya.exam
+12-23 13:56:39.299  1367  2447 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 13:56:39.300  1367  1494 I FontsPackageChangeOp: Package com.lakshya.exam has no metadata
+12-23 13:56:39.373  1367  2447 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://3vpHM4EIQ0lljjF1zS_e9ucOZXmkU8YIiY69D9wqKBrd3UjIdf6wHt1t7pT0175r9kSGipPXtTVH7WHEwb_mgQ==@com.lakshya.exam/ was not found. Marking affiliation data as stale...
+12-23 13:56:39.395  2897  2897 I om.lakshya.exa: Late-enabling -Xcheck:jni
+12-23 13:56:39.408  2897  2897 I om.lakshya.exa: Unquickening 12 vdex files!
+12-23 13:56:39.409  2897  2897 W om.lakshya.exa: Unexpected CPU variant for X86 using defaults: x86_64
+12-23 13:56:39.424  1200  1853 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:56:39.430  1200  2423 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:56:39.483  2897  2897 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[com.lakshya.exam]: x86_64, null instrumentation[com.lakshya.exam.test]: null, null
+12-23 13:56:39.491  2897  2897 I om.lakshya.exa: The ClassLoaderContext is a special shared library.
+12-23 13:56:39.494  2897  2897 I chatty  : uid=10167(u0_a167) com.lakshya.exam identical 1 line
+12-23 13:56:39.496  2897  2897 I om.lakshya.exa: The ClassLoaderContext is a special shared library.
+12-23 13:56:39.522  1200  2124 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:56:39.523  1200  1853 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:56:39.553   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-23 13:56:39.583  1367  1494 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 13:56:39.583  1367  2446 I FontsPackageChangeOp: Package com.lakshya.exam.test has no metadata
+12-23 13:56:39.596  1367  1494 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://3vpHM4EIQ0lljjF1zS_e9ucOZXmkU8YIiY69D9wqKBrd3UjIdf6wHt1t7pT0175r9kSGipPXtTVH7WHEwb_mgQ==@com.lakshya.exam.test/ was not found. Marking affiliation data as stale...
+12-23 13:56:39.682   500  1286 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-23 13:56:39.683   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:56:39.683   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 13:56:39.683   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:56:39.683   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:56:39.683   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-23 13:56:41.377  2897  2897 I om.lakshya.exa: The ClassLoaderContext is a special shared library.
+12-23 13:56:41.379  2897  2897 I om.lakshya.exa: The ClassLoaderContext is a special shared library.
+12-23 13:56:41.381  2897  2897 I chatty  : uid=10167(u0_a167) com.lakshya.exam identical 2 lines
+12-23 13:56:41.381  2897  2897 I om.lakshya.exa: The ClassLoaderContext is a special shared library.
+12-23 13:56:41.796   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{d1d6a89 com.google.android.youtube/10147} BLOCKED
+12-23 13:56:41.796   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{d1d6a89 com.google.android.youtube/10147} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{3b532af com.google.android.googlequicksearchbox/10123} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{3b532af com.google.android.googlequicksearchbox/10123} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{bf216bc com.google.android.apps.messaging/10145} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{bf216bc com.google.android.apps.messaging/10145} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{6cc819a com.google.android.apps.wellbeing/10113} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{6cc819a com.google.android.apps.wellbeing/10113} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{b27e2a8 com.google.android.apps.docs/10139} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{b27e2a8 com.google.android.apps.docs/10139} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{cfae1c1 com.google.android.partnersetup/10117} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{cfae1c1 com.google.android.partnersetup/10117} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{3e11d66 com.google.android.apps.youtube.music/10141} BLOCKED
+12-23 13:56:41.797   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{3e11d66 com.google.android.apps.youtube.music/10141} BLOCKED
+12-23 13:56:43.734  2897  2897 W om.lakshya.exa: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-23 13:56:43.734  2897  2897 W om.lakshya.exa: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-23 13:56:43.751  2897  2897 I AndroidJUnitRunner: newApplication com.lakshya.exam.App
+12-23 13:56:44.056  2897  3313 I TestRunner: started: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:56:44.239   500  2454 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=com.lakshya.exam cmp=com.lakshya.exam/.ui.MainActivity} from uid 10167
+12-23 13:56:44.253  2897  3313 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.lakshya.exam\E']].
+12-23 13:56:44.253  2897  3313 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:56:44.542  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: PRE_ON_CREATE
+12-23 13:56:44.607  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: CREATED
+12-23 13:56:44.608  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: STARTED
+12-23 13:56:44.612  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: RESUMED
+12-23 13:56:44.890  2897  2897 W om.lakshya.exa: Verification of void androidx.compose.ui.platform.AndroidComposeView.updatePositionCacheAndDispatch() took 105.541ms (1250.70 bytecodes/s) (3760B approximate peak alloc)
+12-23 13:56:44.985  2897  3313 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:56:45.103  2897  3313 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:56:45.207  2897  3313 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:56:45.335  2897  3313 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.lakshya.exam\E'].
+12-23 13:56:49.461  2897  3806 D ProfileInstaller: Installing profile for com.lakshya.exam
+12-23 13:56:50.656   500   538 D ArtManagerInternalImpl: /data/misc/iorapd/com.lakshya.exam/8/com.lakshya.exam.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-23 13:56:50.656   500   538 I ActivityTaskManager: Displayed com.lakshya.exam/.ui.MainActivity: +1s938ms
+12-23 13:56:51.880   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{3b532af com.google.android.googlequicksearchbox/10123} BLOCKED
+12-23 13:56:51.880   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{3b532af com.google.android.googlequicksearchbox/10123} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{bf216bc com.google.android.apps.messaging/10145} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{bf216bc com.google.android.apps.messaging/10145} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{9def4d5 com.android.camera2/10136} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{9def4d5 com.android.camera2/10136} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{dd48e14 com.google.android.apps.maps/10134} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{dd48e14 com.google.android.apps.maps/10134} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{44554ea com.google.android.apps.photos/10135} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{44554ea com.google.android.apps.photos/10135} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{9358485 com.google.android.calendar/10146} BLOCKED
+12-23 13:56:51.894   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{9358485 com.google.android.calendar/10146} BLOCKED
+12-23 13:56:55.099   500   773 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:56:55.099   500   773 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:57:01.018  2897  3313 W om.lakshya.exa: Accessing hidden method Landroid/view/MotionEvent;->setDisplayId(I)V (blacklist,test-api, reflection, allowed)
+12-23 13:57:01.020  2897  3313 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@8806; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(278, 1004 - 490, 1052); packageName: com.lakshya.exam; className: android.widget.TextView; text: Get started; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{d1d6a89 com.google.android.youtube/10147} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{d1d6a89 com.google.android.youtube/10147} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{9efc77 com.google.android.setupwizard/10115} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{9efc77 com.google.android.setupwizard/10115} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{6cc819a com.google.android.apps.wellbeing/10113} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{6cc819a com.google.android.apps.wellbeing/10113} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{dd48e14 com.google.android.apps.maps/10134} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{dd48e14 com.google.android.apps.maps/10134} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{fa7f0e4 com.google.android.videos/10142} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{fa7f0e4 com.google.android.videos/10142} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{8f43868 com.google.android.projection.gearhead/10116} BLOCKED
+12-23 13:57:02.418   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{8f43868 com.google.android.projection.gearhead/10116} BLOCKED
+12-23 13:57:17.674  1521  1521 I AndroidIME: AbstractIme.onActivate():84 LatinIme.onActivate() : EditorInfo = Package = com.lakshya.exam : Type = Text : Learning = Disable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable : AutoStartVoiceInput = Disable, IncognitoMode = false
+12-23 13:57:19.424  5758  5758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:57:19.434  5758  5758 I AndroidRuntime: Using default boot image
+12-23 13:57:19.434  5758  5758 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:57:19.702  5758  5758 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 13:57:20.085  5758  5758 D AndroidRuntime: Shutting down VM
+12-23 13:57:21.832   500  5791 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~wgOq3gkVtiOgXOBdJA928w==/com.lakshya.exam.test-V6PtB2NwaSHyEomJTNu5fA==/base.apk pkg=com.lakshya.exam.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~wgOq3gkVtiOgXOBdJA928w==/com.lakshya.exam.test-V6PtB2NwaSHyEomJTNu5fA==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
+12-23 13:57:21.837   428   570 V installd: DexInv: --- BEGIN '/data/app/~~wgOq3gkVtiOgXOBdJA928w==/com.lakshya.exam.test-V6PtB2NwaSHyEomJTNu5fA==/base.apk' ---
+12-23 13:57:21.887  5792  5792 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~wgOq3gkVtiOgXOBdJA928w==/com.lakshya.exam.test-V6PtB2NwaSHyEomJTNu5fA== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-23 13:57:21.993   428   570 V installd: DexInv: --- END '/data/app/~~wgOq3gkVtiOgXOBdJA928w==/com.lakshya.exam.test-V6PtB2NwaSHyEomJTNu5fA==/base.apk' (success) ---
+12-23 13:57:22.344   500  5791 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~C3TPr7JAjCiIyZo33ck-fg==/com.lakshya.exam-afx5a_OH2HQxb39qLgrG-A==/base.apk pkg=com.lakshya.exam isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~C3TPr7JAjCiIyZo33ck-fg==/com.lakshya.exam-afx5a_OH2HQxb39qLgrG-A==/oat classLoaderContext=PCL[]{}
+12-23 13:57:22.345   428   570 V installd: DexInv: --- BEGIN '/data/app/~~C3TPr7JAjCiIyZo33ck-fg==/com.lakshya.exam-afx5a_OH2HQxb39qLgrG-A==/base.apk' ---
+12-23 13:57:22.356  5802  5802 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~C3TPr7JAjCiIyZo33ck-fg==/com.lakshya.exam-afx5a_OH2HQxb39qLgrG-A== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-23 13:57:22.413  2897  3313 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@8b6a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(340, 570 - 428, 618); packageName: com.lakshya.exam; className: android.widget.TextView; text: Next; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-23 13:57:23.292  2897  3313 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@8d5a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(326, 408 - 611, 456); packageName: com.lakshya.exam; className: android.widget.TextView; text: 📘 Class 10 Boards; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-23 13:57:23.977   428   570 V installd: DexInv: --- END '/data/app/~~C3TPr7JAjCiIyZo33ck-fg==/com.lakshya.exam-afx5a_OH2HQxb39qLgrG-A==/base.apk' (success) ---
+12-23 13:57:23.985   500  5791 I BackgroundDexOptService: Pinning optimized code {com.lakshya.exam.test, android, com.lakshya.exam}
+12-23 13:57:23.985   500  5791 D IorapForwardingService: onPackagesUpdated: com.lakshya.exam.test
+12-23 13:57:23.988   500  5791 D IorapForwardingService: onPackagesUpdated: com.lakshya.exam
+12-23 13:57:26.395   500   556 I AppsFilter: interaction: PackageSetting{4df7190 com.lakshya.exam/10167} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:57:26.395   500   556 I AppsFilter: interaction: PackageSetting{af24a8e com.lakshya.exam.test/10168} -> PackageSetting{a692645 com.google.android.gm/10132} BLOCKED
+12-23 13:57:41.842  2897  3313 E TestRunner: failed: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:57:41.843  2897  3313 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.must(WalkthroughTest.kt:35)
+12-23 13:57:41.843  2897  3313 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.tap(WalkthroughTest.kt:42)
+12-23 13:57:41.843  2897  3313 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.run(WalkthroughTest.kt:98)
+12-23 13:57:41.843  2897  3313 E TestRunner: 	at com.lakshya.exam.WalkthroughTest.walkthrough(WalkthroughTest.kt:69)
+12-23 13:57:41.845  2897  3313 I TestRunner: finished: walkthrough(com.lakshya.exam.WalkthroughTest)
+12-23 13:57:41.848  2897  2897 I MonitoringInstr: Finishing activity: com.lakshya.exam.ui.MainActivity@d5c885f
+12-23 13:57:41.985  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: PAUSED
+12-23 13:57:42.102  2897  3313 I chatty  : uid=10167(u0_a167) com.lakshya.exam identical 1 line
+12-23 13:57:42.678  2897  3313 I chatty  : uid=10167(u0_a167) com.lakshya.exam identical 8 lines
+12-23 13:57:42.900  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: STOPPED
+12-23 13:57:42.930  2897  2897 D LifecycleMonitor: Lifecycle status change: com.lakshya.exam.ui.MainActivity@d5c885f in: DESTROYED
+12-23 13:57:42.991   500  1762 I ActivityManager: Force stopping com.lakshya.exam appid=10167 user=0: finished inst
+12-23 13:57:42.999   500  1762 I ActivityManager: Killing 2897:com.lakshya.exam/u0a167 (adj 0): stop com.lakshya.exam due to finished inst
+12-23 13:57:43.010  2855  2855 I AndroidRuntime: VM exiting with result code 0.
+12-23 13:57:43.171   500   539 I ActivityManager: Force stopping com.lakshya.exam appid=10167 user=-1: deletePackageX
+12-23 13:57:43.181   500   556 I PackageManager: Removing permission com.lakshya.exam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by com.lakshya.exam
+12-23 13:57:43.181   500   556 W PackageManager: Removing dangling permission: com.lakshya.exam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package com.lakshya.exam
+12-23 13:57:43.259   500   556 I ActivityManager: Force stopping com.lakshya.exam appid=10167 user=0: pkg removed
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.apps.maps/com.google.android.libraries.social.peoplekit.thirdparty.viewcontrollers.ThirdPartyReceiver
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.apps.photos/com.google.android.libraries.social.peoplekit.thirdparty.viewcontrollers.ThirdPartyReceiver
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:57:43.273   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:57:43.274   500   600 V StorageManagerService: Package com.lakshya.exam does not have legacy storage
+12-23 13:57:43.278  1669  1669 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.lakshya.exam. Reason: package android.intent.action.PACKAGE_REMOVED
+12-23 13:57:43.280  1713  1713 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.lakshya.exam flg=0x4000010 (has extras) }
+12-23 13:57:43.288  1200  1200 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.lakshya.exam]
+12-23 13:57:43.309   500   500 W WifiService: Couldn't get PackageInfo for package:com.lakshya.exam
+12-23 13:57:43.309   500   500 D WifiService: Remove settings for package:com.lakshya.exam
+12-23 13:57:43.309   500   645 D WifiConfigManager: Remove all networks for app ApplicationInfo{66b9d3 com.lakshya.exam}
+12-23 13:57:43.314   500   587 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.lakshya.exam
+12-23 13:57:43.318   500   645 I PasspointManager: No app ops listener found for com.lakshya.exam
+12-23 13:57:43.338   500   500 W WifiService: Couldn't get PackageInfo for package:com.lakshya.exam
+12-23 13:57:43.338   500   500 D WifiService: Remove settings for package:com.lakshya.exam
+12-23 13:57:43.340   500   500 I ConditionProviders: Disallowing condition provider com.lakshya.exam
+12-23 13:57:43.341   500   645 D WifiConfigManager: Remove all networks for app ApplicationInfo{c0b3c1e com.lakshya.exam}
+12-23 13:57:43.347   500   645 I PasspointManager: No app ops listener found for com.lakshya.exam
+12-23 13:57:43.488  1367  6072 I Icing   : doRemovePackageData com.lakshya.exam [CONTEXT service_id=21 ]
+12-23 13:57:43.611  1367  6065 W SQLiteLog: (28) double-quoted string literal: "com.lakshya.exam"
+12-23 13:57:43.663   906   906 D Launcher.Model: package removed received com.lakshya.exam
+12-23 13:57:43.663   906   953 D PackageUpdatedTask: Removing app iconcom.lakshya.exam
+12-23 13:57:43.668   500   556 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~N8RfJLlhdJR_-d1K9-zMZw==/com.lakshya.exam-liOx9ENc4LOTMIfmcMYskg==/base.apk pkg=com.lakshya.exam isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~N8RfJLlhdJR_-d1K9-zMZw==/com.lakshya.exam-liOx9ENc4LOTMIfmcMYskg==/oat classLoaderContext=PCL[]{}
+12-23 13:57:43.669   428   570 V installd: DexInv: --- BEGIN '/data/app/~~N8RfJLlhdJR_-d1K9-zMZw==/com.lakshya.exam-liOx9ENc4LOTMIfmcMYskg==/base.apk' ---
+12-23 13:57:43.737  6120  6120 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~N8RfJLlhdJR_-d1K9-zMZw==/com.lakshya.exam-liOx9ENc4LOTMIfmcMYskg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-23 13:57:44.320   428   570 V installd: DexInv: --- END '/data/app/~~N8RfJLlhdJR_-d1K9-zMZw==/com.lakshya.exam-liOx9ENc4LOTMIfmcMYskg==/base.apk' (success) ---
+12-23 13:57:44.321   500   556 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.lakshya.exam token=3 restoreSet=0
+12-23 13:57:44.352  1669  1669 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.lakshya.exam. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 13:57:44.354  1713  1713 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) }
+12-23 13:57:44.359   693   693 D AvrcpMediaPlayerList: Name of package changed: com.lakshya.exam
+12-23 13:57:44.384  1367  6047 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 13:57:44.396  1367  6048 I FontsPackageChangeOp: Package com.lakshya.exam has no metadata
+12-23 13:57:44.397  1200  6034 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:44.414  1200  6034 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 13:57:44.434  1367  6047 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://QfK5aQu5JUJwIR50Tci48CM4oSlT0Av9kzoT8kjMtG5upaJzrWUtf3ErQh4Fox45k-w-4RtLZXeom8NLQzX0dA==@com.lakshya.exam/ was not found. Marking affiliation data as stale...
+12-23 13:57:44.471  1669  2865 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.lakshya.exam flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-23 13:57:44.492  1669  2865 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.lakshya.exam flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-23 13:57:44.532   500  2562 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-23 13:57:44.532   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 13:57:44.532   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 13:57:44.532   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:57:44.532   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 13:57:44.532   500   539 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.lakshya.exam flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-23 13:57:44.624  6257  6257 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:57:44.626  6257  6257 I AndroidRuntime: Using default boot image
+12-23 13:57:44.626  6257  6257 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:57:44.748  6257  6257 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 13:57:44.748  6257  6257 W Monkey  : args: [-p, com.lakshya.exam, -c, android.intent.category.LAUNCHER, 1]
+12-23 13:57:44.748  6257  6257 W Monkey  :  arg: "com.lakshya.exam"
+12-23 13:57:44.749  6257  6257 W Monkey  : data="com.lakshya.exam"
+12-23 13:57:44.786   500  2562 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.lakshya.exam/.ui.MainActivity} from uid 2000
+12-23 13:57:44.813   500   540 I ActivityManager: Start proc 6308:com.lakshya.exam/u0a169 for pre-top-activity {com.lakshya.exam/com.lakshya.exam.ui.MainActivity}
+12-23 13:57:44.815  6308  6308 W om.lakshya.exa: Unexpected CPU variant for X86 using defaults: x86_64
+12-23 13:57:44.818  6257  6257 I AndroidRuntime: VM exiting with result code 0.
+12-23 13:57:46.008   500   538 D ArtManagerInternalImpl: /data/misc/iorapd/com.lakshya.exam/8/com.lakshya.exam.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-23 13:57:46.008   500   538 I ActivityTaskManager: Displayed com.lakshya.exam/.ui.MainActivity: +1s216ms
+12-23 13:57:49.859   429  6304 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.lakshya.exam/8/com.lakshya.exam.ui.MainActivity/raw_traces/1798034269858884282.perfetto_trace.pb
+12-23 13:57:50.143  6308  6335 D ProfileInstaller: Installing profile for com.lakshya.exam

@@ -1,0 +1,10 @@
+-keep class androidx.core.app.CoreComponentFactory { <init>(); }
+-keep class androidx.core.content.FileProvider { <init>(); }
+-keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
+-keep class androidx.startup.InitializationProvider { <init>(); }
+-keep class com.lakshya.exam.App { <init>(); }
+-keep class com.lakshya.exam.reminder.BootReceiver { <init>(); }
+-keep class com.lakshya.exam.reminder.ReminderReceiver { <init>(); }
+-keep class com.lakshya.exam.timer.FocusReceiver { <init>(); }
+-keep class com.lakshya.exam.ui.MainActivity { <init>(); }
+-keep class com.lakshya.exam.widget.CountdownWidget { <init>(); }
