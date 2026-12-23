@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_SUBJECT = "subject"
         const val EXTRA_MINUTES = "minutes"
         const val EXTRA_AUTO = "auto"
+        const val EXTRA_SLOT = "slot"
     }
 
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Picked from Home/notification: start the timer with this subject and length. */
-data class FocusRequest(val subjectId: Int, val minutes: Int, val auto: Boolean = false)
+data class FocusRequest(val subjectId: Int, val minutes: Int, val auto: Boolean = false, val slot: Int = -1)
 
 @Composable
 private fun Root(link: MutableStateFlow<Intent?>, onAskNotifications: () -> Unit) {
@@ -92,7 +93,7 @@ private fun Root(link: MutableStateFlow<Intent?>, onAskNotifications: () -> Unit
         val i = intent ?: return@LaunchedEffect
         if (i.hasExtra(MainActivity.EXTRA_TAB)) tab = i.getIntExtra(MainActivity.EXTRA_TAB, 0)
         if (i.hasExtra(MainActivity.EXTRA_SUBJECT)) {
-            focusRequest = FocusRequest(i.getIntExtra(MainActivity.EXTRA_SUBJECT, 0), i.getIntExtra(MainActivity.EXTRA_MINUTES, 50), i.getBooleanExtra(MainActivity.EXTRA_AUTO, false))
+            focusRequest = FocusRequest(i.getIntExtra(MainActivity.EXTRA_SUBJECT, 0), i.getIntExtra(MainActivity.EXTRA_MINUTES, 50), i.getBooleanExtra(MainActivity.EXTRA_AUTO, false), i.getIntExtra(MainActivity.EXTRA_SLOT, -1))
         }
         link.value = null
     }

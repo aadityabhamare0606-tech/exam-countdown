@@ -18,11 +18,26 @@ data class Session(val day: Long, val subjectId: Int, val minutes: Int) {
 }
 
 /** A weekly timetable block. [dow] 1 = Monday ... 7 = Sunday; times are minutes after midnight. */
-data class Slot(val id: Int, val dow: Int, val start: Int, val minutes: Int, val subjectId: Int, val kind: Int = Kind.THEORY) {
+/** A timetable block. Repeats every week on [dow], unless [onDay] is set: then it's only on that date (a carried-forward block). */
+data class Slot(val id: Int, val dow: Int, val start: Int, val minutes: Int, val subjectId: Int, val kind: Int = Kind.THEORY, val onDay: Long? = null) {
     val end get() = start + minutes
     fun json(): JSONObject = JSONObject().put("id", id).put("w", dow).put("st", start).put("m", minutes).put("s", subjectId).put("k", kind)
-    companion object { fun of(o: JSONObject) = Slot(o.getInt("id"), o.getInt("w"), o.getInt("st"), o.getInt("m"), o.getInt("s"), o.optInt("k", Kind.THEORY)) }
+        .apply { if (onDay != null) put("od", onDay) }
+    companion object {
+        fun of(o: JSONObject) = Slot(o.getInt("id"), o.getInt("w"), o.getInt("st"), o.getInt("m"), o.getInt("s"), o.optInt("k", Kind.THEORY), if (o.has("od")) o.getLong("od") else null)
+    }
 }
+
+/** What happened to a block on a given day. */
+object Done {
+    const val NONE = 0
+    const val DONE = 1
+    const val SKIPPED = 2
+    const val MOVED = 3
+}
+
+/** How a block looks on Home right now. */
+enum class BlockView { UPCOMING, NOW, MISSED, DONE, SKIPPED, MOVED }
 
 /** What a study block is for. */
 object Kind {
@@ -34,11 +49,11 @@ object Kind {
 
 /** The running focus timer. [endAt] when running; [remainingMs] when paused. */
 /** rest = true while a break is counting down after a focus block. */
-data class TimerState(val subjectId: Int, val plannedMin: Int, val endAt: Long, val remainingMs: Long, val paused: Boolean, val rest: Boolean = false) {
-    fun json(): JSONObject = JSONObject().put("s", subjectId).put("p", plannedMin).put("e", endAt).put("r", remainingMs).put("z", paused).put("b", rest)
+data class TimerState(val subjectId: Int, val plannedMin: Int, val endAt: Long, val remainingMs: Long, val paused: Boolean, val rest: Boolean = false, val slot: Int = -1) {
+    fun json(): JSONObject = JSONObject().put("s", subjectId).put("p", plannedMin).put("e", endAt).put("r", remainingMs).put("z", paused).put("b", rest).put("sl", slot)
     fun remaining(now: Long): Long = if (paused) remainingMs else (endAt - now).coerceAtLeast(0)
     companion object {
-        fun of(o: JSONObject) = TimerState(o.getInt("s"), o.getInt("p"), o.getLong("e"), o.getLong("r"), o.getBoolean("z"), o.optBoolean("b", false))
+        fun of(o: JSONObject) = TimerState(o.getInt("s"), o.getInt("p"), o.getLong("e"), o.getLong("r"), o.getBoolean("z"), o.optBoolean("b", false), o.optInt("sl", -1))
     }
 }
 

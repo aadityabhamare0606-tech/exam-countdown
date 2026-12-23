@@ -50,9 +50,10 @@ object FocusTimer {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    fun start(ctx: Context, subjectId: Int, minutes: Int) {
+    /** [slot] = the timetable block this focus is for (-1 if none), so it gets ticked off. */
+    fun start(ctx: Context, subjectId: Int, minutes: Int, slot: Int = -1) {
         val end = System.currentTimeMillis() + minutes * 60_000L
-        App.store.setTimer(TimerState(subjectId, minutes, end, 0, false))
+        App.store.setTimer(TimerState(subjectId, minutes, end, 0, false, slot = slot))
         arm(ctx, end)
         showRunning(ctx)
     }
@@ -82,6 +83,8 @@ object FocusTimer {
         disarm(ctx)
         NotificationManagerCompat.from(ctx).cancel(N_RUN)
         if (!t.rest && doneMin >= 1) App.store.addSession(Session(LocalDate.now().toEpochDay(), t.subjectId, doneMin))
+        // Stopped after at least half the block: count the block as done.
+        if (!t.rest && t.slot >= 0 && doneMin * 2 >= t.plannedMin) App.store.setState(LocalDate.now().toEpochDay(), t.slot, com.lakshya.exam.data.Done.DONE)
     }
 
     /**
@@ -98,8 +101,9 @@ object FocusTimer {
         val today = LocalDate.now().toEpochDay()
         if (!t.rest) {
             App.store.addSession(Session(today, t.subjectId, t.plannedMin))
+            if (t.slot >= 0) App.store.setState(today, t.slot, com.lakshya.exam.data.Done.DONE)
             val blocks = App.store.sessions.value.count { it.day == today && it.minutes >= 15 }
-            val rest = Logic.breakMinutes(blocks)
+            val rest = Logic.breakMinutes(blocks, App.store.breakMin.value)
             val end = System.currentTimeMillis() + rest * 60_000L
             App.store.setTimer(TimerState(t.subjectId, rest, end, 0, false, rest = true))
             arm(ctx, end)
@@ -112,10 +116,10 @@ object FocusTimer {
             nm.cancel(N_RUN)
             if (!canNotify(ctx)) return
             val now = java.time.LocalTime.now()
-            val next = Logic.nextToday(App.store.slots.value, LocalDate.now().dayOfWeek.value, now.hour * 60 + now.minute)
+            val next = Logic.nextToday(App.store.slots.value, LocalDate.now().dayOfWeek.value, now.hour * 60 + now.minute, today) { App.store.state(today, it.id) }
             val goalDone = Logic.minutesOn(App.store.sessions.value, today) >= App.store.goal.value
             val subjectId = next?.subjectId ?: t.subjectId
-            val minutes = next?.minutes?.coerceIn(15, 90) ?: 50
+            val minutes = next?.minutes?.coerceIn(15, 120) ?: App.store.focusMin.value
             val name = App.store.subject(subjectId)?.name ?: ctx.getString(R.string.focus)
             val (title, text) = when {
                 goalDone -> ctx.getString(R.string.goal_done_title) to ctx.getString(R.string.goal_done_text)
@@ -123,18 +127,19 @@ object FocusTimer {
                     ctx.getString(R.string.next_text, com.lakshya.exam.ui.kindLabel(ctx, next.kind), minutes)
                 else -> ctx.getString(R.string.again_title) to ctx.getString(R.string.again_text, minutes, name)
             }
-            loud(ctx, nm, title, text, startPi(ctx, subjectId, minutes))
+            loud(ctx, nm, title, text, startPi(ctx, subjectId, minutes, next?.id ?: -1))
         }
     }
 
     /** Tap = open the timer and start this block right away. */
-    fun startPi(ctx: Context, subjectId: Int, minutes: Int): PendingIntent = PendingIntent.getActivity(
+    fun startPi(ctx: Context, subjectId: Int, minutes: Int, slot: Int = -1): PendingIntent = PendingIntent.getActivity(
         ctx, 32,
         Intent(ctx, MainActivity::class.java)
             .putExtra(MainActivity.EXTRA_TAB, 1)
             .putExtra(MainActivity.EXTRA_SUBJECT, subjectId)
             .putExtra(MainActivity.EXTRA_MINUTES, minutes)
             .putExtra(MainActivity.EXTRA_AUTO, true)
+            .putExtra(MainActivity.EXTRA_SLOT, slot)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

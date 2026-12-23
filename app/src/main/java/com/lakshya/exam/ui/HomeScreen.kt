@@ -52,6 +52,8 @@ import androidx.compose.ui.unit.sp
 import com.lakshya.exam.App
 import com.lakshya.exam.R
 import com.lakshya.exam.data.Logic
+import com.lakshya.exam.data.BlockView
+import com.lakshya.exam.data.Done
 import com.lakshya.exam.share.ShareCard
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -152,34 +154,7 @@ fun HomeScreen(onAddExam: () -> Unit, onFocus: (FocusRequest?) -> Unit, onPlan: 
 
         // Today's plan
         Spacer(Modifier.height(12.dp))
-        val todaySlots = Logic.slotsOn(slots, LocalDate.now().dayOfWeek.value)
-        Card(label = stringResource(R.string.todays_plan)) {
-            if (todaySlots.isEmpty()) {
-                Text(stringResource(R.string.no_plan), color = C.Dim, fontSize = 15.sp, modifier = Modifier.press(onClick = onPlan).padding(vertical = 4.dp))
-            } else {
-                val nowMin = LocalTime.now().let { it.hour * 60 + it.minute }
-                todaySlots.forEach { s ->
-                    val subj = store.subject(s.subjectId)
-                    val past = s.end <= nowMin
-                    Row(
-                        Modifier.fillMaxWidth().press { onFocus(FocusRequest(s.subjectId, s.minutes.coerceAtMost(90))) }.padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(Modifier.size(10.dp).background(C.accent(subj?.color ?: 0).copy(alpha = if (past) 0.35f else 1f), CircleShape))
-                        Text(
-                            "${Logic.clock(s.start)}  ${subj?.name ?: ""}",
-                            color = if (past) C.Faint else C.Text,
-                            fontSize = 16.sp,
-                            modifier = Modifier.weight(1f).padding(start = 12.dp),
-                        )
-                        KindTag(s.kind)
-                        Spacer(Modifier.width(8.dp))
-                        Text(Logic.hm(s.minutes), color = C.Faint, fontSize = 13.sp)
-                        if (!past) Text("  ▶", color = C.accent(subj?.color ?: 0), fontSize = 14.sp)
-                    }
-                }
-            }
-        }
+        TodayPlan(onFocus, onPlan)
 
         // Line of the day
         Spacer(Modifier.height(12.dp))
@@ -291,6 +266,128 @@ private fun Checklist(examId: Int, accent: Color) {
                 }
                 Text(stringResource(res), color = if (on) C.Faint else C.Text, fontSize = 16.sp, modifier = Modifier.padding(start = 12.dp))
             }
+        }
+    }
+}
+
+
+/**
+ * Today's blocks with their state. A block that passed without being done shows simple choices:
+ * I did it / Later today / Tomorrow / Skip. Nothing is lost and the student never feels stuck.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun TodayPlan(onFocus: (FocusRequest?) -> Unit, onPlan: () -> Unit) {
+    val store = App.store
+    val slots by store.slots.collectAsState()
+    val states by store.states.collectAsState()
+    val breakMin by store.breakMin.collectAsState()
+    val tick = rememberTick()
+    val nowMin by remember { androidx.compose.runtime.derivedStateOf { java.time.Instant.ofEpochMilli(tick.value).atZone(ZoneId.systemDefault()).toLocalTime().let { it.hour * 60 + it.minute } } }
+    val date = LocalDate.now()
+    val today = date.toEpochDay()
+    val list = Logic.slotsOn(slots, date.dayOfWeek.value, today)
+    val stateOf = { sl: com.lakshya.exam.data.Slot -> states["$today:${sl.id}"] ?: Done.NONE }
+    val done = list.count { stateOf(it) == Done.DONE }
+    var open by remember { androidx.compose.runtime.mutableIntStateOf(-1) } // which missed block shows its choices
+
+    Card(label = stringResource(R.string.todays_plan) + if (list.isNotEmpty()) "  ·  " + stringResource(R.string.done_count, done, list.size) else "") {
+        if (list.isEmpty()) {
+            Text(stringResource(R.string.no_plan), color = C.Dim, fontSize = 15.sp, modifier = Modifier.press(onClick = onPlan).padding(vertical = 4.dp))
+            return@Card
+        }
+        list.forEach { s ->
+            val subj = store.subject(s.subjectId)
+            val col = C.accent(subj?.color ?: 0)
+            val view = Logic.view(s, stateOf(s), nowMin)
+            val faded = view == BlockView.DONE || view == BlockView.SKIPPED || view == BlockView.MOVED
+            val shape = RoundedCornerShape(14.dp)
+            Column(
+                Modifier.fillMaxWidth().padding(vertical = 3.dp)
+                    .then(if (view == BlockView.NOW) Modifier.background(col.copy(alpha = 0.10f), shape) else Modifier)
+                    .press {
+                        when (view) {
+                            BlockView.UPCOMING, BlockView.NOW -> onFocus(FocusRequest(s.subjectId, s.minutes.coerceAtMost(120), auto = view == BlockView.NOW, slot = s.id))
+                            BlockView.MISSED -> open = if (open == s.id) -1 else s.id
+                            else -> {}
+                        }
+                    }
+                    .padding(horizontal = 8.dp, vertical = 9.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // state mark
+                    Box(
+                        Modifier.size(20.dp).background(
+                            when (view) { BlockView.DONE -> C.Mint; BlockView.MISSED -> Color(0xFFE5484D).copy(alpha = 0.15f); else -> col.copy(alpha = if (faded) 0.25f else 0.18f) },
+                            CircleShape,
+                        ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            when (view) { BlockView.DONE -> "✓"; BlockView.MISSED -> "!"; BlockView.SKIPPED -> "–"; BlockView.MOVED -> "→"; else -> "" },
+                            color = when (view) { BlockView.DONE -> Color.White; BlockView.MISSED -> Color(0xFFE5484D); else -> C.Dim },
+                            fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text(
+                            subj?.name ?: "—",
+                            color = if (faded) C.Faint else C.Text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            textDecoration = if (view == BlockView.DONE) androidx.compose.ui.text.style.TextDecoration.LineThrough else null,
+                        )
+                        Text(
+                            "${Logic.clock(s.start)}–${Logic.clock(s.end)} · " + when (view) {
+                                BlockView.NOW -> stringResource(R.string.now_label)
+                                BlockView.MISSED -> stringResource(R.string.missed_label)
+                                BlockView.SKIPPED -> stringResource(R.string.skipped_label)
+                                BlockView.MOVED -> stringResource(R.string.moved_label)
+                                BlockView.DONE -> stringResource(R.string.done_label)
+                                else -> kindName(s.kind)
+                            } + if (s.onDay != null) " · " + stringResource(R.string.carried) else "",
+                            color = when (view) { BlockView.MISSED -> Color(0xFFE5484D); BlockView.NOW -> col; else -> C.Faint },
+                            fontSize = 13.sp,
+                        )
+                    }
+                    if (view == BlockView.UPCOMING || view == BlockView.NOW) {
+                        Box(Modifier.size(34.dp).background(if (view == BlockView.NOW) col else col.copy(alpha = 0.14f), CircleShape), contentAlignment = Alignment.Center) {
+                            Text("▶", color = if (view == BlockView.NOW) Color.White else col, fontSize = 13.sp)
+                        }
+                    }
+                }
+                // Choices for a missed block
+                if (view == BlockView.MISSED && open == s.id) {
+                    Spacer(Modifier.height(10.dp))
+                    val later = Logic.laterToday(Logic.slotsOn(slots, date.dayOfWeek.value, today), nowMin, s.minutes, breakMin)
+                    androidx.compose.foundation.layout.FlowRow(
+                        Modifier.padding(start = 32.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Chip(stringResource(R.string.act_done), false, C.Mint) {
+                            store.addSession(com.lakshya.exam.data.Session(today, s.subjectId, s.minutes))
+                            store.setState(today, s.id, Done.DONE); open = -1
+                        }
+                        if (later != null) Chip(stringResource(R.string.act_later, Logic.clock(later)), false, col) {
+                            store.setSlots(store.slots.value + s.copy(id = store.newSlotId(), start = later, onDay = today, dow = date.dayOfWeek.value))
+                            store.setState(today, s.id, Done.MOVED); open = -1
+                        }
+                        Chip(stringResource(R.string.act_tomorrow), false, col) {
+                            val t = date.plusDays(1)
+                            val start = Logic.tomorrowStart(Logic.slotsOn(store.slots.value, t.dayOfWeek.value, t.toEpochDay()), s.minutes, breakMin)
+                            store.setSlots(store.slots.value + s.copy(id = store.newSlotId(), start = start, onDay = t.toEpochDay(), dow = t.dayOfWeek.value))
+                            store.setState(today, s.id, Done.MOVED); open = -1
+                        }
+                        Chip(stringResource(R.string.act_skip), false, C.Faint) { store.setState(today, s.id, Done.SKIPPED); open = -1 }
+                    }
+                }
+            }
+        }
+        val missed = list.count { Logic.view(it, stateOf(it), nowMin) == BlockView.MISSED }
+        if (missed > 0 && open == -1) {
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.missed_hint), color = C.Faint, fontSize = 12.sp, modifier = Modifier.padding(start = 8.dp))
         }
     }
 }

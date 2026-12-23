@@ -42,7 +42,6 @@ import com.lakshya.exam.data.Logic
 import com.lakshya.exam.timer.FocusTimer
 import java.time.LocalDate
 
-private val LENGTHS = listOf(25, 50, 90)
 
 @Composable
 fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
@@ -54,7 +53,10 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
     val now by rememberTick()
 
     var subjectId by remember { mutableIntStateOf(subjects.firstOrNull()?.id ?: 0) }
-    var minutes by remember { mutableIntStateOf(50) }
+    val focusDefault by store.focusMin.collectAsState()
+    val breakBase by store.breakMin.collectAsState()
+    var minutes by remember { mutableIntStateOf(store.focusMin.value) }
+    var slotId by remember { mutableIntStateOf(-1) }
     LaunchedEffect(request) {
         if (request == null) return@LaunchedEffect
         // A tap on "next block" ends any break and (if asked) starts focusing straight away.
@@ -62,7 +64,8 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
         if (store.timer.value == null) {
             subjectId = request.subjectId
             minutes = request.minutes
-            if (request.auto && store.subject(request.subjectId) != null) FocusTimer.start(ctx, request.subjectId, request.minutes)
+            slotId = request.slot
+            if (request.auto && store.subject(request.subjectId) != null) FocusTimer.start(ctx, request.subjectId, request.minutes, request.slot)
         }
         onRequestUsed()
     }
@@ -135,8 +138,10 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
         Spacer(Modifier.height(22.dp))
         if (t == null) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LENGTHS.forEach { m -> Chip("$m min", minutes == m, accent) { minutes = m } }
+                (listOf(25, 50, 90) + focusDefault + minutes).distinct().sorted().forEach { m -> Chip("$m min", minutes == m, accent) { minutes = m } }
             }
+            Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.then_break, breakBase), color = C.Faint, fontSize = 13.sp)
         } else if (resting) {
             // One calm tip for the break.
             val tips = androidx.compose.ui.res.stringArrayResource(R.array.break_tips)
@@ -148,7 +153,8 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
         Spacer(Modifier.weight(1f))
         when {
             t == null -> BigButton("▶  " + stringResource(R.string.start_timer), accent, Modifier.fillMaxWidth(), enabled = activeSubject != null) {
-                FocusTimer.start(ctx, subjectId, minutes)
+                FocusTimer.start(ctx, subjectId, minutes, slotId)
+                slotId = -1
             }
             resting -> BigButton(stringResource(R.string.skip_break), accent, Modifier.fillMaxWidth(), filled = false) { FocusTimer.stop(ctx) }
             else -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

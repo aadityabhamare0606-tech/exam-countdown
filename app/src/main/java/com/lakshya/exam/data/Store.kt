@@ -25,6 +25,14 @@ class Store(context: Context) {
     fun setTheme(v: Int) { _theme.value = v; prefs.edit().putInt("look", v).apply() }
 
     fun setName(v: String) { _name.value = v; prefs.edit().putString("name", v).apply() }
+    private val _focus = MutableStateFlow(prefs.getInt("focus", 50))
+    val focusMin: StateFlow<Int> = _focus
+    fun setFocusMin(v: Int) { _focus.value = v; prefs.edit().putInt("focus", v).apply() }
+
+    private val _break = MutableStateFlow(prefs.getInt("break", 15))
+    val breakMin: StateFlow<Int> = _break
+    fun setBreakMin(v: Int) { _break.value = v; prefs.edit().putInt("break", v).apply() }
+
     fun setGoal(v: Int) { _goal.value = v; prefs.edit().putInt("goal", v).apply() }
     fun finishOnboarding() { _onboarded.value = true; prefs.edit().putBoolean("onboarded", true).apply(); onChange() }
 
@@ -74,7 +82,28 @@ class Store(context: Context) {
     }
 
     // Timetable
-    private val _slots = MutableStateFlow(parseList(prefs.getString("slots", null), Slot::of))
+    // One-off (carried) blocks from past days are dropped on start.
+    private val _slots = MutableStateFlow(
+        parseList(prefs.getString("slots", null), Slot::of).filter { it.onDay == null || it.onDay >= java.time.LocalDate.now().toEpochDay() },
+    )
+
+    /** Block states per day: "day:slotId" -> Done.*. Older than 30 days is forgotten. */
+    private val _states = MutableStateFlow(
+        runCatching {
+            val o = org.json.JSONObject(prefs.getString("bstates", "{}")!!)
+            val min = java.time.LocalDate.now().toEpochDay() - 30
+            o.keys().asSequence().filter { it.substringBefore(':').toLongOrNull()?.let { d -> d >= min } == true }.associateWith { o.getInt(it) }
+        }.getOrDefault(emptyMap()),
+    )
+    val states: StateFlow<Map<String, Int>> = _states
+    fun state(day: Long, slotId: Int): Int = _states.value["$day:$slotId"] ?: Done.NONE
+
+    @Synchronized
+    fun setState(day: Long, slotId: Int, v: Int) {
+        _states.value = _states.value + ("$day:$slotId" to v)
+        prefs.edit().putString("bstates", org.json.JSONObject(_states.value).toString()).apply()
+        onChange()
+    }
     val slots: StateFlow<List<Slot>> = _slots
     fun newSlotId(): Int = (_slots.value.maxOfOrNull { it.id } ?: 0) + 1
     fun setSlots(l: List<Slot>) {

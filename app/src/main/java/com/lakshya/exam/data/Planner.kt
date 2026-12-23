@@ -34,6 +34,7 @@ object Planner {
         startMin: Int,
         dailyMin: Int,
         block: Int = 50,
+        breakMin: Int = BREAK,
         firstId: Int = 1,
     ): List<Slot> {
         if (subjects.isEmpty() || days.isEmpty()) return emptyList()
@@ -58,7 +59,7 @@ object Planner {
                 if (i == last && subjects.size > 1) i = subjPick.next()
                 last = i
                 out += Slot(id++, dow, t, len, subjects[i].id, kindPick.next())
-                t += len + if ((k + 1) % 3 == 0) LONG_BREAK else BREAK
+                t += len + if ((k + 1) % 3 == 0) Logic.longBreak(breakMin) else breakMin
             }
         }
         return out

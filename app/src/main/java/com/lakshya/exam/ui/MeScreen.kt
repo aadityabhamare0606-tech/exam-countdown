@@ -197,6 +197,24 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
         Label(stringResource(R.string.theme))
         ThemePicker(C.theme) { C.theme = it; store.setTheme(it) }
         Spacer(Modifier.height(20.dp))
+        // Study rhythm: how long to focus, how long to rest
+        Label(stringResource(R.string.rhythm))
+        val focusMin by store.focusMin.collectAsState()
+        val breakMin by store.breakMin.collectAsState()
+        Text(stringResource(R.string.focus_len), color = C.Faint, fontSize = 13.sp)
+        Spacer(Modifier.height(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FOCUS_CHOICES.forEach { m -> Chip("$m min", focusMin == m, accent) { store.setFocusMin(m) } }
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(stringResource(R.string.break_len), color = C.Faint, fontSize = 13.sp)
+        Spacer(Modifier.height(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            BREAK_CHOICES.forEach { m -> Chip("$m min", breakMin == m, accent) { store.setBreakMin(m) } }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.rhythm_hint, com.lakshya.exam.data.Logic.longBreak(breakMin)), color = C.Faint, fontSize = 12.sp)
+        Spacer(Modifier.height(20.dp))
         Label(stringResource(R.string.daily_goal))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(60, 120, 180, 240, 360, 480).forEach { m -> Chip(Logic.hm(m), goal == m, accent) { store.setGoal(m) } }

@@ -58,6 +58,9 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+val FOCUS_CHOICES = listOf(25, 40, 50, 60, 90)
+val BREAK_CHOICES = listOf(5, 10, 15, 20)
+
 @Composable
 fun dayLetters() = stringResource(R.string.day_letters).split(",")
 
@@ -107,7 +110,7 @@ fun PlanScreen() {
             ChoiceCard("✨", stringResource(R.string.auto_title), stringResource(R.string.auto_sub), accent, filled = true) { auto = true }
             Spacer(Modifier.height(12.dp))
             ChoiceCard("✏️", stringResource(R.string.own_title), stringResource(R.string.own_sub), accent, filled = false) {
-                editing = Slot(-1, day, 18 * 60, 50, subjects.firstOrNull()?.id ?: 0)
+                editing = Slot(-1, day, 18 * 60, store.focusMin.value, subjects.firstOrNull()?.id ?: 0)
             }
             Spacer(Modifier.height(18.dp))
             KindLegend()
@@ -115,7 +118,7 @@ fun PlanScreen() {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton("✨  " + stringResource(R.string.remake), accent, Modifier.weight(1f), filled = false) { auto = true }
                 BigButton("+  " + stringResource(R.string.add_block_short), accent, Modifier.weight(1f), enabled = subjects.isNotEmpty()) {
-                    editing = Slot(-1, day, (Logic.slotsOn(slots, day).lastOrNull()?.let { it.end + Planner.BREAK } ?: 18 * 60).coerceAtMost(22 * 60), 50, subjects.firstOrNull()?.id ?: 0)
+                    editing = Slot(-1, day, (Logic.slotsOn(slots, day).lastOrNull()?.let { it.end + store.breakMin.value } ?: 18 * 60).coerceAtMost(22 * 60), store.focusMin.value, subjects.firstOrNull()?.id ?: 0)
                 }
             }
             Spacer(Modifier.height(18.dp))
@@ -140,7 +143,7 @@ fun PlanScreen() {
             }
 
             Spacer(Modifier.height(16.dp))
-            val list = Logic.slotsOn(slots, day)
+            val list = Logic.slotsOn(slots, day, if (day == todayDow) LocalDate.now().toEpochDay() else LocalDate.now().plusDays(((day - todayDow + 7) % 7).toLong()).toEpochDay())
             if (list.isEmpty()) Text(stringResource(R.string.no_blocks), color = C.Dim, fontSize = 15.sp, modifier = Modifier.padding(vertical = 18.dp))
             list.forEach { s ->
                 val subj = store.subject(s.subjectId)
@@ -156,7 +159,10 @@ fun PlanScreen() {
                     Column(Modifier.weight(1f)) {
                         Text(subj?.name ?: "—", color = C.Text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(4.dp))
-                        KindTag(s.kind)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            KindTag(s.kind)
+                            if (s.onDay != null) Text("  " + stringResource(R.string.carried), color = C.Faint, fontSize = 12.sp)
+                        }
                     }
                     Text("›", color = C.Faint, fontSize = 22.sp)
                 }
@@ -230,10 +236,11 @@ private fun AutoPlanDialog(onDone: (Int?) -> Unit) {
     var days by remember { mutableStateOf(setOf(1, 2, 3, 4, 5, 6)) }
     var start by remember { mutableIntStateOf(18 * 60) }
     var hours by remember { mutableIntStateOf((store.goal.value / 60).coerceIn(1, 8)) }
-    var block by remember { mutableIntStateOf(50) }
+    var block by remember { mutableIntStateOf(store.focusMin.value) }
+    var rest by remember { mutableIntStateOf(store.breakMin.value) }
     val accent = C.accents[0]
     val letters = dayLetters()
-    val preview = Planner.build(subjects, exam?.date ?: (today + 60), today, days, start, hours * 60, block)
+    val preview = Planner.build(subjects, exam?.date ?: (today + 60), today, days, start, hours * 60, block, rest, firstId = store.newSlotId())
     val hasPlan = store.slots.value.isNotEmpty()
 
     AlertDialog(
@@ -260,9 +267,13 @@ private fun AutoPlanDialog(onDone: (Int?) -> Unit) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     (1..8).forEach { h -> Chip("${h}h", hours == h, accent) { hours = h } }
                 }
-                Label2(stringResource(R.string.block_len))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(25, 50, 90).forEach { m -> Chip(if (m == 50) "$m min ★" else "$m min", block == m, accent) { block = m } }
+                Label2(stringResource(R.string.focus_len))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FOCUS_CHOICES.forEach { m -> Chip("$m min", block == m, accent) { block = m } }
+                }
+                Label2(stringResource(R.string.break_len))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    BREAK_CHOICES.forEach { m -> Chip("$m min", rest == m, accent) { rest = m } }
                 }
                 Spacer(Modifier.height(16.dp))
                 // Tell the student what the plan will focus on, in plain words.
@@ -276,7 +287,10 @@ private fun AutoPlanDialog(onDone: (Int?) -> Unit) {
         },
         confirmButton = {
             TextButton(enabled = preview.isNotEmpty(), onClick = {
-                store.setSlots(preview)
+                store.setFocusMin(block)
+                store.setBreakMin(rest)
+                // keep any carried (today-only) blocks, replace the weekly plan
+                store.setSlots(store.slots.value.filter { it.onDay != null } + preview)
                 onDone(LocalDate.now().dayOfWeek.value)
             }) { Text(stringResource(R.string.make_plan), color = accent, fontWeight = FontWeight.Bold) }
         },
@@ -322,7 +336,7 @@ private fun SlotDialog(initial: Slot, onDismiss: () -> Unit) {
                 Spacer(Modifier.height(14.dp))
                 TimePicker(state = time)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(25, 50, 60, 90).forEach { m -> Chip(Logic.hm(m), length == m, accent) { length = m } }
+                    (FOCUS_CHOICES + length).distinct().sorted().forEach { m -> Chip(Logic.hm(m), length == m, accent) { length = m } }
                 }
                 if (isNew) {
                     Label2(stringResource(R.string.repeat_on))

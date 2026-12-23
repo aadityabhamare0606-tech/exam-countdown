@@ -189,4 +189,21 @@
     <string name="again_text">Ready for %1$d more minutes of %2$s? Tap to start.</string>
     <string name="goal_done_title">Today\'s goal done 🎉</string>
     <string name="goal_done_text">Great day. Rest now, or do one more block only if you feel fresh.</string>
+    <string name="rhythm">Study rhythm</string>
+    <string name="focus_len">Focus</string>
+    <string name="break_len">Break</string>
+    <string name="rhythm_hint">Every 3rd break is %1$d min, so your mind stays fresh.</string>
+    <string name="then_break">then a %1$d-min break</string>
+    <string name="done_count">%1$d of %2$d done</string>
+    <string name="now_label">Now</string>
+    <string name="missed_label">Missed, tap for options</string>
+    <string name="skipped_label">Skipped</string>
+    <string name="moved_label">Moved</string>
+    <string name="done_label">Done</string>
+    <string name="carried">carried</string>
+    <string name="act_done">✓ I did it</string>
+    <string name="act_later">Later, %1$s</string>
+    <string name="act_tomorrow">Tomorrow</string>
+    <string name="act_skip">Skip</string>
+    <string name="missed_hint">Missed a block? No stress. Tap it to finish, move or skip.</string>
 </resources>

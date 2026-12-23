@@ -188,4 +188,21 @@
     <string name="again_text">%2$s के %1$d मिनट और? शुरू करने के लिए टैप करें।</string>
     <string name="goal_done_title">आज का लक्ष्य पूरा 🎉</string>
     <string name="goal_done_text">बढ़िया दिन। अब आराम करें, या फ्रेश महसूस हो तभी एक ब्लॉक और।</string>
+    <string name="rhythm">पढ़ाई की लय</string>
+    <string name="focus_len">फोकस</string>
+    <string name="break_len">ब्रेक</string>
+    <string name="rhythm_hint">हर तीसरा ब्रेक %1$d मिनट का, ताकि दिमाग ताज़ा रहे।</string>
+    <string name="then_break">फिर %1$d मिनट का ब्रेक</string>
+    <string name="done_count">%2$d में से %1$d पूरे</string>
+    <string name="now_label">अभी</string>
+    <string name="missed_label">छूट गया, विकल्प के लिए टैप करें</string>
+    <string name="skipped_label">छोड़ा</string>
+    <string name="moved_label">आगे बढ़ाया</string>
+    <string name="done_label">पूरा</string>
+    <string name="carried">आगे से</string>
+    <string name="act_done">✓ मैंने कर लिया</string>
+    <string name="act_later">बाद में, %1$s</string>
+    <string name="act_tomorrow">कल</string>
+    <string name="act_skip">छोड़ें</string>
+    <string name="missed_hint">कोई ब्लॉक छूट गया? चिंता नहीं। टैप करके पूरा करें, आगे बढ़ाएं या छोड़ें।</string>
 </resources>

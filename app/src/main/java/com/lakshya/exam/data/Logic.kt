@@ -36,17 +36,19 @@ object Logic {
 
     fun perSubject(sessions: List<Session>): Map<Int, Int> = sessions.groupBy { it.subjectId }.mapValues { (_, v) -> v.sumOf { it.minutes } }
 
-    fun slotsOn(slots: List<Slot>, dow: Int): List<Slot> = slots.filter { it.dow == dow }.sortedBy { it.start }
+    /** Weekly blocks for this weekday, plus one-off blocks for [day] if given. */
+    fun slotsOn(slots: List<Slot>, dow: Int, day: Long? = null): List<Slot> =
+        slots.filter { (it.onDay == null && it.dow == dow) || (day != null && it.onDay == day) }.sortedBy { it.start }
 
     /** The next timetable block that starts after [now], with its start time. */
-    fun nextSlot(slots: List<Slot>, now: LocalDateTime): Pair<Slot, LocalDateTime>? {
+    fun nextSlot(slots: List<Slot>, now: LocalDateTime, skip: (Slot, Long) -> Boolean = { _, _ -> false }): Pair<Slot, LocalDateTime>? {
         if (slots.isEmpty()) return null
         for (add in 0..7) {
             val date = now.toLocalDate().plusDays(add.toLong())
             val dow = date.dayOfWeek.value
-            slotsOn(slots, dow).forEach { s ->
+            slotsOn(slots, dow, date.toEpochDay()).forEach { s ->
                 val at = date.atTime(s.start / 60, s.start % 60)
-                if (at.isAfter(now)) return s to at
+                if (at.isAfter(now) && !skip(s, date.toEpochDay())) return s to at
             }
         }
         return null
@@ -64,10 +66,38 @@ object Logic {
     /** Same line for everyone on the same day; changes every day. */
     fun lineOfDay(day: Long, count: Int): Int = Math.floorMod(day, count.toLong()).toInt()
 
-    /** 10-minute break, but a longer 20-minute one after every 3rd block of the day. */
-    fun breakMinutes(blocksToday: Int): Int = if (blocksToday > 0 && blocksToday % 3 == 0) 20 else 10
+    /** The student's break, but every 3rd one is longer (double, max 30 min) so the mind stays fresh. */
+    fun breakMinutes(blocksToday: Int, base: Int = 15): Int =
+        if (blocksToday > 0 && blocksToday % 3 == 0) (base * 2).coerceAtMost(30).coerceAtLeast(base) else base
 
-    /** Today's next block that isn't already half over. */
-    fun nextToday(slots: List<Slot>, dow: Int, nowMin: Int): Slot? =
-        slotsOn(slots, dow).firstOrNull { it.start + it.minutes / 2 > nowMin }
+    fun longBreak(base: Int) = (base * 2).coerceAtMost(30).coerceAtLeast(base)
+
+    /** Today's next block that isn't already half over and isn't done/skipped/moved. */
+    fun nextToday(slots: List<Slot>, dow: Int, nowMin: Int, day: Long? = null, state: (Slot) -> Int = { Done.NONE }): Slot? =
+        slotsOn(slots, dow, day).firstOrNull { it.start + it.minutes / 2 > nowMin && state(it) == Done.NONE }
+
+    fun view(s: Slot, state: Int, nowMin: Int): BlockView = when (state) {
+        Done.DONE -> BlockView.DONE
+        Done.SKIPPED -> BlockView.SKIPPED
+        Done.MOVED -> BlockView.MOVED
+        else -> when {
+            nowMin >= s.end -> BlockView.MISSED
+            nowMin >= s.start -> BlockView.NOW
+            else -> BlockView.UPCOMING
+        }
+    }
+
+    private const val LATEST = 23 * 60 + 30
+
+    /** Start time for a block carried to later today, or null if it no longer fits. */
+    fun laterToday(today: List<Slot>, nowMin: Int, minutes: Int, breakMin: Int): Int? {
+        val afterNow = ((nowMin + 5 + 4) / 5) * 5
+        val afterLast = today.filter { it.end > nowMin }.maxOfOrNull { it.end + breakMin } ?: 0
+        val start = maxOf(afterNow, afterLast)
+        return start.takeIf { it + minutes <= LATEST }
+    }
+
+    /** Start time for a block carried to tomorrow: after tomorrow's last block, or 18:00. */
+    fun tomorrowStart(tomorrow: List<Slot>, minutes: Int, breakMin: Int): Int =
+        (tomorrow.maxOfOrNull { it.end + breakMin } ?: 18 * 60).coerceAtMost(LATEST - minutes)
 }

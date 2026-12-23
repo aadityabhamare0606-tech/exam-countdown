@@ -64,7 +64,7 @@ object Reminder {
         }
         am.wakeAt(nextAt(1), pi(ctx, ACTION_MIDNIGHT, 2), wake = false)
         val slotPi = pi(ctx, ACTION_SLOT, 5)
-        val next = Logic.nextSlot(App.store.slots.value, LocalDateTime.now())
+        val next = Logic.nextSlot(App.store.slots.value, LocalDateTime.now()) { s, day -> App.store.state(day, s.id) != com.lakshya.exam.data.Done.NONE }
         if (next != null) {
             am.wakeAt(next.second.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), slotPi)
         } else {
@@ -77,7 +77,10 @@ object Reminder {
         val now = LocalDateTime.now()
         val dow = now.dayOfWeek.value
         val minute = now.hour * 60 + now.minute
-        val slot = Logic.slotsOn(App.store.slots.value, dow).firstOrNull { minute in (it.start - 2)..(it.start + 10) } ?: return
+        val day = java.time.LocalDate.now().toEpochDay()
+        val slot = Logic.slotsOn(App.store.slots.value, dow, day)
+            .firstOrNull { minute in (it.start - 2)..(it.start + 10) && App.store.state(day, it.id) == com.lakshya.exam.data.Done.NONE } ?: return
+        if (App.store.timer.value?.let { !it.rest } == true) return // already focusing
         val subject = App.store.subject(slot.subjectId)?.name ?: return
         val open = PendingIntent.getActivity(
             ctx, 40,
@@ -86,6 +89,7 @@ object Reminder {
                 .putExtra(MainActivity.EXTRA_SUBJECT, slot.subjectId)
                 .putExtra(MainActivity.EXTRA_MINUTES, slot.minutes)
                 .putExtra(MainActivity.EXTRA_AUTO, true)
+                .putExtra(MainActivity.EXTRA_SLOT, slot.id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

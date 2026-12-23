@@ -64,7 +64,7 @@ class PlannerTest {
     )
 
     @org.junit.Test fun buildsEveryChosenDay() {
-        val p = com.lakshya.exam.data.Planner.build(subs, examDay = 160, today = 100, days = setOf(1, 2, 3, 4, 5, 6), startMin = 18 * 60, dailyMin = 180, block = 60)
+        val p = com.lakshya.exam.data.Planner.build(subs, examDay = 160, today = 100, days = setOf(1, 2, 3, 4, 5, 6), startMin = 18 * 60, dailyMin = 180, block = 60, breakMin = 10)
         org.junit.Assert.assertEquals(18, p.size)
         org.junit.Assert.assertEquals(setOf(1, 2, 3, 4, 5, 6), p.map { it.dow }.toSet())
         org.junit.Assert.assertEquals(18 * 60 + 70, p[1].start) // 60 min block + 10 min break
@@ -95,12 +95,12 @@ class PlannerTest {
 
 class BreakTest {
     @org.junit.Test fun longBreakEveryThird() {
-        org.junit.Assert.assertEquals(listOf(10, 10, 20, 10, 10, 20), (1..6).map { com.lakshya.exam.data.Logic.breakMinutes(it) })
+        org.junit.Assert.assertEquals(listOf(10, 10, 20, 10, 10, 20), (1..6).map { com.lakshya.exam.data.Logic.breakMinutes(it, 10) })
     }
 
     @org.junit.Test fun plannerLeavesLongerBreakAfterThirdBlock() {
         val subs = listOf(com.lakshya.exam.data.Subject(1, "A", 0), com.lakshya.exam.data.Subject(2, "B", 1))
-        val p = com.lakshya.exam.data.Planner.build(subs, 200, 100, setOf(1), 9 * 60, 200) // 4 x 50 min
+        val p = com.lakshya.exam.data.Planner.build(subs, 200, 100, setOf(1), 9 * 60, 200, 50, 10) // 4 x 50 min
         org.junit.Assert.assertEquals(listOf(540, 600, 660, 730), p.map { it.start })
     }
 
@@ -109,5 +109,31 @@ class BreakTest {
         org.junit.Assert.assertEquals(1, com.lakshya.exam.data.Logic.nextToday(s, 3, 610)?.id)
         org.junit.Assert.assertEquals(2, com.lakshya.exam.data.Logic.nextToday(s, 3, 630)?.id)
         org.junit.Assert.assertNull(com.lakshya.exam.data.Logic.nextToday(s, 3, 700))
+    }
+}
+
+class CarryTest {
+    private val L = com.lakshya.exam.data.Logic
+    @org.junit.Test fun defaultBreakIs15AndLongIs30() {
+        org.junit.Assert.assertEquals(listOf(15, 15, 30), (1..3).map { L.breakMinutes(it) })
+    }
+    @org.junit.Test fun oneOffOnlyOnItsDay() {
+        val s = listOf(com.lakshya.exam.data.Slot(1, 3, 600, 50, 1), com.lakshya.exam.data.Slot(2, 3, 900, 50, 1, onDay = 500))
+        org.junit.Assert.assertEquals(2, L.slotsOn(s, 3, 500).size)
+        org.junit.Assert.assertEquals(1, L.slotsOn(s, 3, 507).size)
+        org.junit.Assert.assertEquals(1, L.slotsOn(s, 3).size)
+    }
+    @org.junit.Test fun laterTodayGoesAfterLastBlock() {
+        val today = listOf(com.lakshya.exam.data.Slot(1, 3, 600, 50, 1), com.lakshya.exam.data.Slot(2, 3, 700, 50, 1))
+        org.junit.Assert.assertEquals(765, L.laterToday(today, 680, 50, 15))   // after 11:40 block ends at 12:30 + 15
+        org.junit.Assert.assertEquals(800, L.laterToday(today, 790, 50, 15))   // nothing later: now + ~5 min
+        org.junit.Assert.assertNull(L.laterToday(today, 23 * 60, 50, 15))      // too late tonight
+    }
+    @org.junit.Test fun viewStates() {
+        val b = com.lakshya.exam.data.Slot(1, 3, 600, 50, 1)
+        org.junit.Assert.assertEquals(com.lakshya.exam.data.BlockView.UPCOMING, L.view(b, 0, 590))
+        org.junit.Assert.assertEquals(com.lakshya.exam.data.BlockView.NOW, L.view(b, 0, 610))
+        org.junit.Assert.assertEquals(com.lakshya.exam.data.BlockView.MISSED, L.view(b, 0, 660))
+        org.junit.Assert.assertEquals(com.lakshya.exam.data.BlockView.DONE, L.view(b, 1, 660))
     }
 }
