@@ -126,7 +126,7 @@ class CarryTest {
     @org.junit.Test fun laterTodayGoesAfterLastBlock() {
         val today = listOf(com.lakshya.exam.data.Slot(1, 3, 600, 50, 1), com.lakshya.exam.data.Slot(2, 3, 700, 50, 1))
         org.junit.Assert.assertEquals(765, L.laterToday(today, 680, 50, 15))   // after 11:40 block ends at 12:30 + 15
-        org.junit.Assert.assertEquals(800, L.laterToday(today, 790, 50, 15))   // nothing later: now + ~5 min
+        org.junit.Assert.assertEquals(795, L.laterToday(today, 790, 50, 15))   // nothing later: now + 5 min
         org.junit.Assert.assertNull(L.laterToday(today, 23 * 60, 50, 15))      // too late tonight
     }
     @org.junit.Test fun viewStates() {
