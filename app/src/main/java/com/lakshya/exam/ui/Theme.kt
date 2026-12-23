@@ -89,8 +89,8 @@ private val JakartaType = androidx.compose.material3.Typography().let { t ->
 @Composable
 fun LakshyaTheme(content: @Composable () -> Unit) {
     val d = LocalDensity.current
-    val scheme = if (C.light) lightColorScheme(primary = C.accents[0], background = C.Ink, surface = C.Ink2, onSurface = C.Text, surfaceContainerHigh = C.Ink2)
-    else darkColorScheme(primary = C.accents[0], background = C.Ink, surface = C.Ink2, onSurface = C.Text, surfaceContainerHigh = C.Ink2)
+    val scheme = if (C.light) lightColorScheme(primary = C.accents[0], background = C.Ink, surface = C.Ink2, onSurface = C.Text, surfaceContainerHigh = C.Ink2, onPrimary = C.OnAccent, primaryContainer = C.accents[0].copy(alpha = 0.18f), onPrimaryContainer = C.Text, secondaryContainer = C.accents[0].copy(alpha = 0.18f), onSecondaryContainer = C.Text, tertiaryContainer = C.accents[0].copy(alpha = 0.18f), onTertiaryContainer = C.Text, surfaceContainerHighest = C.tint(0.08f), surfaceVariant = C.tint(0.08f), onSurfaceVariant = C.Dim)
+    else darkColorScheme(primary = C.accents[0], background = C.Ink, surface = C.Ink2, onSurface = C.Text, surfaceContainerHigh = C.Ink2, onPrimary = C.OnAccent, primaryContainer = C.accents[0].copy(alpha = 0.18f), onPrimaryContainer = C.Text, secondaryContainer = C.accents[0].copy(alpha = 0.18f), onSecondaryContainer = C.Text, tertiaryContainer = C.accents[0].copy(alpha = 0.18f), onTertiaryContainer = C.Text, surfaceContainerHighest = C.tint(0.08f), surfaceVariant = C.tint(0.08f), onSurfaceVariant = C.Dim)
     // Respect bigger text, but cap it so the huge number never breaks the layout.
     CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceIn(0.85f, 1.25f))) {
         MaterialTheme(colorScheme = scheme, typography = JakartaType, content = content)
