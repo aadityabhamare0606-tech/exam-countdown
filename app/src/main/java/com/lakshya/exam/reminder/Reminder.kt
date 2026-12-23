@@ -88,7 +88,8 @@ object Reminder {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        notify(ctx, "$subject · ${Logic.clock(slot.start)}–${Logic.clock(slot.end)}", ctx.getString(R.string.slot_text), withStudied = false, id = 50, tap = open)
+        val kind = ctx.getString(when (slot.kind) { com.lakshya.exam.data.Kind.QUESTIONS -> R.string.kind_questions; com.lakshya.exam.data.Kind.REVISION -> R.string.kind_revision; else -> R.string.kind_theory })
+        notify(ctx, "$subject · $kind · ${Logic.clock(slot.start)}–${Logic.clock(slot.end)}", ctx.getString(R.string.slot_text), withStudied = false, id = 50, tap = open)
     }
 
     fun show(ctx: Context) {

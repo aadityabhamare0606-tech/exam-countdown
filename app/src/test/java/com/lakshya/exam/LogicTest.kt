@@ -55,3 +55,40 @@ class LogicTest {
         assertEquals("07:05", Logic.clock(425))
     }
 }
+
+class PlannerTest {
+    private val subs = listOf(
+        com.lakshya.exam.data.Subject(1, "Maths", 0, 120),
+        com.lakshya.exam.data.Subject(2, "Science", 1, 125),
+        com.lakshya.exam.data.Subject(3, "English", 2, null),
+    )
+
+    @org.junit.Test fun buildsEveryChosenDay() {
+        val p = com.lakshya.exam.data.Planner.build(subs, examDay = 160, today = 100, days = setOf(1, 2, 3, 4, 5, 6), startMin = 18 * 60, dailyMin = 180)
+        org.junit.Assert.assertEquals(18, p.size)
+        org.junit.Assert.assertEquals(setOf(1, 2, 3, 4, 5, 6), p.map { it.dow }.toSet())
+        org.junit.Assert.assertEquals(18 * 60 + 70, p[1].start) // 60 min block + 10 min break
+    }
+
+    @org.junit.Test fun noSubjectTwiceInARow() {
+        val p = com.lakshya.exam.data.Planner.build(subs, 160, 100, setOf(1), 9 * 60, 300)
+        p.zipWithNext().forEach { (a, b) -> org.junit.Assert.assertNotEquals(a.subjectId, b.subjectId) }
+    }
+
+    @org.junit.Test fun closeToExamMeansMoreRevision() {
+        val far = com.lakshya.exam.data.Planner.build(subs, 300, 100, (1..7).toSet(), 9 * 60, 240)
+        val near = com.lakshya.exam.data.Planner.build(subs, 120, 100, (1..7).toSet(), 9 * 60, 240)
+        val rev = { l: List<com.lakshya.exam.data.Slot> -> l.count { it.kind == com.lakshya.exam.data.Kind.REVISION } }
+        org.junit.Assert.assertTrue(rev(near) > rev(far))
+    }
+
+    @org.junit.Test fun neverPastLateNight() {
+        val p = com.lakshya.exam.data.Planner.build(subs, 160, 100, setOf(1), 21 * 60, 300)
+        org.junit.Assert.assertTrue(p.all { it.end <= 23 * 60 + 30 })
+    }
+
+    @org.junit.Test fun leftoverBecomesShortBlock() {
+        org.junit.Assert.assertEquals(listOf(60, 60, 30), com.lakshya.exam.data.Planner.blockLengths(150, 60))
+        org.junit.Assert.assertEquals(listOf(45), com.lakshya.exam.data.Planner.blockLengths(45, 60))
+    }
+}

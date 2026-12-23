@@ -101,7 +101,13 @@ private fun Root(link: MutableStateFlow<Intent?>, onAskNotifications: () -> Unit
     Box(
         Modifier.fillMaxSize().background(C.bg).drawBehind {
             // a soft coloured glow in the top corner so screens never feel flat
-            drawCircle(Brush.radialGradient(listOf(C.look.glow.copy(alpha = if (C.light) 0.35f else 0.28f), Color.Transparent), center = Offset(size.width * 0.95f, size.height * 0.02f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.95f, size.height * 0.02f))
+            val a = if (C.light) 0.55f else 0.22f
+            val r1 = size.width * 1.1f
+            val c1 = Offset(size.width * 1.0f, size.height * 0.0f)
+            drawCircle(Brush.radialGradient(listOf(C.look.glow.copy(alpha = a), Color.Transparent), center = c1, radius = r1), radius = r1, center = c1)
+            val r2 = size.width * 1.2f
+            val c2 = Offset(0f, size.height * 0.95f)
+            drawCircle(Brush.radialGradient(listOf(C.look.glow2.copy(alpha = a), Color.Transparent), center = c2, radius = r2), radius = r2, center = c2)
         },
     ) {
         if (!onboarded) {

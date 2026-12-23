@@ -77,6 +77,10 @@ class WalkthroughTest {
         device.wakeUp()
         launch()
 
+        // 0. Intro
+        snap("intro")
+        tap(By.text("Get started"), "get started")
+
         // 1. Name
         snap("onboard_name")
         Thread.sleep(3000) // let the accessibility tree catch up after first launch
@@ -122,10 +126,13 @@ class WalkthroughTest {
         // Plan: add a study block
         tab("Plan")
         snap("plan_empty")
-        tap(By.textContains("Add study block"), "add block")
-        snap("plan_dialog")
-        tap(By.text("Save"), "save block")
-        snap("plan_with_block")
+        tap(By.text("Make my plan for me"), "auto plan")
+        snap("plan_auto_dialog")
+        tap(By.text("Make plan"), "make plan")
+        snap("plan_made")
+        device.findObjects(By.textContains(":")).firstOrNull { it.text.matches(Regex("\\d\\d:\\d\\d")) }?.click()
+        snap("plan_edit_block")
+        device.pressBack()
         scrollDown()
         snap("plan_subjects")
         tap(By.textContains("Maths"), "subject chip")
@@ -142,7 +149,7 @@ class WalkthroughTest {
 
         // Other looks
         scrollDown()
-        tap(By.text("Sunset"), "sunset theme")
+        tap(By.text("Dark"), "dark theme")
         snap("me_sunset")
         tab("Home")
         snap("home_sunset")

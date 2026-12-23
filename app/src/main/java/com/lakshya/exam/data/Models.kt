@@ -18,10 +18,18 @@ data class Session(val day: Long, val subjectId: Int, val minutes: Int) {
 }
 
 /** A weekly timetable block. [dow] 1 = Monday ... 7 = Sunday; times are minutes after midnight. */
-data class Slot(val id: Int, val dow: Int, val start: Int, val minutes: Int, val subjectId: Int) {
-    val end: Int get() = start + minutes
-    fun json(): JSONObject = JSONObject().put("id", id).put("w", dow).put("st", start).put("m", minutes).put("s", subjectId)
-    companion object { fun of(o: JSONObject) = Slot(o.getInt("id"), o.getInt("w"), o.getInt("st"), o.getInt("m"), o.getInt("s")) }
+data class Slot(val id: Int, val dow: Int, val start: Int, val minutes: Int, val subjectId: Int, val kind: Int = Kind.THEORY) {
+    val end get() = start + minutes
+    fun json(): JSONObject = JSONObject().put("id", id).put("w", dow).put("st", start).put("m", minutes).put("s", subjectId).put("k", kind)
+    companion object { fun of(o: JSONObject) = Slot(o.getInt("id"), o.getInt("w"), o.getInt("st"), o.getInt("m"), o.getInt("s"), o.optInt("k", Kind.THEORY)) }
+}
+
+/** What a study block is for. */
+object Kind {
+    const val THEORY = 0     // learn something new
+    const val QUESTIONS = 1  // practise problems / past papers
+    const val REVISION = 2   // go over it again
+    val ALL = listOf(THEORY, QUESTIONS, REVISION)
 }
 
 /** The running focus timer. [endAt] when running; [remainingMs] when paused. */

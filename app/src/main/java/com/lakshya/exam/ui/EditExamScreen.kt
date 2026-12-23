@@ -121,7 +121,7 @@ fun EditExamScreen(initial: Exam?, first: Boolean, onDone: () -> Unit, onBack: (
                     value = name,
                     onValueChange = { if (it.length <= 24) name = it },
                     singleLine = true,
-                    textStyle = TextStyle(color = C.Text, fontSize = 17.sp),
+                    textStyle = TextStyle(color = C.Text, fontSize = 17.sp, fontFamily = Jakarta),
                     cursorBrush = SolidColor(accent),
                     modifier = Modifier.fillMaxWidth(),
                 )

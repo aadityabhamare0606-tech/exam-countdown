@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.lakshya.exam.R
 
-/** One look for the whole app. Light themes use dark text; dark themes use light text. */
+/** Light or dark. Two soft colour washes keep the background from feeling flat. */
 data class Look(
     val name: Int,
     val light: Boolean,
@@ -23,15 +23,14 @@ data class Look(
     val glow: Color,
     val surface: Color,
     val text: Color,
+    val glow2: Color,
 )
 
 val LOOKS = listOf(
-    Look(R.string.th_day, true, Color(0xFFFFF8F0), Color(0xFFFFE8D6), Color(0xFFFFB37A), Color(0xFFFFFCF8), Color(0xFF221C2E)),
-    Look(R.string.th_lavender, true, Color(0xFFF7F3FF), Color(0xFFE7DEFF), Color(0xFFB79CFF), Color(0xFFFDFBFF), Color(0xFF231942)),
-    Look(R.string.th_ocean, false, Color(0xFF0A2342), Color(0xFF123A63), Color(0xFF2EC4B6), Color(0xFF14365A), Color(0xFFF1F7FF)),
-    Look(R.string.th_sunset, false, Color(0xFF2A1748), Color(0xFF5C2457), Color(0xFFFF8A3D), Color(0xFF3A1E52), Color(0xFFFFF4EE)),
-    Look(R.string.th_forest, false, Color(0xFF0E2620), Color(0xFF1A4030), Color(0xFFB4E33D), Color(0xFF173A2E), Color(0xFFF0FFF6)),
-    Look(R.string.th_night, false, Color(0xFF0B0D1A), Color(0xFF17192E), Color(0xFF9B7BFF), Color(0xFF15172A), Color(0xFFF4F2FF)),
+    // Warm paper with a peach wash top-right and a soft sky wash bottom-left.
+    Look(R.string.th_light, true, Color(0xFFFBF8F3), Color(0xFFF4EFE7), Color(0xFFFFC9A3), Color(0xFFFFFDFA), Color(0xFF1C1A22), Color(0xFFC7DDF2)),
+    // Deep ink (not purple), with a low amber wash and a low teal wash.
+    Look(R.string.th_dark, false, Color(0xFF0F1217), Color(0xFF161B23), Color(0xFFB4561E), Color(0xFF1A2029), Color(0xFFF3F1EC), Color(0xFF1F5F66)),
 )
 
 object C {
@@ -64,6 +63,29 @@ object C {
     val OnAccent get() = if (light) Color.White else Color(0xFF120A02)
 }
 
+/** Plus Jakarta Sans (open licence). Hindi falls back to the phone's Devanagari font. */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val Jakarta = androidx.compose.ui.text.font.FontFamily(
+    listOf(200, 300, 400, 500, 600, 700, 800).map { w ->
+        androidx.compose.ui.text.font.Font(
+            R.font.plus_jakarta,
+            androidx.compose.ui.text.font.FontWeight(w),
+            variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(w)),
+        )
+    },
+)
+
+private val JakartaType = androidx.compose.material3.Typography().let { t ->
+    fun androidx.compose.ui.text.TextStyle.j() = copy(fontFamily = Jakarta)
+    androidx.compose.material3.Typography(
+        displayLarge = t.displayLarge.j(), displayMedium = t.displayMedium.j(), displaySmall = t.displaySmall.j(),
+        headlineLarge = t.headlineLarge.j(), headlineMedium = t.headlineMedium.j(), headlineSmall = t.headlineSmall.j(),
+        titleLarge = t.titleLarge.j(), titleMedium = t.titleMedium.j(), titleSmall = t.titleSmall.j(),
+        bodyLarge = t.bodyLarge.j(), bodyMedium = t.bodyMedium.j(), bodySmall = t.bodySmall.j(),
+        labelLarge = t.labelLarge.j(), labelMedium = t.labelMedium.j(), labelSmall = t.labelSmall.j(),
+    )
+}
+
 @Composable
 fun LakshyaTheme(content: @Composable () -> Unit) {
     val d = LocalDensity.current
@@ -71,6 +93,6 @@ fun LakshyaTheme(content: @Composable () -> Unit) {
     else darkColorScheme(primary = C.accents[0], background = C.Ink, surface = C.Ink2, onSurface = C.Text, surfaceContainerHigh = C.Ink2)
     // Respect bigger text, but cap it so the huge number never breaks the layout.
     CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceIn(0.85f, 1.25f))) {
-        MaterialTheme(colorScheme = scheme, content = content)
+        MaterialTheme(colorScheme = scheme, typography = JakartaType, content = content)
     }
 }

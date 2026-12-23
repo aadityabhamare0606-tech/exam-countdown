@@ -172,6 +172,8 @@ fun HomeScreen(onAddExam: () -> Unit, onFocus: (FocusRequest?) -> Unit, onPlan: 
                             fontSize = 16.sp,
                             modifier = Modifier.weight(1f).padding(start = 12.dp),
                         )
+                        KindTag(s.kind)
+                        Spacer(Modifier.width(8.dp))
                         Text(Logic.hm(s.minutes), color = C.Faint, fontSize = 13.sp)
                         if (!past) Text("  ▶", color = C.accent(subj?.color ?: 0), fontSize = 14.sp)
                     }

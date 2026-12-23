@@ -50,9 +50,48 @@ import com.lakshya.exam.data.Logic
 fun OnboardingFlow(onDone: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
     when (step) {
-        0 -> NameStep { step = 1 }
-        1 -> EditExamScreen(null, first = true, onDone = { step = 2 }, onBack = { step = 0 }, stepLabel = "2 / 3")
+        0 -> IntroStep { step = 1 }
+        1 -> NameStep { step = 2 }
+        2 -> EditExamScreen(null, first = true, onDone = { step = 3 }, onBack = { step = 1 }, stepLabel = "2 / 3")
         else -> GoalStep(onDone)
+    }
+}
+
+/** First screen: why this is the only app a student needs. */
+@Composable
+private fun IntroStep(onNext: () -> Unit) {
+    val accent = C.accents[0]
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+            Spacer(Modifier.height(56.dp))
+            Text("🎯", fontSize = 52.sp)
+            Spacer(Modifier.height(18.dp))
+            Text(stringResource(R.string.intro_title), color = C.Text, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 40.sp)
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.intro_sub), color = C.Dim, fontSize = 17.sp, lineHeight = 24.sp)
+            Spacer(Modifier.height(32.dp))
+            listOf(
+                Triple(Icon.HOME, R.string.intro_1, R.string.intro_1s),
+                Triple(Icon.PLAN, R.string.intro_2, R.string.intro_2s),
+                Triple(Icon.TIMER, R.string.intro_3, R.string.intro_3s),
+                Triple(Icon.ME, R.string.intro_4, R.string.intro_4s),
+            ).forEach { (icon, t, sub) ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(46.dp).background(accent.copy(alpha = 0.12f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+                        androidx.compose.foundation.Canvas(Modifier.size(22.dp)) { drawTab(icon, accent, 2.dp.toPx()) }
+                    }
+                    Column(Modifier.padding(start = 16.dp)) {
+                        Text(stringResource(t), color = C.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(sub), color = C.Dim, fontSize = 14.sp, lineHeight = 19.sp)
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        BigButton(stringResource(R.string.get_started), accent, Modifier.fillMaxWidth(), onClick = onNext)
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.intro_free), color = C.Faint, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -89,7 +128,7 @@ private fun NameStep(onNext: () -> Unit) {
                 value = name,
                 onValueChange = { if (it.length <= 20) name = it },
                 singleLine = true,
-                textStyle = TextStyle(color = C.Text, fontSize = 18.sp),
+                textStyle = TextStyle(color = C.Text, fontSize = 18.sp, fontFamily = Jakarta),
                 cursorBrush = SolidColor(C.accents[0]),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { if (name.isNotBlank()) { App.store.setName(name.trim()); onNext() } }),

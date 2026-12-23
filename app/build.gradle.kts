@@ -15,8 +15,8 @@ android {
         applicationId = "com.lakshya.exam"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.2"
+        versionCode = 6
+        versionName = "3.0"
     }
 
     // Test-only key so every build installs over the last one. NOT the Play Store key.

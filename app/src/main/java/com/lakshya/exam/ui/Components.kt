@@ -182,31 +182,31 @@ fun Card(label: String? = null, modifier: Modifier = Modifier, content: @Composa
 }
 
 
-/** Round colour swatches, one per look. Tap = the whole app changes at once. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** Two tiles that preview Light and Dark. */
 @Composable
 fun ThemePicker(selected: Int, onPick: (Int) -> Unit) {
-    androidx.compose.foundation.layout.FlowRow(
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp),
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-    ) {
+    androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
         LOOKS.forEachIndexed { i, look ->
+            val sel = i == selected
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
             androidx.compose.foundation.layout.Column(
-                androidx.compose.ui.Modifier.press { onPick(i) },
-                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                androidx.compose.ui.Modifier
+                    .weight(1f)
+                    .border(if (sel) 2.5.dp else 1.dp, if (sel) C.accents[0] else C.tint(0.14f), shape)
+                    .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(look.glow.copy(alpha = 0.6f), look.top, look.glow2.copy(alpha = 0.6f))), shape)
+                    .press { onPick(i) }
+                    .padding(14.dp),
             ) {
+                // mini card preview
                 androidx.compose.foundation.layout.Box(
-                    androidx.compose.ui.Modifier
-                        .size(48.dp)
-                        .border(if (i == selected) 3.dp else 1.dp, if (i == selected) C.accents[0] else C.tint(0.15f), androidx.compose.foundation.shape.CircleShape)
-                        .padding(if (i == selected) 5.dp else 2.dp)
-                        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(look.top, look.bottom, look.glow)), androidx.compose.foundation.shape.CircleShape),
-                    contentAlignment = androidx.compose.ui.Alignment.Center,
-                ) {
-                    if (i == selected) Text("✓", color = look.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    androidx.compose.ui.Modifier.fillMaxWidth().height(34.dp)
+                        .background(look.surface.copy(alpha = if (look.light) 0.9f else 0.85f), androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
+                )
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(10.dp))
+                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(androidx.compose.ui.res.stringResource(look.name), color = look.text, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = androidx.compose.ui.Modifier.weight(1f))
+                    if (sel) Text("✓", color = C.accents[0], fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
-                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(4.dp))
-                Text(androidx.compose.ui.res.stringResource(look.name), color = if (i == selected) C.Text else C.Dim, fontSize = 12.sp)
             }
         }
     }
