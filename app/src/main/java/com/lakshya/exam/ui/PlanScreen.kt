@@ -87,14 +87,14 @@ fun PlanScreen() {
                 Column(
                     Modifier
                         .size(width = 42.dp, height = 58.dp)
-                        .background(if (sel) accent else Color.White.copy(alpha = 0.06f), RoundedCornerShape(16.dp))
+                        .background(if (sel) accent else C.tint(0.06f), RoundedCornerShape(16.dp))
                         .press { day = d },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text(letters[d - 1], color = if (sel) Color(0xFF120A02) else if (d == todayDow) C.Text else C.Dim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(letters[d - 1], color = if (sel) C.OnAccent else if (d == todayDow) C.Text else C.Dim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(4.dp))
-                    Box(Modifier.size(6.dp).background(if (count > 0) (if (sel) Color(0xFF120A02) else accent) else Color.Transparent, CircleShape))
+                    Box(Modifier.size(6.dp).background(if (count > 0) (if (sel) C.OnAccent else accent) else Color.Transparent, CircleShape))
                 }
             }
         }
@@ -174,10 +174,10 @@ private fun AddSlotDialog(defaultDay: Int, onDismiss: () -> Unit) {
                     (1..7).forEach { d ->
                         val on = d in days
                         Box(
-                            Modifier.size(32.dp).background(if (on) accent else Color.White.copy(alpha = 0.08f), CircleShape)
+                            Modifier.size(32.dp).background(if (on) accent else C.tint(0.08f), CircleShape)
                                 .press { days = if (on && days.size > 1) days - d else days + d },
                             contentAlignment = Alignment.Center,
-                        ) { Text(letters[d - 1], color = if (on) Color(0xFF120A02) else C.Dim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                        ) { Text(letters[d - 1], color = if (on) C.OnAccent else C.Dim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
                     }
                 }
             }

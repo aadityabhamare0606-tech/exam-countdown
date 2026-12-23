@@ -14,6 +14,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         store = Store(this)
+        com.lakshya.exam.ui.C.theme = store.theme.value
         Reminder.createChannel(this)
         com.lakshya.exam.timer.FocusTimer.createChannels(this)
         // Any change: refresh the widget and the daily reminder.

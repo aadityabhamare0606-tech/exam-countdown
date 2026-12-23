@@ -108,7 +108,7 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
                 val w = 14.dp.toPx()
                 val tl = Offset(w / 2, w / 2)
                 val sz = Size(size.width - w, size.height - w)
-                drawArc(Color.White.copy(alpha = 0.08f), 0f, 360f, false, tl, sz, style = Stroke(w))
+                drawArc(C.tint(0.08f), 0f, 360f, false, tl, sz, style = Stroke(w))
                 if (t != null) drawArc(accent, -90f, 360f * progress.coerceIn(0.002f, 1f), false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {

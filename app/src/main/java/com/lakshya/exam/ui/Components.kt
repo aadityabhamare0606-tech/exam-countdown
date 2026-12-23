@@ -51,7 +51,8 @@ fun Modifier.press(haptic: Boolean = true, onClick: () -> Unit): Modifier = comp
 }
 
 fun Modifier.glass(shape: Shape = RoundedCornerShape(24.dp)) =
-    background(Color.White.copy(alpha = 0.06f), shape).border(1.dp, Color.White.copy(alpha = 0.1f), shape)
+    if (C.light) background(Color.White.copy(alpha = 0.78f), shape).border(1.dp, C.tint(0.08f), shape)
+    else background(C.tint(0.07f), shape).border(1.dp, C.tint(0.1f), shape)
 
 @Composable
 fun BigButton(text: String, accent: Color, modifier: Modifier = Modifier, filled: Boolean = true, enabled: Boolean = true, onClick: () -> Unit) {
@@ -64,7 +65,7 @@ fun BigButton(text: String, accent: Color, modifier: Modifier = Modifier, filled
             .then(if (enabled) Modifier.press(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = if (filled) Color(0xFF120A02) else C.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text(text, color = if (filled) C.OnAccent else C.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -74,13 +75,13 @@ fun Chip(text: String, selected: Boolean, accent: Color, modifier: Modifier = Mo
     Box(
         modifier
             .height(44.dp)
-            .background(if (selected) accent else Color.White.copy(alpha = 0.06f), shape)
-            .border(1.dp, if (selected) accent else Color.White.copy(alpha = 0.1f), shape)
+            .background(if (selected) accent else C.tint(0.06f), shape)
+            .border(1.dp, if (selected) accent else C.tint(0.1f), shape)
             .press(onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = if (selected) Color(0xFF120A02) else C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(text, color = if (selected) C.OnAccent else C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -156,7 +157,7 @@ fun BottomBar(tab: Int, labels: List<String>, onTab: (Int) -> Unit) {
                 Box(
                     androidx.compose.ui.Modifier
                         .size(width = 56.dp, height = 30.dp)
-                        .background(if (selected) Color.White.copy(alpha = 0.12f) else Color.Transparent, RoundedCornerShape(15.dp)),
+                        .background(if (selected) C.tint(0.12f) else Color.Transparent, RoundedCornerShape(15.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Canvas(androidx.compose.ui.Modifier.size(22.dp)) { drawTab(ic, if (selected) C.Text else C.Faint, 2.dp.toPx()) }
@@ -177,5 +178,36 @@ fun Card(label: String? = null, modifier: Modifier = Modifier, content: @Composa
             androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
         }
         content()
+    }
+}
+
+
+/** Round colour swatches, one per look. Tap = the whole app changes at once. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun ThemePicker(selected: Int, onPick: (Int) -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(14.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+    ) {
+        LOOKS.forEachIndexed { i, look ->
+            androidx.compose.foundation.layout.Column(
+                androidx.compose.ui.Modifier.press { onPick(i) },
+                horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            ) {
+                androidx.compose.foundation.layout.Box(
+                    androidx.compose.ui.Modifier
+                        .size(48.dp)
+                        .border(if (i == selected) 3.dp else 1.dp, if (i == selected) C.accents[0] else C.tint(0.15f), androidx.compose.foundation.shape.CircleShape)
+                        .padding(if (i == selected) 5.dp else 2.dp)
+                        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(look.top, look.bottom, look.glow)), androidx.compose.foundation.shape.CircleShape),
+                    contentAlignment = androidx.compose.ui.Alignment.Center,
+                ) {
+                    if (i == selected) Text("✓", color = look.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                }
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(4.dp))
+                Text(androidx.compose.ui.res.stringResource(look.name), color = if (i == selected) C.Text else C.Dim, fontSize = 12.sp)
+            }
+        }
     }
 }

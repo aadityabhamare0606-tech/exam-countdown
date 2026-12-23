@@ -78,7 +78,8 @@ class WalkthroughTest {
         // 3. Goal + reminder, then the one permission prompt
         snap("onboard_goal")
         must(By.text("4h"), "goal chip").click()
-        must(By.text("Let's go"), "lets go").click()
+        val go = device.findObject(By.text("Let's go")) ?: run { scrollDown(); must(By.text("Let's go"), "lets go") }
+        go.click()
         device.wait(Until.findObject(By.text("Allow")), 5_000)?.let { snap("permission"); it.click() }
 
         // Home
@@ -120,6 +121,21 @@ class WalkthroughTest {
         snap("me_bottom")
         scrollDown()
         snap("me_settings")
+
+        // Other looks
+        scrollDown()
+        must(By.text("Sunset"), "sunset theme").click()
+        snap("me_sunset")
+        tab("Home")
+        snap("home_sunset")
+        tab("Me")
+        scrollDown(); scrollDown()
+        must(By.text("Ocean"), "ocean theme").click()
+        tab("Plan")
+        snap("plan_ocean")
+        tab("Me")
+        scrollDown(); scrollDown()
+        must(By.text("Day"), "day theme").click()
 
         // Home again (plan block should show) + big font check
         tab("Home")

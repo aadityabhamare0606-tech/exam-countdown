@@ -123,4 +123,12 @@
     <string name="turn_on">Turn on</string>
     <string name="today_sessions">Today\'s sessions</string>
     <string name="start_timer">Start</string>
+    <string name="theme">Theme</string>
+    <string name="ask_theme">Pick your look</string>
+    <string name="th_day">Day</string>
+    <string name="th_lavender">Lavender</string>
+    <string name="th_ocean">Ocean</string>
+    <string name="th_sunset">Sunset</string>
+    <string name="th_forest">Forest</string>
+    <string name="th_night">Night</string>
 </resources>

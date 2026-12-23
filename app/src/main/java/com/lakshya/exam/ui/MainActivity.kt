@@ -26,6 +26,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.lakshya.exam.App
 import com.lakshya.exam.R
@@ -51,7 +55,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         link.value = intent
-        setContent { LakshyaTheme { val d by day.collectAsState(); androidx.compose.runtime.key(d) { Root(link, onAskNotifications = ::askForNotifications) } } }
+        setContent { LakshyaTheme { val d by day.collectAsState(); val light = C.light; androidx.compose.runtime.LaunchedEffect(light) { enableEdgeToEdge(if (light) androidx.activity.SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) else androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)) }; androidx.compose.runtime.key(d) { Root(link, onAskNotifications = ::askForNotifications) } } }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -94,7 +98,12 @@ private fun Root(link: MutableStateFlow<Intent?>, onAskNotifications: () -> Unit
 
     BackHandler(enabled = editing != null || tab != 0) { if (editing != null) editing = null else tab = 0 }
 
-    Box(Modifier.fillMaxSize().background(C.Ink)) {
+    Box(
+        Modifier.fillMaxSize().background(C.bg).drawBehind {
+            // a soft coloured glow in the top corner so screens never feel flat
+            drawCircle(Brush.radialGradient(listOf(C.look.glow.copy(alpha = if (C.light) 0.35f else 0.28f), Color.Transparent), center = Offset(size.width * 0.95f, size.height * 0.02f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.95f, size.height * 0.02f))
+        },
+    ) {
         if (!onboarded) {
             OnboardingFlow(onDone = { onAskNotifications(); store.finishOnboarding() })
             return@Box

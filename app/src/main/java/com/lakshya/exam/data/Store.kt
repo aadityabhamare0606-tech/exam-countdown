@@ -18,6 +18,10 @@ class Store(context: Context) {
     private val _onboarded = MutableStateFlow(prefs.getBoolean("onboarded", prefs.contains("exams")))
     val onboarded: StateFlow<Boolean> = _onboarded
 
+    private val _theme = MutableStateFlow(prefs.getInt("theme", 0))
+    val theme: StateFlow<Int> = _theme
+    fun setTheme(v: Int) { _theme.value = v; prefs.edit().putInt("theme", v).apply() }
+
     fun setName(v: String) { _name.value = v; prefs.edit().putString("name", v).apply() }
     fun setGoal(v: Int) { _goal.value = v; prefs.edit().putInt("goal", v).apply() }
     fun finishOnboarding() { _onboarded.value = true; prefs.edit().putBoolean("onboarded", true).apply(); onChange() }

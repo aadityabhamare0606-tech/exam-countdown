@@ -122,4 +122,12 @@
     <string name="turn_on">चालू करें</string>
     <string name="today_sessions">आज के सेशन</string>
     <string name="start_timer">शुरू करें</string>
+    <string name="theme">थीम</string>
+    <string name="ask_theme">अपना रंग चुनें</string>
+    <string name="th_day">दिन</string>
+    <string name="th_lavender">लैवेंडर</string>
+    <string name="th_ocean">समुद्र</string>
+    <string name="th_sunset">सूर्यास्त</string>
+    <string name="th_forest">जंगल</string>
+    <string name="th_night">रात</string>
 </resources>

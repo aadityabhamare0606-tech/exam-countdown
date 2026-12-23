@@ -82,7 +82,6 @@ fun HomeScreen(onAddExam: () -> Unit, onFocus: (FocusRequest?) -> Unit, onPlan: 
     Column(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(0f to C.Ink, 0.6f to C.Ink2, 1f to accent.copy(alpha = 0.18f)))
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp),
@@ -135,7 +134,7 @@ fun HomeScreen(onAddExam: () -> Unit, onFocus: (FocusRequest?) -> Unit, onPlan: 
                         Text("🔥 $streak", color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.width(10.dp))
                         Logic.week(studied, today).forEachIndexed { i, on ->
-                            Box(Modifier.padding(start = 5.dp).size(if (i == 6) 11.dp else 8.dp).background(if (on) accent else Color.White.copy(alpha = 0.12f), CircleShape))
+                            Box(Modifier.padding(start = 5.dp).size(if (i == 6) 11.dp else 8.dp).background(if (on) accent else C.tint(0.12f), CircleShape))
                         }
                     }
                 }
@@ -256,7 +255,7 @@ fun GoalRing(minutes: Int, goal: Int, accent: Color, size: Int = 64) {
             val w = 7.dp.toPx()
             val tl = Offset(w / 2, w / 2)
             val sz = Size(this.size.width - w, this.size.height - w)
-            drawArc(Color.White.copy(alpha = 0.1f), 0f, 360f, false, tl, sz, style = Stroke(w))
+            drawArc(C.tint(0.1f), 0f, 360f, false, tl, sz, style = Stroke(w))
             if (p > 0f) drawArc(accent, -90f, 360f * p, false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
         }
         Text(if (p >= 1f) "✓" else "${(p * 100).toInt()}%", color = C.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
@@ -285,8 +284,8 @@ private fun Checklist(examId: Int, accent: Color) {
         items.forEachIndexed { i, res ->
             val on = i in done
             Row(Modifier.fillMaxWidth().press { App.store.toggleCheck(examId, i) }.padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(22.dp).background(if (on) accent else Color.White.copy(alpha = 0.1f), CircleShape), contentAlignment = Alignment.Center) {
-                    if (on) Text("✓", color = Color(0xFF120A02), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Box(Modifier.size(22.dp).background(if (on) accent else C.tint(0.1f), CircleShape), contentAlignment = Alignment.Center) {
+                    if (on) Text("✓", color = C.OnAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(stringResource(res), color = if (on) C.Faint else C.Text, fontSize = 16.sp, modifier = Modifier.padding(start = 12.dp))
             }

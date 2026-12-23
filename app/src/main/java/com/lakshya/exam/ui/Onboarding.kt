@@ -19,6 +19,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.ui.text.input.ImeAction
@@ -58,7 +60,7 @@ fun OnboardingFlow(onDone: () -> Unit) {
 private fun StepDots(current: Int) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         repeat(3) { i ->
-            Box(Modifier.size(if (i == current) 22.dp else 8.dp, 8.dp).background(if (i <= current) C.accents[0] else Color.White.copy(alpha = 0.15f), CircleShape))
+            Box(Modifier.size(if (i == current) 22.dp else 8.dp, 8.dp).background(if (i <= current) C.accents[0] else C.tint(0.15f), CircleShape))
         }
     }
 }
@@ -108,7 +110,7 @@ private fun GoalStep(onDone: () -> Unit) {
     var goal by remember { mutableIntStateOf(store.goal.value) }
     var reminder by remember { mutableIntStateOf(store.reminder.value) }
     val accent = C.accent(store.current()?.color ?: 0)
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
         Spacer(Modifier.height(48.dp))
         StepDots(2)
         Spacer(Modifier.height(40.dp))
@@ -124,7 +126,11 @@ private fun GoalStep(onDone: () -> Unit) {
             listOf(7 * 60, 18 * 60, 20 * 60, 22 * 60).forEach { m -> Chip(Logic.clock(m), reminder == m, accent) { reminder = m } }
             Chip(stringResource(R.string.off), reminder < 0, accent) { reminder = -1 }
         }
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(36.dp))
+        Text(stringResource(R.string.ask_theme), color = C.Text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(16.dp))
+        ThemePicker(C.theme) { C.theme = it; store.setTheme(it) }
+        Spacer(Modifier.height(32.dp))
         BigButton(stringResource(R.string.lets_go), accent, Modifier.fillMaxWidth()) {
             store.setGoal(goal)
             store.setReminder(reminder)

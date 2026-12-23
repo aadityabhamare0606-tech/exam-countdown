@@ -122,7 +122,7 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
                     val m = per[s.id] ?: 0
                     Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(s.name, color = C.Text, fontSize = 15.sp, modifier = Modifier.width(110.dp))
-                        Box(Modifier.weight(1f).height(8.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(4.dp))) {
+                        Box(Modifier.weight(1f).height(8.dp).background(C.tint(0.08f), RoundedCornerShape(4.dp))) {
                             Box(Modifier.fillMaxWidth(m.toFloat() / top).height(8.dp).background(C.accent(s.color), RoundedCornerShape(4.dp)))
                         }
                         Text(Logic.hm(m), color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
@@ -177,6 +177,9 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
 
         // Settings
         Spacer(Modifier.height(26.dp))
+        Label(stringResource(R.string.theme))
+        ThemePicker(C.theme) { C.theme = it; store.setTheme(it) }
+        Spacer(Modifier.height(20.dp))
         Label(stringResource(R.string.daily_goal))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(60, 120, 180, 240, 360, 480).forEach { m -> Chip(Logic.hm(m), goal == m, accent) { store.setGoal(m) } }
