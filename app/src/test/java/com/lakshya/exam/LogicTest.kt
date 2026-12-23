@@ -64,7 +64,7 @@ class PlannerTest {
     )
 
     @org.junit.Test fun buildsEveryChosenDay() {
-        val p = com.lakshya.exam.data.Planner.build(subs, examDay = 160, today = 100, days = setOf(1, 2, 3, 4, 5, 6), startMin = 18 * 60, dailyMin = 180)
+        val p = com.lakshya.exam.data.Planner.build(subs, examDay = 160, today = 100, days = setOf(1, 2, 3, 4, 5, 6), startMin = 18 * 60, dailyMin = 180, block = 60)
         org.junit.Assert.assertEquals(18, p.size)
         org.junit.Assert.assertEquals(setOf(1, 2, 3, 4, 5, 6), p.map { it.dow }.toSet())
         org.junit.Assert.assertEquals(18 * 60 + 70, p[1].start) // 60 min block + 10 min break
@@ -90,5 +90,24 @@ class PlannerTest {
     @org.junit.Test fun leftoverBecomesShortBlock() {
         org.junit.Assert.assertEquals(listOf(60, 60, 30), com.lakshya.exam.data.Planner.blockLengths(150, 60))
         org.junit.Assert.assertEquals(listOf(45), com.lakshya.exam.data.Planner.blockLengths(45, 60))
+    }
+}
+
+class BreakTest {
+    @org.junit.Test fun longBreakEveryThird() {
+        org.junit.Assert.assertEquals(listOf(10, 10, 20, 10, 10, 20), (1..6).map { com.lakshya.exam.data.Logic.breakMinutes(it) })
+    }
+
+    @org.junit.Test fun plannerLeavesLongerBreakAfterThirdBlock() {
+        val subs = listOf(com.lakshya.exam.data.Subject(1, "A", 0), com.lakshya.exam.data.Subject(2, "B", 1))
+        val p = com.lakshya.exam.data.Planner.build(subs, 200, 100, setOf(1), 9 * 60, 200) // 4 x 50 min
+        org.junit.Assert.assertEquals(listOf(540, 600, 660, 730), p.map { it.start })
+    }
+
+    @org.junit.Test fun nextTodaySkipsBlocksHalfOver() {
+        val s = listOf(com.lakshya.exam.data.Slot(1, 3, 600, 50, 1), com.lakshya.exam.data.Slot(2, 3, 660, 50, 2))
+        org.junit.Assert.assertEquals(1, com.lakshya.exam.data.Logic.nextToday(s, 3, 610)?.id)
+        org.junit.Assert.assertEquals(2, com.lakshya.exam.data.Logic.nextToday(s, 3, 630)?.id)
+        org.junit.Assert.assertNull(com.lakshya.exam.data.Logic.nextToday(s, 3, 700))
     }
 }

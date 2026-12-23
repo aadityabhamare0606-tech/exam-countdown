@@ -8,6 +8,7 @@ package com.lakshya.exam.data
  */
 object Planner {
     const val BREAK = 10
+    const val LONG_BREAK = 20
     private const val LATEST_END = 23 * 60 + 30
 
     /** Share of Theory / Questions / Revision for this many days left. */
@@ -32,7 +33,7 @@ object Planner {
         days: Set<Int>,
         startMin: Int,
         dailyMin: Int,
-        block: Int = 60,
+        block: Int = 50,
         firstId: Int = 1,
     ): List<Slot> {
         if (subjects.isEmpty() || days.isEmpty()) return emptyList()
@@ -51,13 +52,13 @@ object Planner {
         for (dow in (1..7).filter { it in days }) {
             var t = startMin
             var last = -1
-            for (len in blockLengths(dailyMin, block)) {
+            for ((k, len) in blockLengths(dailyMin, block).withIndex()) {
                 if (t + len > LATEST_END) break
                 var i = subjPick.next()
                 if (i == last && subjects.size > 1) i = subjPick.next()
                 last = i
                 out += Slot(id++, dow, t, len, subjects[i].id, kindPick.next())
-                t += len + BREAK
+                t += len + if ((k + 1) % 3 == 0) LONG_BREAK else BREAK
             }
         }
         return out

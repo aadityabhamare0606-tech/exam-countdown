@@ -33,11 +33,12 @@ object Kind {
 }
 
 /** The running focus timer. [endAt] when running; [remainingMs] when paused. */
-data class TimerState(val subjectId: Int, val plannedMin: Int, val endAt: Long, val remainingMs: Long, val paused: Boolean) {
-    fun json(): JSONObject = JSONObject().put("s", subjectId).put("p", plannedMin).put("e", endAt).put("r", remainingMs).put("z", paused)
+/** rest = true while a break is counting down after a focus block. */
+data class TimerState(val subjectId: Int, val plannedMin: Int, val endAt: Long, val remainingMs: Long, val paused: Boolean, val rest: Boolean = false) {
+    fun json(): JSONObject = JSONObject().put("s", subjectId).put("p", plannedMin).put("e", endAt).put("r", remainingMs).put("z", paused).put("b", rest)
     fun remaining(now: Long): Long = if (paused) remainingMs else (endAt - now).coerceAtLeast(0)
     companion object {
-        fun of(o: JSONObject) = TimerState(o.getInt("s"), o.getInt("p"), o.getLong("e"), o.getLong("r"), o.getBoolean("z"))
+        fun of(o: JSONObject) = TimerState(o.getInt("s"), o.getInt("p"), o.getLong("e"), o.getLong("r"), o.getBoolean("z"), o.optBoolean("b", false))
     }
 }
 

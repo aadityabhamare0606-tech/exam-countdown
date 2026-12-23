@@ -170,4 +170,22 @@
     <string name="intro_4s">स्ट्रीक, घंटे और हर विषय</string>
     <string name="get_started">शुरू करें</string>
     <string name="intro_free">फ्री · कोई विज्ञापन नहीं · ऑफलाइन चलता है</string>
+    <string name="break_label">ब्रेक</string>
+    <string name="resting">आराम करें, इसके बाद अगला ब्लॉक</string>
+    <string name="skip_break">ब्रेक छोड़ें</string>
+    <string name="break_title">ब्लॉक पूरा 🎉 %1$d मिनट का ब्रेक लें</string>
+    <string-array name="break_tips">
+        <item>उठें और पीठ स्ट्रेच करें।</item>
+        <item>एक गिलास पानी पिएं।</item>
+        <item>खिड़की से बाहर देखें, आंखों को आराम दें।</item>
+        <item>आंखें बंद करें और धीरे सांस लें।</item>
+        <item>कमरे में थोड़ा टहल लें।</item>
+        <item>फोन नीचे रखें। दिमाग को आराम दें।</item>
+    </string-array>
+    <string name="next_title">ब्रेक खत्म · अगला: %1$s</string>
+    <string name="next_text">%1$s · %2$d मिनट फोकस। शुरू करने के लिए टैप करें।</string>
+    <string name="again_title">ब्रेक खत्म</string>
+    <string name="again_text">%2$s के %1$d मिनट और? शुरू करने के लिए टैप करें।</string>
+    <string name="goal_done_title">आज का लक्ष्य पूरा 🎉</string>
+    <string name="goal_done_text">बढ़िया दिन। अब आराम करें, या फ्रेश महसूस हो तभी एक ब्लॉक और।</string>
 </resources>

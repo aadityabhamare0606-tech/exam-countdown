@@ -85,6 +85,7 @@ object Reminder {
                 .putExtra(MainActivity.EXTRA_TAB, 1)
                 .putExtra(MainActivity.EXTRA_SUBJECT, slot.subjectId)
                 .putExtra(MainActivity.EXTRA_MINUTES, slot.minutes)
+                .putExtra(MainActivity.EXTRA_AUTO, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

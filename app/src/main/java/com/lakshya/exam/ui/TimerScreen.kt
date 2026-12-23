@@ -42,7 +42,7 @@ import com.lakshya.exam.data.Logic
 import com.lakshya.exam.timer.FocusTimer
 import java.time.LocalDate
 
-private val LENGTHS = listOf(15, 25, 50, 90)
+private val LENGTHS = listOf(25, 50, 90)
 
 @Composable
 fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
@@ -54,13 +54,17 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
     val now by rememberTick()
 
     var subjectId by remember { mutableIntStateOf(subjects.firstOrNull()?.id ?: 0) }
-    var minutes by remember { mutableIntStateOf(25) }
+    var minutes by remember { mutableIntStateOf(50) }
     LaunchedEffect(request) {
-        if (request != null && timer == null) {
+        if (request == null) return@LaunchedEffect
+        // A tap on "next block" ends any break and (if asked) starts focusing straight away.
+        if (timer?.rest == true) FocusTimer.stop(ctx)
+        if (store.timer.value == null) {
             subjectId = request.subjectId
             minutes = request.minutes
-            onRequestUsed()
+            if (request.auto && store.subject(request.subjectId) != null) FocusTimer.start(ctx, request.subjectId, request.minutes)
         }
+        onRequestUsed()
     }
 
     // Fall back to the first subject if the picked one was deleted.
@@ -68,7 +72,8 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
     val t = timer
     val running = t != null && !t.paused
     val activeSubject = store.subject(t?.subjectId ?: subjectId)
-    val accent = C.accent(activeSubject?.color ?: 0)
+    val resting = t?.rest == true
+    val accent = if (resting) C.Mint else C.accent(activeSubject?.color ?: 0)
     val remaining = t?.remaining(now) ?: minutes * 60_000L
     val total = (t?.plannedMin ?: minutes) * 60_000L
     val progress = 1f - remaining.toFloat() / total.coerceAtLeast(1)
@@ -92,7 +97,7 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
 
         Spacer(Modifier.height(14.dp))
         // Subject picker (locked while a session runs)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!resting) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             subjects.forEach { s ->
                 Chip(s.name, (t?.subjectId ?: subjectId) == s.id, C.accent(s.color)) { if (t == null) subjectId = s.id }
             }
@@ -117,6 +122,7 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
                 Text(
                     when {
                         t == null -> activeSubject?.name ?: ""
+                        resting -> stringResource(R.string.break_label)
                         t.paused -> stringResource(R.string.paused)
                         else -> activeSubject?.name ?: ""
                     },
@@ -131,6 +137,10 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LENGTHS.forEach { m -> Chip("$m min", minutes == m, accent) { minutes = m } }
             }
+        } else if (resting) {
+            // One calm tip for the break.
+            val tips = androidx.compose.ui.res.stringArrayResource(R.array.break_tips)
+            Text(tips[(t.endAt / 60_000L % tips.size).toInt()], color = C.Dim, fontSize = 16.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.height(44.dp))
         } else {
             Spacer(Modifier.height(44.dp))
         }
@@ -140,6 +150,7 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
             t == null -> BigButton("▶  " + stringResource(R.string.start_timer), accent, Modifier.fillMaxWidth(), enabled = activeSubject != null) {
                 FocusTimer.start(ctx, subjectId, minutes)
             }
+            resting -> BigButton(stringResource(R.string.skip_break), accent, Modifier.fillMaxWidth(), filled = false) { FocusTimer.stop(ctx) }
             else -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton(stringResource(if (t.paused) R.string.resume else R.string.pause), accent, Modifier.weight(1f)) {
                     if (t.paused) FocusTimer.resume(ctx) else FocusTimer.pause(ctx)

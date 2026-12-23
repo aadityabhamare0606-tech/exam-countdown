@@ -61,6 +61,10 @@ import java.time.format.FormatStyle
 @Composable
 fun dayLetters() = stringResource(R.string.day_letters).split(",")
 
+fun kindLabel(ctx: android.content.Context, kind: Int): String = ctx.getString(
+    when (kind) { Kind.QUESTIONS -> R.string.kind_questions; Kind.REVISION -> R.string.kind_revision; else -> R.string.kind_theory },
+)
+
 @Composable
 fun kindName(kind: Int) = stringResource(
     when (kind) { Kind.QUESTIONS -> R.string.kind_questions; Kind.REVISION -> R.string.kind_revision; else -> R.string.kind_theory },
@@ -103,7 +107,7 @@ fun PlanScreen() {
             ChoiceCard("✨", stringResource(R.string.auto_title), stringResource(R.string.auto_sub), accent, filled = true) { auto = true }
             Spacer(Modifier.height(12.dp))
             ChoiceCard("✏️", stringResource(R.string.own_title), stringResource(R.string.own_sub), accent, filled = false) {
-                editing = Slot(-1, day, 18 * 60, 60, subjects.firstOrNull()?.id ?: 0)
+                editing = Slot(-1, day, 18 * 60, 50, subjects.firstOrNull()?.id ?: 0)
             }
             Spacer(Modifier.height(18.dp))
             KindLegend()
@@ -111,7 +115,7 @@ fun PlanScreen() {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton("✨  " + stringResource(R.string.remake), accent, Modifier.weight(1f), filled = false) { auto = true }
                 BigButton("+  " + stringResource(R.string.add_block_short), accent, Modifier.weight(1f), enabled = subjects.isNotEmpty()) {
-                    editing = Slot(-1, day, (Logic.slotsOn(slots, day).lastOrNull()?.let { it.end + Planner.BREAK } ?: 18 * 60).coerceAtMost(22 * 60), 60, subjects.firstOrNull()?.id ?: 0)
+                    editing = Slot(-1, day, (Logic.slotsOn(slots, day).lastOrNull()?.let { it.end + Planner.BREAK } ?: 18 * 60).coerceAtMost(22 * 60), 50, subjects.firstOrNull()?.id ?: 0)
                 }
             }
             Spacer(Modifier.height(18.dp))
@@ -226,7 +230,7 @@ private fun AutoPlanDialog(onDone: (Int?) -> Unit) {
     var days by remember { mutableStateOf(setOf(1, 2, 3, 4, 5, 6)) }
     var start by remember { mutableIntStateOf(18 * 60) }
     var hours by remember { mutableIntStateOf((store.goal.value / 60).coerceIn(1, 8)) }
-    var block by remember { mutableIntStateOf(60) }
+    var block by remember { mutableIntStateOf(50) }
     val accent = C.accents[0]
     val letters = dayLetters()
     val preview = Planner.build(subjects, exam?.date ?: (today + 60), today, days, start, hours * 60, block)
@@ -258,7 +262,7 @@ private fun AutoPlanDialog(onDone: (Int?) -> Unit) {
                 }
                 Label2(stringResource(R.string.block_len))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(45, 60, 90).forEach { m -> Chip("$m min", block == m, accent) { block = m } }
+                    listOf(25, 50, 90).forEach { m -> Chip(if (m == 50) "$m min ★" else "$m min", block == m, accent) { block = m } }
                 }
                 Spacer(Modifier.height(16.dp))
                 // Tell the student what the plan will focus on, in plain words.
@@ -318,7 +322,7 @@ private fun SlotDialog(initial: Slot, onDismiss: () -> Unit) {
                 Spacer(Modifier.height(14.dp))
                 TimePicker(state = time)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(30, 45, 60, 90, 120).forEach { m -> Chip(Logic.hm(m), length == m, accent) { length = m } }
+                    listOf(25, 50, 60, 90).forEach { m -> Chip(Logic.hm(m), length == m, accent) { length = m } }
                 }
                 if (isNew) {
                     Label2(stringResource(R.string.repeat_on))

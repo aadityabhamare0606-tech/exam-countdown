@@ -171,4 +171,22 @@
     <string name="intro_4s">Streaks, hours and every subject</string>
     <string name="get_started">Get started</string>
     <string name="intro_free">Free · No ads · Works offline</string>
+    <string name="break_label">Break</string>
+    <string name="resting">Relax, the next block starts after this</string>
+    <string name="skip_break">Skip break</string>
+    <string name="break_title">Block done 🎉 Take a %1$d-min break</string>
+    <string-array name="break_tips">
+        <item>Stand up and stretch your back.</item>
+        <item>Drink a glass of water.</item>
+        <item>Look out of the window, rest your eyes.</item>
+        <item>Close your eyes and breathe slowly.</item>
+        <item>Walk around the room for a bit.</item>
+        <item>Keep the phone down. Let your mind rest.</item>
+    </string-array>
+    <string name="next_title">Break over · Next: %1$s</string>
+    <string name="next_text">%1$s · %2$d min focus. Tap to start.</string>
+    <string name="again_title">Break over</string>
+    <string name="again_text">Ready for %1$d more minutes of %2$s? Tap to start.</string>
+    <string name="goal_done_title">Today\'s goal done 🎉</string>
+    <string name="goal_done_text">Great day. Rest now, or do one more block only if you feel fresh.</string>
 </resources>

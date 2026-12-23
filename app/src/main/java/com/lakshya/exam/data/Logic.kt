@@ -63,4 +63,11 @@ object Logic {
 
     /** Same line for everyone on the same day; changes every day. */
     fun lineOfDay(day: Long, count: Int): Int = Math.floorMod(day, count.toLong()).toInt()
+
+    /** 10-minute break, but a longer 20-minute one after every 3rd block of the day. */
+    fun breakMinutes(blocksToday: Int): Int = if (blocksToday > 0 && blocksToday % 3 == 0) 20 else 10
+
+    /** Today's next block that isn't already half over. */
+    fun nextToday(slots: List<Slot>, dow: Int, nowMin: Int): Slot? =
+        slotsOn(slots, dow).firstOrNull { it.start + it.minutes / 2 > nowMin }
 }

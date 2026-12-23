@@ -16,6 +16,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.lakshya.exam.App
 import com.lakshya.exam.R
+import com.lakshya.exam.data.Logic
 import com.lakshya.exam.data.Session
 import com.lakshya.exam.data.TimerState
 import com.lakshya.exam.ui.MainActivity
@@ -80,29 +81,75 @@ object FocusTimer {
         App.store.setTimer(null)
         disarm(ctx)
         NotificationManagerCompat.from(ctx).cancel(N_RUN)
-        if (doneMin >= 1) App.store.addSession(Session(LocalDate.now().toEpochDay(), t.subjectId, doneMin))
+        if (!t.rest && doneMin >= 1) App.store.addSession(Session(LocalDate.now().toEpochDay(), t.subjectId, doneMin))
     }
 
-    /** Time's up: save the full session and celebrate. */
+    /**
+     * Time's up.
+     * Focus ends -> save it, start a break by itself (10 min, 20 after every 3rd block) with a gentle tip.
+     * Break ends -> say what's next in today's plan; one tap starts it.
+     */
     @Synchronized
     fun complete(ctx: Context) {
         val t = App.store.timer.value ?: return
         if (t.paused || t.remaining(System.currentTimeMillis()) > 1_500) return
-        App.store.setTimer(null)
         disarm(ctx)
-        App.store.addSession(Session(LocalDate.now().toEpochDay(), t.subjectId, t.plannedMin))
         val nm = NotificationManagerCompat.from(ctx)
-        nm.cancel(N_RUN)
+        val today = LocalDate.now().toEpochDay()
+        if (!t.rest) {
+            App.store.addSession(Session(today, t.subjectId, t.plannedMin))
+            val blocks = App.store.sessions.value.count { it.day == today && it.minutes >= 15 }
+            val rest = Logic.breakMinutes(blocks)
+            val end = System.currentTimeMillis() + rest * 60_000L
+            App.store.setTimer(TimerState(t.subjectId, rest, end, 0, false, rest = true))
+            arm(ctx, end)
+            showRunning(ctx)
+            if (!canNotify(ctx)) return
+            val tips = ctx.resources.getStringArray(R.array.break_tips)
+            loud(ctx, nm, ctx.getString(R.string.break_title, rest), tips[(blocks + today.toInt()) % tips.size], openPi(ctx))
+        } else {
+            App.store.setTimer(null)
+            nm.cancel(N_RUN)
+            if (!canNotify(ctx)) return
+            val now = java.time.LocalTime.now()
+            val next = Logic.nextToday(App.store.slots.value, LocalDate.now().dayOfWeek.value, now.hour * 60 + now.minute)
+            val goalDone = Logic.minutesOn(App.store.sessions.value, today) >= App.store.goal.value
+            val subjectId = next?.subjectId ?: t.subjectId
+            val minutes = next?.minutes?.coerceIn(15, 90) ?: 50
+            val name = App.store.subject(subjectId)?.name ?: ctx.getString(R.string.focus)
+            val (title, text) = when {
+                goalDone -> ctx.getString(R.string.goal_done_title) to ctx.getString(R.string.goal_done_text)
+                next != null -> ctx.getString(R.string.next_title, name) to
+                    ctx.getString(R.string.next_text, com.lakshya.exam.ui.kindLabel(ctx, next.kind), minutes)
+                else -> ctx.getString(R.string.again_title) to ctx.getString(R.string.again_text, minutes, name)
+            }
+            loud(ctx, nm, title, text, startPi(ctx, subjectId, minutes))
+        }
+    }
+
+    /** Tap = open the timer and start this block right away. */
+    fun startPi(ctx: Context, subjectId: Int, minutes: Int): PendingIntent = PendingIntent.getActivity(
+        ctx, 32,
+        Intent(ctx, MainActivity::class.java)
+            .putExtra(MainActivity.EXTRA_TAB, 1)
+            .putExtra(MainActivity.EXTRA_SUBJECT, subjectId)
+            .putExtra(MainActivity.EXTRA_MINUTES, minutes)
+            .putExtra(MainActivity.EXTRA_AUTO, true)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    private fun loud(ctx: Context, nm: NotificationManagerCompat, title: String, text: String, tap: PendingIntent) {
         if (!canNotify(ctx)) return
-        val subject = App.store.subject(t.subjectId)?.name ?: ""
         nm.notify(
             N_DONE,
             NotificationCompat.Builder(ctx, CH_DONE)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setColor(0xFFFF8A3D.toInt())
-                .setContentTitle(ctx.getString(R.string.focus_done_title))
-                .setContentText("$subject · ${t.plannedMin} min ✓")
-                .setContentIntent(openPi(ctx))
+                .setColor(0xFFF26B1D.toInt())
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                .setContentIntent(tap)
                 .setAutoCancel(true)
                 .build(),
         )
@@ -120,7 +167,7 @@ object FocusTimer {
     private fun showRunning(ctx: Context) {
         val t = App.store.timer.value ?: return
         if (!canNotify(ctx)) return
-        val subject = App.store.subject(t.subjectId)?.name ?: ctx.getString(R.string.focus)
+        val subject = if (t.rest) ctx.getString(R.string.break_label) else App.store.subject(t.subjectId)?.name ?: ctx.getString(R.string.focus)
         val b = NotificationCompat.Builder(ctx, CH_RUN)
             .setSmallIcon(R.drawable.ic_stat)
             .setColor(0xFFFF8A3D.toInt())
@@ -131,7 +178,7 @@ object FocusTimer {
         if (t.paused) {
             b.setContentText(ctx.getString(R.string.paused_left, t.remainingMs / 60_000L + 1))
         } else {
-            b.setContentText(ctx.getString(R.string.focusing))
+            b.setContentText(ctx.getString(if (t.rest) R.string.resting else R.string.focusing))
                 .setUsesChronometer(true)
                 .setChronometerCountDown(true)
                 .setWhen(t.endAt)
