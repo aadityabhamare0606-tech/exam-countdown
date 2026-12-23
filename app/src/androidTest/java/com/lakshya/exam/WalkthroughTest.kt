@@ -55,7 +55,9 @@ class WalkthroughTest {
 
         // 1. Name
         snap("onboard_name")
-        must(By.clazz("android.widget.EditText"), "name box").apply { click(); text = "Aaditya" }
+        must(By.text("Your name"), "name box").click()
+        Thread.sleep(800)
+        device.executeShellCommand("input text Aaditya")
         snap("onboard_name_typed")
         must(By.text("Next"), "next").click()
 
