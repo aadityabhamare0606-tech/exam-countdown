@@ -55,8 +55,8 @@ class WalkthroughTest {
 
         // 1. Name
         snap("onboard_name")
-        must(By.clazz("android.widget.EditText"), "name box").text = "Aaditya"
-        device.pressBack() // hide keyboard
+        must(By.clazz("android.widget.EditText"), "name box").apply { click(); text = "Aaditya" }
+        snap("onboard_name_typed")
         must(By.text("Next"), "next").click()
 
         // 2. Exam
