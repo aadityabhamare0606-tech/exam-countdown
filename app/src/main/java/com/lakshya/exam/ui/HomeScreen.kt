@@ -83,8 +83,8 @@ fun HomeScreen(onAddExam: () -> Unit, onFocus: (FocusRequest?) -> Unit, onPlan: 
         Modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(0f to C.Ink, 0.6f to C.Ink2, 1f to accent.copy(alpha = 0.18f)))
-            .verticalScroll(rememberScrollState())
             .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp),
     ) {
         Spacer(Modifier.height(14.dp))

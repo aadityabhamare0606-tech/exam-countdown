@@ -62,7 +62,7 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
     val accent = C.accent(store.current()?.color ?: 0)
     val today = LocalDate.now().toEpochDay()
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(18.dp))
         Text(name.ifBlank { stringResource(R.string.tab_me) }, color = C.Text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(16.dp))

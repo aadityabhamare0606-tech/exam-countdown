@@ -73,7 +73,7 @@ fun PlanScreen() {
     val accent = C.accents[0]
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 20.dp),
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
     ) {
         Spacer(Modifier.height(18.dp))
         Text(stringResource(R.string.timetable), color = C.Text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)

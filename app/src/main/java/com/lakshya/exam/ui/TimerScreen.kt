@@ -137,7 +137,7 @@ fun TimerScreen(request: FocusRequest?, onRequestUsed: () -> Unit) {
 
         Spacer(Modifier.weight(1f))
         when {
-            t == null -> BigButton("▶  " + stringResource(R.string.start), accent, Modifier.fillMaxWidth(), enabled = activeSubject != null) {
+            t == null -> BigButton("▶  " + stringResource(R.string.start_timer), accent, Modifier.fillMaxWidth(), enabled = activeSubject != null) {
                 FocusTimer.start(ctx, subjectId, minutes)
             }
             else -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
