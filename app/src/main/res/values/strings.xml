@@ -131,4 +131,5 @@
     <string name="th_sunset">Sunset</string>
     <string name="th_forest">Forest</string>
     <string name="th_night">Night</string>
+    <string name="brand_fix">On %1$s phones, allow Auto-start so reminders come on time</string>
 </resources>

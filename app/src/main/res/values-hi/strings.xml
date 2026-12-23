@@ -130,4 +130,5 @@
     <string name="th_sunset">सूर्यास्त</string>
     <string name="th_forest">जंगल</string>
     <string name="th_night">रात</string>
+    <string name="brand_fix">%1$s फोन पर ऑटो-स्टार्ट चालू करें ताकि रिमाइंडर समय पर आएं</string>
 </resources>

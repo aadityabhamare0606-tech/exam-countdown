@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import android.content.Intent
 import android.provider.Settings
+import com.lakshya.exam.reminder.BrandFix
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -86,6 +87,22 @@ fun MeScreen(onEditExam: (Exam) -> Unit) {
             ) {
                 Text("🔕", fontSize = 20.sp)
                 Text(stringResource(R.string.notif_off), color = C.Text, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                Text(stringResource(R.string.turn_on), color = accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+
+        // Phones that kill background apps: one tap to keep reminders on time.
+        val brand = remember { BrandFix.brand() }
+        var brandDone by remember { mutableStateOf(BrandFix.done(ctx)) }
+        if (brand != null && !brandDone && reminder >= 0) {
+            Row(
+                Modifier.fillMaxWidth().padding(bottom = 12.dp).glass(RoundedCornerShape(18.dp)).press {
+                    BrandFix.open(ctx); brandDone = true
+                }.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("⏰", fontSize = 20.sp)
+                Text(stringResource(R.string.brand_fix, brand), color = C.Text, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 12.dp))
                 Text(stringResource(R.string.turn_on), color = accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }

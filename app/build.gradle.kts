@@ -15,12 +15,23 @@ android {
         applicationId = "com.lakshya.exam"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.1"
+        versionCode = 5
+        versionName = "2.2"
+    }
+
+    // Test-only key so every build installs over the last one. NOT the Play Store key.
+    signingConfigs {
+        create("sideload") {
+            storeFile = rootProject.file("keystore/sideload.jks")
+            storePassword = "lakshya-sideload"
+            keyAlias = "lakshya"
+            keyPassword = "lakshya-sideload"
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("sideload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
