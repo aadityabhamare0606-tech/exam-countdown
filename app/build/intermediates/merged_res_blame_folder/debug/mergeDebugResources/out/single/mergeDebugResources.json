@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/xml_widget_info.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/xml/widget_info.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/layout_widget_countdown.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/layout/widget_countdown.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/drawable_widget_bg.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/drawable/widget_bg.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/font_plus_jakarta.ttf.flat",
+        "source": "com.lakshya.exam.app-main-45:/font/plus_jakarta.ttf"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/xml_file_paths.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.lakshya.exam.app-debug-43:/drawable_ic_stat.xml.flat",
+        "source": "com.lakshya.exam.app-main-45:/drawable/ic_stat.xml"
+    }
+]

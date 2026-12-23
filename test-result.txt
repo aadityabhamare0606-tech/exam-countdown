@@ -1,0 +1,10 @@
+
+com.lakshya.exam.WalkthroughTest:.
+
+Time: 100.223
+
+OK (1 test)
+
+
+4720
+RELEASE_RUNNING
