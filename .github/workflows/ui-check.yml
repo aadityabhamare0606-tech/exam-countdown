@@ -44,7 +44,7 @@ jobs:
             adb install -r -g app/build/outputs/apk/debug/app-debug.apk || adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell pm revoke com.lakshya.exam android.permission.POST_NOTIFICATIONS || true
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb logcat -c
+            adb logcat -c || true
             adb shell am instrument -w -e class com.lakshya.exam.WalkthroughTest com.lakshya.exam.test/androidx.test.runner.AndroidJUnitRunner | tee test-result.txt
             mkdir -p shots && adb pull /data/local/tmp/shots/. shots/ || true
             adb uninstall com.lakshya.exam || true

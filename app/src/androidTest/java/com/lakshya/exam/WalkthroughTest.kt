@@ -36,10 +36,20 @@ class WalkthroughTest {
         return o!!
     }
 
+    /** Find and tap, retrying if the screen redraws under us. */
+    private fun tap(sel: BySelector, what: String) {
+        repeat(3) {
+            try { must(sel, what).click(); return } catch (_: androidx.test.uiautomator.StaleObjectException) { Thread.sleep(500) }
+        }
+        must(sel, what).click()
+    }
+
     /** Bottom-most match: the tab bar label, not the page title. */
     private fun tab(label: String) {
         device.wait(Until.hasObject(By.text(label)), 8_000)
-        device.findObjects(By.text(label)).maxBy { it.visibleCenter.y }.click()
+        repeat(3) {
+            try { device.findObjects(By.text(label)).maxBy { it.visibleCenter.y }.click(); return } catch (_: Exception) { Thread.sleep(500) }
+        }
     }
 
     private fun scrollDown() {
@@ -76,16 +86,16 @@ class WalkthroughTest {
         Thread.sleep(800)
         device.executeShellCommand("input text Aaditya")
         snap("onboard_name_typed")
-        must(By.text("Next"), "next").click()
+        tap(By.text("Next"), "next")
 
         // 2. Exam
-        must(By.textContains("Class 10"), "Class 10 preset").click()
+        tap(By.textContains("Class 10"), "Class 10 preset")
         snap("onboard_exam")
-        must(By.text("Next"), "next on exam").click()
+        tap(By.text("Next"), "next on exam")
 
         // 3. Goal + reminder, then the one permission prompt
         snap("onboard_goal")
-        must(By.text("4h"), "goal chip").click()
+        tap(By.text("4h"), "goal chip")
         val go = device.findObject(By.text("Let's go")) ?: run { scrollDown(); must(By.text("Let's go"), "lets go") }
         go.click()
         device.wait(Until.findObject(By.text("Allow")), 5_000)?.let { snap("permission"); it.click() }
@@ -99,26 +109,26 @@ class WalkthroughTest {
         // Focus: start, pause, stop
         tab("Focus")
         snap("focus_idle")
-        must(By.textContains("Start"), "start").click()
+        tap(By.textContains("Start"), "start")
         Thread.sleep(2500)
         snap("focus_running")
         device.openNotification()
         snap("focus_notification")
         device.pressBack()
-        must(By.text("Pause"), "pause").click()
+        tap(By.text("Pause"), "pause")
         snap("focus_paused")
-        must(By.text("Stop"), "stop").click()
+        tap(By.text("Stop"), "stop")
 
         // Plan: add a study block
         tab("Plan")
         snap("plan_empty")
-        must(By.textContains("Add study block"), "add block").click()
+        tap(By.textContains("Add study block"), "add block")
         snap("plan_dialog")
-        must(By.text("Save"), "save block").click()
+        tap(By.text("Save"), "save block")
         snap("plan_with_block")
         scrollDown()
         snap("plan_subjects")
-        must(By.textContains("Maths"), "subject chip").click()
+        tap(By.textContains("Maths"), "subject chip")
         snap("subject_dialog")
         device.pressBack()
 
@@ -132,18 +142,18 @@ class WalkthroughTest {
 
         // Other looks
         scrollDown()
-        must(By.text("Sunset"), "sunset theme").click()
+        tap(By.text("Sunset"), "sunset theme")
         snap("me_sunset")
         tab("Home")
         snap("home_sunset")
         tab("Me")
         scrollDown(); scrollDown()
-        must(By.text("Ocean"), "ocean theme").click()
+        tap(By.text("Ocean"), "ocean theme")
         tab("Plan")
         snap("plan_ocean")
         tab("Me")
         scrollDown(); scrollDown()
-        must(By.text("Day"), "day theme").click()
+        tap(By.text("Day"), "day theme")
 
         // Home again (plan block should show) + big font check
         tab("Home")

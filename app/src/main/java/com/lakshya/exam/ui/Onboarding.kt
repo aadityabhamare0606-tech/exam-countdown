@@ -71,9 +71,11 @@ private fun NameStep(onNext: () -> Unit) {
     Column(
         Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 24.dp),
     ) {
-        Spacer(Modifier.height(48.dp))
+      // Content scrolls; the Next button stays pinned above the keyboard, even on small phones.
+      Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+        Spacer(Modifier.height(40.dp))
         StepDots(0)
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(56.dp))
         Text("🎯", fontSize = 56.sp)
         Spacer(Modifier.height(12.dp))
         Text("Lakshya", color = C.Text, fontSize = 40.sp, fontWeight = FontWeight.Bold)
@@ -94,12 +96,14 @@ private fun NameStep(onNext: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(16.dp))
+      }
+        Spacer(Modifier.height(12.dp))
         BigButton(stringResource(R.string.next), C.accents[0], Modifier.fillMaxWidth(), enabled = name.isNotBlank()) {
             App.store.setName(name.trim())
             onNext()
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 
